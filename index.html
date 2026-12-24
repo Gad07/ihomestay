@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iHomestay Canada 2027 — 3 Propuestas de Rediseño Home</title>
+  <meta name="description" content="Tres propuestas distintas de rediseño para el Home de iHomestay Canada (ihomestay.ca) siguiendo el brief iHomestay 2027 y el manual de marca oficial.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <!-- Shared SVG Icon Definitions (iHomestay Logo + Violet Line Icons) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="ihome-mark" viewBox="0 0 64 64">
+      <defs>
+        <linearGradient id="ihGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#4D0A96"/>
+          <stop offset="100%" stop-color="#6200CC"/>
+        </linearGradient>
+      </defs>
+      <!-- House outline matching uploaded brand logo -->
+      <path d="M16 28 L16 48 Q16 54 22 54 L26 54 Q30 54 32 50 Q34 54 38 54 L42 54 Q48 54 48 48 L48 28 L38 19" fill="none" stroke="url(#ihGrad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M26 19 L16 28" fill="none" stroke="url(#ihGrad)" stroke-width="5.5" stroke-linecap="round"/>
+      <!-- Person roof/arrow inside -->
+      <path d="M25 36 L32 29 L39 36 M32 29 L32 45" fill="none" stroke="#4D0A96" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Pink dot head -->
+      <circle cx="32" cy="14" r="5.5" fill="#ED2193"/>
+    </symbol>
+    <symbol id="ic-home" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-plane" viewBox="0 0 24 24"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="ic-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3a15.3 15.3 0 0 1 4 9 15.3 15.3 0 0 1-4 9 15.3 15.3 0 0 1-4-9 15.3 15.3 0 0 1 4-9z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="ic-laptop" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 20h20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="ic-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M22 4L12 14.01l-3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="ic-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M22 6l-10 7L2 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="ic-wa" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01s-.52.07-.79.37c-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.07L2 22l5.09-1.33C8.53 21.52 10.21 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z" fill="currentColor"/></symbol>
+  </svg>
+
+  <!-- ======================================================================
+       PROPUESTA 1: CÁLIDA & EDITORIAL ("Canadian Warmth")
+       ====================================================================== -->
+  <div class="proposal-view active" data-proposal="1">
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-left">
+          <a href="tel:+14165799541" class="topbar-link">
+            <svg width="14" height="14"><use href="#ic-phone"/></svg> +1 416-579-9541
+          </a>
+          <a href="mailto:info@ihomestay.ca" class="topbar-link">
+            <svg width="14" height="14"><use href="#ic-mail"/></svg> info@ihomestay.ca
+          </a>
+        </div>
+        <div class="topbar-right">
+          <span style="opacity:.8">421 Eglinton Ave W, Suite 8, Toronto</span>
+          <div class="lang-switch" aria-label="Language selector">
+            <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+            <button class="lang-btn active" data-lang="es" onclick="setLang('es')">ES</button>
+            <button class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+            <button class="lang-btn" data-lang="pt" onclick="setLang('pt')">PT</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="#" class="brand-logo">
+          <svg><use href="#ihome-mark"/></svg>
+          <span class="brand-wordmark">
+            <span class="top">iHOMESTAY</span>
+            <span class="bot">CANADA</span>
+          </span>
+        </a>
+        <nav class="nav-links">
+          <a href="#p1-perfiles" data-i18n="navStudents">Estudiantes</a>
+          <a href="#p1-hub" data-i18n="navAgencies">Agencias y escuelas</a>
+          <a href="#p1-ciudades" data-i18n="navCities">Ciudades</a>
+          <a href="#p1-servicios" data-i18n="navServices">Servicios</a>
+          <a href="#p1-faq" data-i18n="navFaq">FAQ</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="btn btn-outline-navy btn-sm" onclick="openFlowModal('partner')" data-i18n="partnerLogin">Partner login</button>
+          <button class="btn btn-purple btn-sm" onclick="openFlowModal('host')" data-i18n="becomeHost">Become a host</button>
+          <button class="btn btn-pink btn-sm" onclick="openFlowModal('student')" data-i18n="studentRegister">Student register</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero P1: Split Editorial Warmth -->
+    <section class="p1-hero">
+      <div class="container p1-hero-grid">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="tagline">Your Canadian home away from home</span></div>
+          <h1>Un hogar real en Canadá donde te sientes <span class="accent">en familia</span> desde el día uno</h1>
+          <p class="p1-hero-sub">Conectamos estudiantes internacionales, agencias y escuelas con familias anfitrionas verificadas en persona. Cálido, supervisado y con soporte 24/7.</p>
+
+          <div class="p1-selector-box">
+            <div class="p1-selector-label" data-i18n="selectorPrompt">¿Cómo podemos ayudarte hoy? Elige tu perfil:</div>
+            <div class="audience-pills">
+              <button class="aud-pill active" data-aud="student" onclick="renderAudience('student')">Soy estudiante</button>
+              <button class="aud-pill" data-aud="agency" onclick="renderAudience('agency')">Agencia</button>
+              <button class="aud-pill" data-aud="school" onclick="renderAudience('school')">Escuela</button>
+              <button class="aud-pill" data-aud="host" onclick="renderAudience('host')">Familia anfitriona</button>
+              <button class="aud-pill" data-aud="parent" onclick="renderAudience('parent')">Padre de menor</button>
+            </div>
+          </div>
+
+          <div class="p1-hero-ctas">
+            <button class="btn btn-pink btn-lg" onclick="openFlowModal('student')">Student register →</button>
+            <button class="btn btn-purple btn-lg" onclick="openFlowModal('partner')">Partner with us</button>
+          </div>
+          <div class="p1-trust-row">
+            <span class="p1-trust-item">✓ Familias inspeccionadas en persona</span>
+            <span class="p1-trust-item">✓ Soporte 24/7</span>
+            <span class="p1-trust-item">✓ Pagos seguros en CAD</span>
+          </div>
+        </div>
+
+        <div class="p1-collage">
+          <div class="p1-float-card">
+            <div class="p1-float-icon">★</div>
+            <div>
+              <div style="font-family:var(--font-display); font-weight:900; font-size:14px; color:var(--navy);">Toronto & Canadá</div>
+              <div style="font-size:11.5px; color:var(--text-muted);">Hogares verificados 2027</div>
+            </div>
+          </div>
+          <div class="p1-img-main">
+            <img src="assets/images/dinner-table.jpg" alt="Familia anfitriona canadiense recibiendo a estudiante internacional">
+          </div>
+          <div class="p1-img-sub">
+            <img src="assets/images/dinner-table.jpg" alt="Cena familiar con estudiantes internacionales">
+          </div>
+          <div class="p1-img-sub">
+            <img src="assets/images/student-bedroom.jpg" alt="Habitación privada luminosa para estudiante">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Audience Tabs Panel -->
+    <section id="p1-perfiles" class="section-pad">
+      <div class="container">
+        <div class="section-head center">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Cada público en su lugar</div>
+          <h2>Diseñado para toda la comunidad educativa internacional</h2>
+          <p>Selecciona tu perfil para conocer cómo iHomestay te acompaña paso a paso.</p>
+        </div>
+        <div class="audience-pills" style="justify-content:center; margin-bottom:28px;">
+          <button class="aud-pill active" data-aud="student" onclick="renderAudience('student')">Estudiantes</button>
+          <button class="aud-pill" data-aud="agency" onclick="renderAudience('agency')">Agencias</button>
+          <button class="aud-pill" data-aud="school" onclick="renderAudience('school')">Escuelas y colleges</button>
+          <button class="aud-pill" data-aud="host" onclick="renderAudience('host')">Familias anfitrionas</button>
+          <button class="aud-pill" data-aud="parent" onclick="renderAudience('parent')">Padres</button>
+        </div>
+        <div class="audience-panel audience-panel-target"></div>
+      </div>
+    </section>
+
+    <!-- Cómo funciona en 4 pasos -->
+    <section class="section-pad" style="background: var(--gray-light);">
+      <div class="container">
+        <div class="section-head center">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Simple y transparente</div>
+          <h2>Cómo funciona en 4 pasos</h2>
+          <p>De tu registro inicial hasta la bienvenida en la puerta de tu familia anfitriona.</p>
+        </div>
+        <div class="p1-steps-grid">
+          <div class="p1-step-card">
+            <span class="p1-step-num">Paso 01</span>
+            <h3>Regístrate en línea</h3>
+            <p>Completa tus datos, escuela, fechas y preferencias en 3 pasos rápidos con estimado de costo en vivo.</p>
+          </div>
+          <div class="p1-step-card">
+            <span class="p1-step-num">Paso 02</span>
+            <h3>Asegura tu reserva</h3>
+            <p>Paga tu depósito en CAD con tarjeta (Stripe/Moneris), Interac e-Transfer, transferencia o vía tu agencia.</p>
+          </div>
+          <div class="p1-step-card">
+            <span class="p1-step-num">Paso 03</span>
+            <h3>Recibe tu match</h3>
+            <p>Te enviamos el perfil completo de tu familia verificada con fotos, ubicación y tiempos de transporte.</p>
+          </div>
+          <div class="p1-step-card">
+            <span class="p1-step-num">Paso 04</span>
+            <h3>¡Bienvenido a casa!</h3>
+            <p>Coordinamos tu llegada y traslado del aeropuerto. Nuestro equipo te acompaña 24/7 durante toda tu estancia.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="p1-servicios" class="section-pad">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Soluciones integrales</div>
+          <h2>Todo lo que necesitas para tu llegada a Canadá</h2>
+        </div>
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="icon-box"><svg><use href="#ic-home"/></svg></div>
+            <h3>Homestay verificado</h3>
+            <p>Cuartos privados o compartidos con familias cuidadosamente seleccionadas y planes de 2 o 3 comidas caseras.</p>
+            <a href="#" class="service-link" onclick="openFlowModal('student');return false;">Reservar estancia →</a>
+          </div>
+          <div class="service-card">
+            <div class="icon-box icon-box-pink"><svg><use href="#ic-plane"/></svg></div>
+            <h3>Traslados del aeropuerto</h3>
+            <p>Recepción puntual en el aeropuerto y traslado seguro directo a la puerta de tu familia anfitriona.</p>
+            <a href="#" class="service-link" onclick="openFlowModal('student');return false;">Añadir traslado →</a>
+          </div>
+          <div class="service-card">
+            <div class="icon-box icon-box-sky"><svg><use href="#ic-users"/></svg></div>
+            <h3>Grupos y temporadas</h3>
+            <p>Coordinación completa para escuelas, campamentos de verano/invierno y delegaciones internacionales.</p>
+            <a href="#" class="service-link" onclick="openFlowModal('partner');return false;">Solicitar propuesta →</a>
+          </div>
+          <div class="service-card">
+            <div class="icon-box"><svg><use href="#ic-clock"/></svg></div>
+            <h3>Soporte 24/7</h3>
+            <p>Línea directa de atención para estudiantes, padres y agencias ante cualquier duda o emergencia.</p>
+            <a href="#p1-contacto" class="service-link">Contactar equipo →</a>
+          </div>
+          <div class="service-card">
+            <div class="icon-box icon-box-pink"><svg><use href="#ic-laptop"/></svg></div>
+            <h3>Portal de socios iHomeHub</h3>
+            <p>Gestión ágil de registros, estatus de asignación, facturas y perfiles de familias en tiempo real.</p>
+            <a href="#" class="service-link" onclick="openFlowModal('partner');return false;">Ir a Partner login →</a>
+          </div>
+          <div class="service-card">
+            <div class="icon-box icon-box-sky"><svg><use href="#ic-heart"/></svg></div>
+            <h3>Comunidad de familias</h3>
+            <p>Acompañamiento cercano y pagos puntuales en CAD para hogares que desean abrir sus puertas al mundo.</p>
+            <a href="#" class="service-link" onclick="openFlowModal('host');return false;">Become a host →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ciudades -->
+    <section id="p1-ciudades" class="section-pad" style="background: var(--sand-soft);">
+      <div class="container">
+        <div class="section-head center">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Presencia en Canadá</div>
+          <h2>Elige tu ciudad de estudio</h2>
+          <p>Cada ciudad contará con su propia página optimizada para SEO con barrios, escuelas cercanas y tiempos de transporte.</p>
+        </div>
+        <div class="cities-grid">
+          <div class="city-card">
+            <div class="city-thumb">
+              <img src="assets/images/toronto-city.jpg" alt="Toronto">
+              <span class="city-badge">Activa</span>
+            </div>
+            <div class="city-body">
+              <h4>Toronto</h4>
+              <div class="city-price">Desde [$XXX] CAD/sem</div>
+              <div class="city-meta">Oficina central · TTC & Go Transit</div>
+            </div>
+          </div>
+          <div class="city-card">
+            <div class="city-thumb">
+              <img src="assets/images/dinner-table.jpg" alt="Vancouver">
+              <span class="city-badge city-badge-sand">Por confirmar</span>
+            </div>
+            <div class="city-body">
+              <h4>Vancouver</h4>
+              <div class="city-price">Desde [$XXX] CAD/sem</div>
+              <div class="city-meta">Barrios residenciales · SkyTrain</div>
+            </div>
+          </div>
+          <div class="city-card">
+            <div class="city-thumb">
+              <img src="assets/images/dinner-table.jpg" alt="Montréal">
+              <span class="city-badge city-badge-sand">Por confirmar</span>
+            </div>
+            <div class="city-body">
+              <h4>Montréal</h4>
+              <div class="city-price">Desde [$XXX] CAD/sem</div>
+              <div class="city-meta">Ambiente bilingüe EN/FR</div>
+            </div>
+          </div>
+          <div class="city-card">
+            <div class="city-thumb">
+              <img src="assets/images/student-bedroom.jpg" alt="Calgary">
+              <span class="city-badge city-badge-sand">Por confirmar</span>
+            </div>
+            <div class="city-body">
+              <h4>Calgary</h4>
+              <div class="city-price">Desde [$XXX] CAD/sem</div>
+              <div class="city-meta">Hogares amplios · CTrain</div>
+            </div>
+          </div>
+          <div class="city-card">
+            <div class="city-thumb">
+              <img src="assets/images/toronto-city.jpg" alt="Ottawa">
+              <span class="city-badge city-badge-sand">Por confirmar</span>
+            </div>
+            <div class="city-body">
+              <h4>Ottawa</h4>
+              <div class="city-price">Desde [$XXX] CAD/sem</div>
+              <div class="city-meta">Capital tranquila y segura</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portal iHomeHub -->
+    <section id="p1-hub" class="section-pad">
+      <div class="container">
+        <div class="hub-banner">
+          <div>
+            <div class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span>Conectado a iHomeHub</div>
+            <h2>Todo tu programa bajo control desde un solo portal</h2>
+            <p>Registros de estudiantes, altas de agencias, aprobaciones de familias y pagos se sincronizan automáticamente por API con <strong>app.ihomehub.ca</strong>.</p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <button class="btn btn-pink btn-lg" onclick="openFlowModal('partner')">Partner login →</button>
+              <button class="btn btn-outline-white btn-lg" onclick="openFlowModal('partner')">Register my agency</button>
+            </div>
+          </div>
+          <div class="hub-mock">
+            <div class="hub-mock-top">
+              <span>iHomeHub · Partner Dashboard</span>
+              <span>app.ihomehub.ca</span>
+            </div>
+            <div class="hub-stat-row">
+              <div class="hub-stat"><strong>48</strong><span>Estudiantes activos</span></div>
+              <div class="hub-stat"><strong>100%</strong><span>Hogares verificados</span></div>
+              <div class="hub-stat"><strong>24/7</strong><span>Soporte local</span></div>
+            </div>
+            <div class="hub-list-row"><span>Reserva #IH-2027-084 · Toronto</span><span class="status-pill">Pagada</span></div>
+            <div class="hub-list-row"><span>Match Familia Miller · Norte York</span><span class="status-pill">Confirmada</span></div>
+            <div class="hub-list-row"><span>Solicitud Grupo Verano · 24 alumnos</span><span class="status-pill status-pill-pink">En revisión</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Misión y 5 Pilares -->
+    <section class="section-pad" style="background: var(--gray-light);">
+      <div class="container">
+        <div class="section-head center">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Nuestra misión</div>
+          <h2>Los 5 pilares de iHomestay</h2>
+          <p>Más que un cuarto, creamos una experiencia humana, segura y memorable en Canadá.</p>
+        </div>
+        <div class="pillars-grid">
+          <div class="pillar-card"><div class="icon-box"><svg><use href="#ic-shield"/></svg></div><h4>Confianza</h4><p>Familias con verificación de antecedentes y referencias.</p></div>
+          <div class="pillar-card"><div class="icon-box icon-box-pink"><svg><use href="#ic-check"/></svg></div><h4>Supervisión</h4><p>Visitas presenciales y seguimiento continuo.</p></div>
+          <div class="pillar-card"><div class="icon-box icon-box-sky"><svg><use href="#ic-heart"/></svg></div><h4>Calidez</h4><p>Hogares reales que te reciben como parte de la familia.</p></div>
+          <div class="pillar-card"><div class="icon-box"><svg><use href="#ic-globe"/></svg></div><h4>Comunidad</h4><p>Intercambio cultural genuino e inmersión lingüística.</p></div>
+          <div class="pillar-card"><div class="icon-box icon-box-pink"><svg><use href="#ic-clock"/></svg></div><h4>Soporte 24/7</h4><p>Equipo en Toronto listo para ayudarte cuando lo necesites.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galería real -->
+    <section class="section-pad">
+      <div class="container">
+        <div class="section-head center">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Vida real en iHomestay</div>
+          <h2>Momentos auténticos de nuestras familias y estudiantes</h2>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-item"><img src="assets/images/dinner-table.jpg" alt="Cena en familia"><div class="gallery-caption">Comidas caseras y conversación cada noche</div></div>
+          <div class="gallery-item"><img src="assets/images/student-bedroom.jpg" alt="Habitación estudiantil"><div class="gallery-caption">Espacios luminosos y cómodos para estudiar</div></div>
+          <div class="gallery-item"><img src="assets/images/toronto-city.jpg" alt="Barrio en Toronto"><div class="gallery-caption">Barrios seguros cerca del transporte</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="p1-faq" class="section-pad" style="background: var(--gray-light);">
+      <div class="container">
+        <div class="section-head center">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Preguntas frecuentes</div>
+          <h2>Resolvemos tus dudas principales</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button class="faq-q">¿Qué incluye la estancia en homestay? <span class="faq-icon">+</span></button>
+            <div class="faq-a" style="max-height:180px;"><div class="faq-a-inner">Habitación amoblada (privada o compartida), Wi-Fi, servicios incluidos, plan de 2 o 3 comidas diarias según elección y soporte 24/7 durante toda tu estancia.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">¿Cómo seleccionan y verifican a las familias anfitrionas? <span class="faq-icon">+</span></button>
+            <div class="faq-a"><div class="faq-a-inner">Realizamos visitas presenciales, verificación de antecedentes penales, revisión de seguridad de la vivienda y referencias antes de aprobar cualquier hogar.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">¿Qué métodos de pago en CAD aceptan? <span class="faq-icon">+</span></button>
+            <div class="faq-a"><div class="faq-a-inner">Aceptamos tarjeta (Visa, Mastercard, Amex vía Stripe o Moneris), Interac e-Transfer desde bancos canadienses, transferencia internacional con factura PDF y pago directo vía agencia socia.</div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">¿Cómo me registro como agencia o escuela socia? <span class="faq-icon">+</span></button>
+            <div class="faq-a"><div class="faq-a-inner">Haz clic en "Partner login" → pestaña "Register my agency". Tu solicitud queda en revisión y al aprobarse recibirás tu contrato y acceso al portal iHomeHub.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="p1-contacto" class="section-pad">
+      <div class="container">
+        <div class="contact-band">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>Estamos en Toronto</div>
+            <h2 style="font-size: clamp(26px, 3vw, 38px); margin-bottom:12px;">¿Listo para dar el siguiente paso?</h2>
+            <p style="color: var(--text-muted); font-size: 16px;">Escríbenos o agenda una llamada con nuestro equipo. Respondemos en inglés, español, francés y portugués.</p>
+            <div class="contact-details">
+              <span>📍 421 Eglinton Ave W, Suite 8, Toronto, ON M5N 1A4</span>
+              <span>📞 +1 416-579-9541 (WhatsApp disponible)</span>
+              <span>✉️ info@ihomestay.ca · info@ihomestaycanada.com</span>
+            </div>
+          </div>
+          <form class="contact-card-mini" onsubmit="event.preventDefault(); alert('Mensaje de prueba enviado (demo).');">
+            <h4 style="margin-bottom:12px; font-size:18px;">Envíanos un mensaje rápido</h4>
+            <input type="text" placeholder="Nombre completo" required>
+            <input type="email" placeholder="Correo electrónico" required>
+            <select><option>Soy estudiante</option><option>Soy agencia / escuela</option><option>Quiero ser familia anfitriona</option></select>
+            <button type="submit" class="btn btn-pink" style="width:100%;">Send request →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#" class="brand-logo" style="color:var(--white)">
+              <svg><use href="#ihome-mark"/></svg>
+              <span class="brand-wordmark"><span class="top">iHOMESTAY</span><span class="bot" style="color:var(--sand)">CANADA</span></span>
+            </a>
+            <p>Your Canadian home away from home. Conectando estudiantes, agencias, escuelas y familias anfitrionas en Canadá.</p>
+            <div class="footer-socials"><a href="#">f</a><a href="#">ig</a><a href="#">tk</a></div>
+          </div>
+          <div><h5>Estudiantes</h5><ul class="footer-list"><li><a href="#" onclick="openFlowModal('student');return false;">Student register</a></li><li><a href="#p1-perfiles">Pago en línea</a></li><li><a href="#p1-faq">Precios y FAQ</a></li></ul></div>
+          <div><h5>Socios</h5><ul class="footer-list"><li><a href="#" onclick="openFlowModal('partner');return false;">Partner login</a></li><li><a href="#" onclick="openFlowModal('partner');return false;">Register my agency</a></li><li><a href="#p1-servicios">Grupos y colegios</a></li></ul></div>
+          <div><h5>Familias & Apoyo</h5><ul class="footer-list"><li><a href="#" onclick="openFlowModal('host');return false;">Become a host</a></li><li><a href="#">Nosotros</a></li><li><a href="#">Blog / recursos</a></li><li><a href="#p1-contacto">Contacto</a></li></ul></div>
+          <div><h5>Oficina Toronto</h5><ul class="footer-list"><li>421 Eglinton Ave W, Suite 8</li><li>Toronto, ON M5N 1A4</li><li>+1 416-579-9541</li><li>info@ihomestay.ca</li></ul></div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2027 iHomestay Inc. Todos los derechos reservados.</span>
+          <div class="footer-legal-links">
+            <a href="#">Aviso de privacidad (PIPEDA)</a>
+            <a href="#">Términos</a>
+            <a href="#">Cancelación y reembolso</a>
+            <a href="#">Reglamento del estudiante</a>
+            <a href="#">Cookies</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ======================================================================
+       PROPUESTA 2: MODERNA & DINÁMICA ("Conversion First" — Navy & Estimator)
+       ====================================================================== -->
+  <div class="proposal-view" data-proposal="2">
+    <div class="topbar" style="background: var(--navy-deep);">
+      <div class="container topbar-inner">
+        <div class="topbar-left">
+          <a href="tel:+14165799541" class="topbar-link"><svg width="14" height="14"><use href="#ic-phone"/></svg> +1 416-579-9541</a>
+          <a href="mailto:info@ihomestay.ca" class="topbar-link"><svg width="14" height="14"><use href="#ic-mail"/></svg> info@ihomestay.ca</a>
+        </div>
+        <div class="topbar-right">
+          <span style="color:var(--sand); font-weight:700;">★ Nuevo Portal iHomeHub 2027</span>
+          <div class="lang-switch">
+            <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+            <button class="lang-btn active" data-lang="es" onclick="setLang('es')">ES</button>
+            <button class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+            <button class="lang-btn" data-lang="pt" onclick="setLang('pt')">PT</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <header class="navbar navbar-dark">
+      <div class="container navbar-inner">
+        <a href="#" class="brand-logo">
+          <svg><use href="#ihome-mark"/></svg>
+          <span class="brand-wordmark"><span class="top">iHOMESTAY</span><span class="bot">CANADA</span></span>
+        </a>
+        <nav class="nav-links">
+          <a href="#p2-bento" data-i18n="navServices">Servicios</a>
+          <a href="#p2-perfiles" data-i18n="navStudents">Estudiantes</a>
+          <a href="#p2-ciudades" data-i18n="navCities">Ciudades</a>
+          <a href="#p2-faq" data-i18n="navFaq">FAQ</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="btn btn-outline-white btn-sm" onclick="openFlowModal('partner')" data-i18n="partnerLogin">Partner login</button>
+          <button class="btn btn-purple btn-sm" onclick="openFlowModal('host')" data-i18n="becomeHost">Become a host</button>
+          <button class="btn btn-pink btn-sm" onclick="openFlowModal('student')" data-i18n="studentRegister">Student register</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero P2: High-Conversion Dark Hero + Live Cost Estimator -->
+    <section class="p2-hero">
+      <div class="container p2-hero-grid">
+        <div>
+          <div class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span>Propuesta 2 · Conversión instantánea</div>
+          <h1>Reserva tu <span>homestay ideal</span> en Canadá con cotización en vivo</h1>
+          <p>La plataforma más rápida y clara para reservar estancias, gestionar agencias desde iHomeHub y recibir pagos seguros en CAD.</p>
+          <div class="p2-audience-row">
+            <button class="p2-aud-chip active" data-aud="student" onclick="renderAudience('student')">Estudiante</button>
+            <button class="p2-aud-chip" data-aud="agency" onclick="renderAudience('agency')">Agencia</button>
+            <button class="p2-aud-chip" data-aud="school" onclick="renderAudience('school')">Escuela</button>
+            <button class="p2-aud-chip" data-aud="host" onclick="renderAudience('host')">Familia</button>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button class="btn btn-pink btn-lg" onclick="openFlowModal('student')">Iniciar registro →</button>
+            <button class="btn btn-outline-white btn-lg" onclick="openFlowModal('partner')">Acceso iHomeHub</button>
+          </div>
+        </div>
+
+        <!-- Interactive Live Cost Estimator -->
+        <div class="estimator-card">
+          <div class="estimator-head">
+            <h3>Estimador rápido</h3>
+            <span class="estimator-tag">Precios demo CAD</span>
+          </div>
+          <div class="est-field">
+            <label for="estCity">Ciudad de estudio</label>
+            <select id="estCity">
+              <option value="toronto">Toronto (Activa)</option>
+              <option value="vancouver">Vancouver (Por confirmar)</option>
+              <option value="montreal">Montréal (Por confirmar)</option>
+              <option value="calgary">Calgary (Por confirmar)</option>
+              <option value="ottawa">Ottawa (Por confirmar)</option>
+            </select>
+          </div>
+          <div class="est-row">
+            <div class="est-field">
+              <label for="estRoom">Tipo de cuarto</label>
+              <select id="estRoom">
+                <option value="private">Privado</option>
+                <option value="shared">Compartido</option>
+              </select>
+            </div>
+            <div class="est-field">
+              <label for="estMeals">Plan de comidas</label>
+              <select id="estMeals">
+                <option value="2">2 comidas/día</option>
+                <option value="3">3 comidas/día</option>
+                <option value="0">Sin comidas</option>
+              </select>
+            </div>
+          </div>
+          <div class="est-row">
+            <div class="est-field">
+              <label for="estWeeks">Semanas</label>
+              <input id="estWeeks" type="number" min="1" max="52" value="4">
+            </div>
+            <div class="est-field" style="display:flex; align-items:flex-end; padding-bottom:10px;">
+              <label style="display:flex; align-items:center; gap:8px; text-transform:none; letter-spacing:0; font-size:13px; color:var(--navy); cursor:pointer;">
+                <input id="estTransfer" type="checkbox" style="width:auto; margin:0;"> Traslado aeropuerto
+              </label>
+            </div>
+          </div>
+          <div class="est-summary">
+            <div>
+              <div style="font-size:12px; font-weight:700; color:var(--violet);">Estimado total</div>
+              <div class="est-note">Tarifas 2027 por confirmar por iHomestay</div>
+            </div>
+            <div class="est-total" id="estTotal">$1,280 CAD</div>
+          </div>
+          <button class="btn btn-pink btn-lg" style="width:100%;" onclick="openFlowModal('student')">Continuar a Student register →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metrics Strip -->
+    <div class="metrics-strip">
+      <div class="container metrics-grid">
+        <div><div class="metric-val">&lt; 2.5s</div><div class="metric-lbl">Carga móvil objetivo (PageSpeed 90+)</div></div>
+        <div><div class="metric-val">4 Idiomas</div><div class="metric-lbl">EN · ES · FR · PT con URL propia</div></div>
+        <div><div class="metric-val">24/7</div><div class="metric-lbl">Soporte en Canadá y WhatsApp</div></div>
+        <div><div class="metric-val">100% API</div><div class="metric-lbl">Conectado a app.ihomehub.ca</div></div>
+      </div>
+    </div>
+
+    <!-- Bento Grid Services & Pillars -->
+    <section id="p2-bento" class="section-pad">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Arquitectura Bento</div>
+          <h2>Ecosistema digital para estudiantes, familias y socios</h2>
+        </div>
+        <div class="bento-grid">
+          <div class="bento-card bento-span-7 bento-navy">
+            <div class="eyebrow eyebrow-light">iHomeHub Portal</div>
+            <h3 style="font-size:28px; margin-bottom:10px;">Un solo panel para agencias y escuelas</h3>
+            <p style="margin-bottom:20px;">Sigue en vivo el estado de cada alumno, accede a tarifas netas, descarga facturas PDF y utiliza el pago consolidado "Paga mi agencia".</p>
+            <button class="btn btn-pink" onclick="openFlowModal('partner')">Partner login →</button>
+          </div>
+          <div class="bento-card bento-span-5 bento-photo">
+            <img src="assets/images/dinner-table.jpg" alt="Familia anfitriona">
+          </div>
+          <div class="bento-card bento-span-4 bento-sand">
+            <div class="icon-box"><svg><use href="#ic-shield"/></svg></div>
+            <h3 style="font-size:20px; margin-bottom:8px;">Familias 100% verificadas</h3>
+            <p style="font-size:14px; color:var(--text-muted);">Visitas presenciales, verificación de antecedentes y supervisión continua.</p>
+          </div>
+          <div class="bento-card bento-span-4">
+            <div class="icon-box icon-box-pink"><svg><use href="#ic-plane"/></svg></div>
+            <h3 style="font-size:20px; margin-bottom:8px;">Traslado del aeropuerto</h3>
+            <p style="font-size:14px; color:var(--text-muted);">Recepción segura a tu llegada y entrega directa con tu familia.</p>
+          </div>
+          <div class="bento-card bento-span-4 bento-pink">
+            <h3 style="font-size:22px; margin-bottom:10px;">¿Tienes un cuarto disponible?</h3>
+            <p style="font-size:14px; margin-bottom:18px;">Genera ingreso mensual en CAD hospedando estudiantes internacionales.</p>
+            <button class="btn btn-outline-white btn-sm" onclick="openFlowModal('host')">Become a host →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Audience Tabs -->
+    <section id="p2-perfiles" class="section-pad" style="background: var(--gray-light);">
+      <div class="container">
+        <div class="section-head center">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Por perfil</div>
+          <h2>Experiencias enfocadas en conversión</h2>
+        </div>
+        <div class="audience-pills" style="justify-content:center; margin-bottom:26px;">
+          <button class="aud-pill active" data-aud="student" onclick="renderAudience('student')">Estudiantes</button>
+          <button class="aud-pill" data-aud="agency" onclick="renderAudience('agency')">Agencias</button>
+          <button class="aud-pill" data-aud="school" onclick="renderAudience('school')">Escuelas</button>
+          <button class="aud-pill" data-aud="host" onclick="renderAudience('host')">Familias</button>
+          <button class="aud-pill" data-aud="parent" onclick="renderAudience('parent')">Padres</button>
+        </div>
+        <div class="audience-panel audience-panel-target"></div>
+      </div>
+    </section>
+
+    <!-- Cities + FAQ -->
+    <section id="p2-ciudades" class="section-pad">
+      <div class="container">
+        <div class="section-head center">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Ciudades SEO</div>
+          <h2>5 destinos clave en Canadá</h2>
+        </div>
+        <div class="cities-grid">
+          <div class="city-card"><div class="city-thumb"><img src="assets/images/toronto-city.jpg" alt="Toronto"><span class="city-badge">Activa</span></div><div class="city-body"><h4>Toronto</h4><div class="city-price">Desde [$XXX]</div><div class="city-meta">Sede principal</div></div></div>
+          <div class="city-card"><div class="city-thumb"><img src="assets/images/dinner-table.jpg" alt="Vancouver"><span class="city-badge city-badge-sand">Por confirmar</span></div><div class="city-body"><h4>Vancouver</h4><div class="city-price">Desde [$XXX]</div><div class="city-meta">Costa oeste</div></div></div>
+          <div class="city-card"><div class="city-thumb"><img src="assets/images/dinner-table.jpg" alt="Montréal"><span class="city-badge city-badge-sand">Por confirmar</span></div><div class="city-body"><h4>Montréal</h4><div class="city-price">Desde [$XXX]</div><div class="city-meta">Bilingüe EN/FR</div></div></div>
+          <div class="city-card"><div class="city-thumb"><img src="assets/images/student-bedroom.jpg" alt="Calgary"><span class="city-badge city-badge-sand">Por confirmar</span></div><div class="city-body"><h4>Calgary</h4><div class="city-price">Desde [$XXX]</div><div class="city-meta">Alberta</div></div></div>
+          <div class="city-card"><div class="city-thumb"><img src="assets/images/toronto-city.jpg" alt="Ottawa"><span class="city-badge city-badge-sand">Por confirmar</span></div><div class="city-body"><h4>Ottawa</h4><div class="city-price">Desde [$XXX]</div><div class="city-meta">Capital federal</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="p2-faq" class="section-pad" style="background: var(--gray-light);">
+      <div class="container">
+        <div class="section-head center"><div class="eyebrow"><span class="eyebrow-dot"></span>FAQ</div><h2>Respuestas rápidas</h2></div>
+        <div class="faq-list">
+          <div class="faq-item"><button class="faq-q">¿Puedo guardar mi avance en Student register? <span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Sí. En el paso 1 se guarda tu progreso automáticamente para que puedas retomar la reserva cuando quieras.</div></div></div>
+          <div class="faq-item"><button class="faq-q">¿Cómo funciona el pago con Interac e-Transfer? <span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Recibirás las instrucciones exactas y tu número de reserva como referencia para confirmar tu pago desde cualquier banco canadiense.</div></div></div>
+          <div class="faq-item"><button class="faq-q">¿iHomestay ve los datos de mi tarjeta? <span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">No. Los pagos con tarjeta se procesan directamente en Stripe o Moneris; iHomestay nunca ve ni almacena números de tarjeta.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom" style="border:none; padding-top:0;">
+          <span>© 2027 iHomestay Inc. · 421 Eglinton Ave W, Suite 8, Toronto, ON M5N 1A4 · +1 416-579-9541</span>
+          <div class="footer-legal-links"><a href="#">PIPEDA & CASL</a><a href="#">Términos</a><a href="#">info@ihomestay.ca</a></div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ======================================================================
+       PROPUESTA 3: INSTITUCIONAL & ELEGANTE ("Trusted Partner")
+       ====================================================================== -->
+  <div class="proposal-view" data-proposal="3">
+    <div class="topbar" style="background: var(--white); color: var(--navy); border-bottom: 1px solid var(--gray-border);">
+      <div class="container topbar-inner">
+        <div class="topbar-left">
+          <a href="tel:+14165799541" class="topbar-link" style="color:var(--navy); font-weight:600;">+1 416-579-9541</a>
+          <a href="mailto:info@ihomestay.ca" class="topbar-link" style="color:var(--text-muted);">info@ihomestay.ca</a>
+        </div>
+        <div class="topbar-right">
+          <div class="lang-switch" style="background: var(--gray-light);">
+            <button class="lang-btn" style="color:var(--navy)" data-lang="en" onclick="setLang('en')">EN</button>
+            <button class="lang-btn active" style="background:var(--navy); color:var(--white)" data-lang="es" onclick="setLang('es')">ES</button>
+            <button class="lang-btn" style="color:var(--navy)" data-lang="fr" onclick="setLang('fr')">FR</button>
+            <button class="lang-btn" style="color:var(--navy)" data-lang="pt" onclick="setLang('pt')">PT</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="#" class="brand-logo">
+          <svg><use href="#ihome-mark"/></svg>
+          <span class="brand-wordmark"><span class="top">iHOMESTAY</span><span class="bot">CANADA</span></span>
+        </a>
+        <nav class="nav-links">
+          <a href="#p3-proceso" data-i18n="navStudents">Estudiantes</a>
+          <a href="#p3-ciudades" data-i18n="navCities">Ciudades</a>
+          <a href="#p3-pilares">Estándar de calidad</a>
+          <a href="#p3-faq" data-i18n="navFaq">FAQ</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="btn btn-outline-navy btn-sm" onclick="openFlowModal('partner')" data-i18n="partnerLogin">Partner login</button>
+          <button class="btn btn-purple btn-sm" onclick="openFlowModal('host')" data-i18n="becomeHost">Become a host</button>
+          <button class="btn btn-pink btn-sm" onclick="openFlowModal('student')" data-i18n="studentRegister">Student register</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero P3: Panoramic Editorial + Integrated Gateway Bar -->
+    <section class="p3-hero">
+      <img class="p3-hero-bg" src="assets/images/toronto-city.jpg" alt="Barrio residencial en Toronto">
+      <div class="p3-hero-overlay"></div>
+      <div class="p3-hero-content">
+        <div class="eyebrow eyebrow-light" style="justify-content:center;"><span class="eyebrow-dot"></span>Propuesta 3 · Prestigio & Confianza Institucional</div>
+        <h1>Excelencia en alojamiento familiar para estudiantes, escuelas y agencias</h1>
+        <p>Respaldo académico, procesos auditados en persona y atención personalizada desde nuestra oficina central en Toronto.</p>
+        <div class="p3-hero-ctas">
+          <button class="btn btn-pink btn-lg" onclick="openFlowModal('student')">Student register →</button>
+          <button class="btn btn-outline-white btn-lg" onclick="openFlowModal('partner')">Partner with us</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="container p3-gateway-wrap">
+      <div class="p3-gateway">
+        <button class="p3-gw-btn active" data-aud="student" onclick="renderAudience('student'); document.getElementById('p3-perfiles').scrollIntoView({behavior:'smooth'});">
+          <strong>Soy estudiante</strong><span>Cuartos, comidas y reserva →</span>
+        </button>
+        <button class="p3-gw-btn" data-aud="agency" onclick="renderAudience('agency'); document.getElementById('p3-perfiles').scrollIntoView({behavior:'smooth'});">
+          <strong>Agencia socia</strong><span>Tarifas netas y portal →</span>
+        </button>
+        <button class="p3-gw-btn" data-aud="school" onclick="renderAudience('school'); document.getElementById('p3-perfiles').scrollIntoView({behavior:'smooth'});">
+          <strong>Escuela / College</strong><span>Grupos y supervisión →</span>
+        </button>
+        <button class="p3-gw-btn" data-aud="host" onclick="renderAudience('host'); document.getElementById('p3-perfiles').scrollIntoView({behavior:'smooth'});">
+          <strong>Familia anfitriona</strong><span>Requisitos y solicitud →</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Audience Panel -->
+    <section id="p3-perfiles" class="section-pad">
+      <div class="container">
+        <div class="audience-panel audience-panel-target"></div>
+      </div>
+    </section>
+
+    <!-- Horizontal Timeline -->
+    <section id="p3-proceso" class="section-pad" style="background: var(--gray-light);">
+      <div class="container">
+        <div class="section-head center">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Metodología comprobada</div>
+          <h2>Proceso de asignación en 4 etapas</h2>
+        </div>
+        <div class="p3-timeline">
+          <div class="p3-tl-step"><div class="p3-tl-num">1</div><h4>Registro guiado</h4><p>Datos académicos, fechas, dieta, alergias y preferencias personales.</p></div>
+          <div class="p3-tl-step"><div class="p3-tl-num">2</div><h4>Validación y pago</h4><p>Confirmación de depósito en CAD y emisión automática de recibo.</p></div>
+          <div class="p3-tl-step"><div class="p3-tl-num">3</div><h4>Selección curada</h4><p>Asignación de familia verificada cerca de la ruta de transporte a tu escuela.</p></div>
+          <div class="p3-tl-step"><div class="p3-tl-num">4</div><h4>Acompañamiento</h4><p>Recepción, traslado opcional y seguimiento continuo 24/7.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- City Comparison Table (Institutional elegance) -->
+    <section id="p3-ciudades" class="section-pad">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Cobertura 2027</div>
+          <h2>Comparativa de ciudades en Canadá</h2>
+          <p>Tabla institucional pensada para consejeros educativos, padres y escuelas socias.</p>
+        </div>
+        <div class="city-table-wrap">
+          <table class="city-table">
+            <thead>
+              <tr><th>Ciudad</th><th>Estado</th><th>Transporte principal</th><th>Planes de comida</th><th>Tarifa semanal</th><th>Acción</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Toronto</strong></td><td><span style="color:#0a8754; font-weight:700;">● Operación activa</span></td><td>TTC Subway, Bus & GO</td><td>2 o 3 comidas</td><td><strong>Desde [$XXX] CAD</strong></td><td><button class="btn btn-pink btn-sm" onclick="openFlowModal('student')">Reservar</button></td></tr>
+              <tr><td><strong>Vancouver</strong></td><td><span style="color:var(--purple); font-weight:700;">● Por confirmar</span></td><td>SkyTrain & Bus</td><td>2 o 3 comidas</td><td>[$XXX] CAD</td><td><button class="btn btn-ghost btn-sm" onclick="openFlowModal('partner')">Consultar</button></td></tr>
+              <tr><td><strong>Montréal</strong></td><td><span style="color:var(--purple); font-weight:700;">● Por confirmar</span></td><td>Metro STM (EN/FR)</td><td>2 o 3 comidas</td><td>[$XXX] CAD</td><td><button class="btn btn-ghost btn-sm" onclick="openFlowModal('partner')">Consultar</button></td></tr>
+              <tr><td><strong>Calgary</strong></td><td><span style="color:var(--purple); font-weight:700;">● Por confirmar</span></td><td>CTrain & Bus</td><td>2 o 3 comidas</td><td>[$XXX] CAD</td><td><button class="btn btn-ghost btn-sm" onclick="openFlowModal('partner')">Consultar</button></td></tr>
+              <tr><td><strong>Ottawa</strong></td><td><span style="color:var(--purple); font-weight:700;">● Por confirmar</span></td><td>OC Transpo</td><td>2 o 3 comidas</td><td>[$XXX] CAD</td><td><button class="btn btn-ghost btn-sm" onclick="openFlowModal('partner')">Consultar</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pillars & Office -->
+    <section id="p3-pilares" class="section-pad" style="background: var(--navy); color:var(--white);">
+      <div class="container">
+        <div class="section-head center">
+          <div class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span>Compromiso iHomestay</div>
+          <h2 style="color:var(--white)">Respaldado por procesos verificables</h2>
+        </div>
+        <div class="pillars-grid">
+          <div class="pillar-card" style="background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.12);"><div class="icon-box icon-box-dark"><svg><use href="#ic-shield"/></svg></div><h4 style="color:#fff">Confianza</h4><p style="color:rgba(255,255,255,.72)">Antecedentes y referencias validadas.</p></div>
+          <div class="pillar-card" style="background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.12);"><div class="icon-box icon-box-dark"><svg><use href="#ic-check"/></svg></div><h4 style="color:#fff">Supervisión</h4><p style="color:rgba(255,255,255,.72)">Inspección presencial de cada casa.</p></div>
+          <div class="pillar-card" style="background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.12);"><div class="icon-box icon-box-dark"><svg><use href="#ic-heart"/></svg></div><h4 style="color:#fff">Calidez</h4><p style="color:rgba(255,255,255,.72)">Hogares seleccionados por trato humano.</p></div>
+          <div class="pillar-card" style="background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.12);"><div class="icon-box icon-box-dark"><svg><use href="#ic-globe"/></svg></div><h4 style="color:#fff">Cumplimiento</h4><p style="color:rgba(255,255,255,.72)">PIPEDA, CASL y WCAG 2.1 AA.</p></div>
+          <div class="pillar-card" style="background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.12);"><div class="icon-box icon-box-dark"><svg><use href="#ic-clock"/></svg></div><h4 style="color:#fff">Soporte 24/7</h4><p style="color:rgba(255,255,255,.72)">Atención directa desde Toronto.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="p3-faq" class="section-pad">
+      <div class="container">
+        <div class="section-head center"><div class="eyebrow"><span class="eyebrow-dot"></span>Información clave</div><h2>Preguntas frecuentes</h2></div>
+        <div class="faq-list">
+          <div class="faq-item"><button class="faq-q">¿Aceptan reservas de menores de edad? <span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Sí. Contamos con protocolos especiales de supervisión, verificación estricta y comunicación directa con los padres o tutores.</div></div></div>
+          <div class="faq-item"><button class="faq-q">¿Cómo solicito una propuesta para grupos escolares? <span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Desde el botón "Partner with us" o escribiendo a info@ihomestay.ca con fechas estimadas, número de estudiantes y campus destino.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom" style="border:none; padding-top:0;">
+          <span>© 2027 iHomestay Inc. · 421 Eglinton Ave W, Suite 8, Toronto, ON M5N 1A4</span>
+          <div class="footer-legal-links"><a href="#">Aviso de privacidad</a><a href="#">Términos</a><a href="#">Cancelación</a><a href="#">info@ihomestay.ca</a></div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/14165799541" target="_blank" rel="noopener" class="whatsapp-fab" aria-label="WhatsApp iHomestay">
+    <svg><use href="#ic-wa"/></svg>
+  </a>
+
+  <!-- Floating Proposal Switcher -->
+  <div class="proposal-switcher" role="navigation" aria-label="Selector de propuestas">
+    <span class="switcher-label">Propuestas</span>
+    <button class="switcher-btn active" data-target="1" onclick="setProposal(1)"><span class="switcher-dot"></span>1 · Cálida Editorial</button>
+    <button class="switcher-btn" data-target="2" onclick="setProposal(2)"><span class="switcher-dot"></span>2 · Moderna Conversión</button>
+    <button class="switcher-btn" data-target="3" onclick="setProposal(3)"><span class="switcher-dot"></span>3 · Institucional</button>
+    <button class="switcher-btn switcher-compare" onclick="openCompareModal()">Comparar</button>
+  </div>
+
+  <!-- Compare Modal -->
+  <div class="modal-backdrop" id="compareModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('compareModal')">×</button>
+      <div class="eyebrow"><span class="eyebrow-dot"></span>Comparativa ejecutiva</div>
+      <h3 style="font-size: 28px;">Las 3 propuestas del Home · iHomestay 2027</h3>
+      <p style="color: var(--text-muted); font-size: 14.5px; margin-top:6px;">Todas cumplen el 100% del brief: colores oficiales, tipografía Nunito/Inter, 4 idiomas (EN·ES·FR·PT), 3 CTAs fijos, secciones requeridas e integración iHomeHub.</p>
+      <div class="compare-grid">
+        <div class="compare-col">
+          <div class="compare-tag">Propuesta 1</div>
+          <h4>Cálida & Editorial</h4>
+          <ul>
+            <li>Fondo claro con tonos Arena (#F5DD90) y blanco</li>
+            <li>Collage fotográfico familiar y trato cercano</li>
+            <li>Ideal para <strong>padres y estudiantes</strong> que buscan calidez y confianza</li>
+          </ul>
+          <button class="btn btn-pink btn-sm" onclick="setProposal(1); closeModal('compareModal');">Ver Propuesta 1</button>
+        </div>
+        <div class="compare-col">
+          <div class="compare-tag">Propuesta 2</div>
+          <h4>Moderna & Conversión</h4>
+          <ul>
+            <li>Hero navy/violeta de alto contraste + <strong>Estimador CAD en vivo</strong></li>
+            <li>Bento grid moderno destacando iHomeHub</li>
+            <li>Ideal para <strong>maximizar registros rápidos</strong> y socios tech</li>
+          </ul>
+          <button class="btn btn-purple btn-sm" onclick="setProposal(2); closeModal('compareModal');">Ver Propuesta 2</button>
+        </div>
+        <div class="compare-col">
+          <div class="compare-tag">Propuesta 3</div>
+          <h4>Institucional & Elegante</h4>
+          <ul>
+            <li>Hero panorámico simétrico + barra de acceso rápido</li>
+            <li>Timeline horizontal y tabla comparativa de ciudades</li>
+            <li>Ideal para <strong>escuelas, colleges y agencias globales</strong></li>
+          </ul>
+          <button class="btn btn-outline-navy btn-sm" onclick="setProposal(3); closeModal('compareModal');">Ver Propuesta 3</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Flow Preview Modal -->
+  <div class="modal-backdrop" id="flowModal">
+    <div class="modal-box" style="max-width: 620px;">
+      <button class="modal-close" onclick="closeModal('flowModal')">×</button>
+      <div id="flowModalContent"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
