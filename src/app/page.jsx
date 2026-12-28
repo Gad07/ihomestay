@@ -1,5 +1,5 @@
-import HomeShowcase from '@/components/HomeShowcase';
+import ProposalTwo from '@/components/ProposalTwo';
 
 export default function HomePage() {
-  return <HomeShowcase />;
+  return <ProposalTwo />;
 }

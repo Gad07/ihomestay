@@ -1,14 +1,14 @@
 import './globals.css';
 
 export const metadata = {
-  title: 'iHomestay Canada 2027 — 3 Propuestas de Rediseño',
+  title: 'iHomestay Canada — Homestay, Co-Living & Leasing in Toronto, Montreal & Vancouver',
   description:
-    'Tres direcciones creativas para ihomestay.ca: Editorial de Alto Impacto, Oscura Tecnológica y Cálida Orgánica.',
+    'Authentic and cultural accommodation experiences for international students in Canada. Homestay, Co-Living, Leasing Program, Agencies & Schools, and Host Families.',
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="es">
+    <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
