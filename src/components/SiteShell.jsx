@@ -5,7 +5,8 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { SOCIAL_LINKS } from '@/data/content';
 import { SITE_CONTACT } from '@/data/ihomestayData';
-import { BrandMark, Icon } from './Icons';
+import { BrandMark } from './Icons';
+import WhatsAppWidget from './WhatsAppWidget';
 
 export function RollButton({ label, dark = false, onClick, type = 'button', className = '' }) {
   return (
@@ -137,7 +138,7 @@ export default function SiteShell({ children }) {
 
   return (
     <div className="ts-root">
-      <header className={`ts-nav ${navScrolled ? 'is-scrolled' : ''}`}>
+      <header className={`ts-nav ${navScrolled ? 'is-scrolled' : ''} ${mobileOpen ? 'is-menu-open' : ''}`}>
         <div className="ts-nav-inner">
           <Link href="/" className="ts-nav-brand" aria-label="iHomestay Canada Home">
             <BrandMark />
@@ -377,8 +378,23 @@ export default function SiteShell({ children }) {
             </button>
           </div>
           <div className="ts-mobile-foot">
-            <span>{SITE_CONTACT.phone}</span>
-            <span>{SITE_CONTACT.email}</span>
+            <div className="ts-mobile-langs" role="group" aria-label="Language">
+              {['EN', 'ES', 'FR', 'PT'].map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  className={lang === code ? 'is-active' : ''}
+                  onClick={() => setLang(code)}
+                >
+                  {code}
+                </button>
+              ))}
+            </div>
+            <div className="ts-mobile-contact-row">
+              <a href={SITE_CONTACT.phoneHref}>{SITE_CONTACT.phone}</a>
+              <span>·</span>
+              <a href={`mailto:${SITE_CONTACT.email}`}>{SITE_CONTACT.email}</a>
+            </div>
           </div>
         </div>
       )}
@@ -463,19 +479,14 @@ export default function SiteShell({ children }) {
         </div>
       </footer>
 
-      {/* Floating WhatsApp Support Button (+1 416-579-9541 · Brief Requirement) */}
-      <a
-        href={SITE_CONTACT.whatsappHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="ts-wa-float"
-        aria-label="Chat with iHomestay Canada on WhatsApp (+1 416-579-9541)"
-      >
-        <span className="ts-wa-tooltip" aria-hidden="true">Chat with us · 24/7</span>
-        <span className="ts-wa-orb">
-          <Icon name="wa" size={26} />
-        </span>
-      </a>
+      {/* Quiet Floating Proposal Switcher Pill */}
+      <div className="sp-proposal-switch" role="navigation" aria-label="Switch proposal">
+        <Link href="/propuesta-1">1 · Orbital</Link>
+        <span className="is-current">2 · Arquitectónica</span>
+      </div>
+
+      {/* Interactive Floating WhatsApp Concierge Widget */}
+      <WhatsAppWidget />
 
       {/* Official Security Login Modal (#login-modal) */}
       {loginOpen && (

@@ -6,10 +6,10 @@ import SiteShell from '@/components/SiteShell';
 import { SITE_CONTACT } from '@/data/ihomestayData';
 
 const JOTFORM_ID = '220667144424857';
-const JOTFORM_URL = `https://pci.jotform.com/form/${JOTFORM_ID}`;
+const JOTFORM_URL = `https://form.jotform.com/${JOTFORM_ID}`;
 
 export default function PaymentPage() {
-  const [iframeHeight, setIframeHeight] = useState(260);
+  const [iframeHeight, setIframeHeight] = useState(520);
 
   useEffect(() => {
     const onMessage = (e) => {
@@ -17,8 +17,8 @@ export default function PaymentPage() {
       const args = e.data.split(':');
       if (args[0] === 'setHeight' && args[1]) {
         const next = parseInt(args[1], 10);
-        if (!Number.isNaN(next) && next > 160) {
-          setIframeHeight(next + 16);
+        if (!Number.isNaN(next) && next > 220) {
+          setIframeHeight(next + 32);
         }
       }
     };
@@ -54,16 +54,17 @@ export default function PaymentPage() {
                 id={`JotFormIFrame-${JOTFORM_ID}`}
                 title="iHomestay Canada — Online Payment Form"
                 src={JOTFORM_URL}
+                width="100%"
                 allow="payment *; geolocation; microphone; camera; fullscreen"
                 className="ts-jotform-frame"
-                style={{ height: `${iframeHeight}px` }}
+                style={{ width: '100%', minWidth: '100%', height: `${iframeHeight}px`, border: 'none', display: 'block' }}
               />
             </div>
 
             <div className="ts-jotform-fallback">
               <span>Having trouble viewing the form?</span>
               <a
-                href={`https://form.jotform.com/${JOTFORM_ID}`}
+                href={JOTFORM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
               >
