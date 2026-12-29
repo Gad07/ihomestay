@@ -479,12 +479,6 @@ export default function SiteShell({ children }) {
         </div>
       </footer>
 
-      {/* Quiet Floating Proposal Switcher Pill */}
-      <div className="sp-proposal-switch" role="navigation" aria-label="Switch proposal">
-        <Link href="/propuesta-1">1 · Orbital</Link>
-        <span className="is-current">2 · Arquitectónica</span>
-      </div>
-
       {/* Interactive Floating WhatsApp Concierge Widget */}
       <WhatsAppWidget />
 

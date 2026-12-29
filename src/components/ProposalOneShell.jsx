@@ -246,12 +246,6 @@ export default function ProposalOneShell({ children }) {
 
       <main>{children}</main>
 
-      {/* Proposal Switcher Floating Pill (Jump between Proposal 1 & Proposal 2) */}
-      <div className="sp-proposal-switch" role="navigation" aria-label="Switch proposal">
-        <span className="is-current">1 · Orbital</span>
-        <Link href="/">2 · Arquitectónica</Link>
-      </div>
-
       {/* Editorial Black Footer with White-Fade iHOMESTAY Wordmark */}
       <footer className="ts-footer">
         <div className="ts-footer-wrap">
