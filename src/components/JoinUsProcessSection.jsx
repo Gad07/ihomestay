@@ -11,6 +11,34 @@ const DEFAULT_STEP_ICONS = [
   { icon: 'check', tone: 'ts-ico-sky' },
 ];
 
+export function FaqAccordionList({ faqs = [] }) {
+  const [openFaq, setOpenFaq] = useState(0);
+
+  return (
+    <div className="ts-faq-list">
+      {faqs.map((item, idx) => {
+        const isOpen = openFaq === idx;
+        return (
+          <div key={item.q} className={`ts-faq-item ${isOpen ? 'is-open' : ''}`}>
+            <button
+              type="button"
+              className="ts-faq-q"
+              aria-expanded={isOpen}
+              onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+            >
+              <span>{item.q}</span>
+              <span className="ts-faq-plus" aria-hidden="true">
+                {isOpen ? '−' : '+'}
+              </span>
+            </button>
+            {isOpen && <p className="ts-faq-a">{item.a}</p>}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 export default function JoinUsProcessSection({
   heading,
   subheading,
@@ -20,8 +48,6 @@ export default function JoinUsProcessSection({
   ctaHref,
   ctaLabel,
 }) {
-  const [openFaq, setOpenFaq] = useState(0);
-
   return (
     <>
       {/* Step-by-Step Process Section — Light Purple Surface + Elevated Icon Cards */}
@@ -93,27 +119,7 @@ export default function JoinUsProcessSection({
               </Link>
             </div>
 
-            <div className="ts-faq-list">
-              {faqs.map((item, idx) => {
-                const isOpen = openFaq === idx;
-                return (
-                  <div key={item.q} className={`ts-faq-item ${isOpen ? 'is-open' : ''}`}>
-                    <button
-                      type="button"
-                      className="ts-faq-q"
-                      aria-expanded={isOpen}
-                      onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                    >
-                      <span>{item.q}</span>
-                      <span className="ts-faq-plus" aria-hidden="true">
-                        {isOpen ? '−' : '+'}
-                      </span>
-                    </button>
-                    {isOpen && <p className="ts-faq-a">{item.a}</p>}
-                  </div>
-                );
-              })}
-            </div>
+            <FaqAccordionList faqs={faqs} />
           </div>
         </section>
       )}

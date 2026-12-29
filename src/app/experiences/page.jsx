@@ -3,9 +3,9 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import ArchitecturalHero from '@/components/ArchitecturalHero';
+import DestinationsGrid from '@/components/DestinationsGrid';
 import { Icon } from '@/components/Icons';
-import SiteShell, { RollLink } from '@/components/SiteShell';
-import { DESTINATIONS_DATA } from '@/data/ihomestayData';
+import SiteShell from '@/components/SiteShell';
 
 const EXPERIENCE_STORIES = [
   {
@@ -420,24 +420,7 @@ export default function ExperiencesPage() {
           </Link>
         </div>
 
-        <div className="ts-ed-cities">
-          {DESTINATIONS_DATA.map((d, idx) => (
-            <Link key={d.id} href={`/destinations/${d.id}`} className="ts-ed-city">
-              <div className="ts-ed-city-media">
-                <img src={d.img} alt={`${d.name} student experience`} loading="lazy" />
-              </div>
-              <div className="ts-ed-city-meta">
-                <span className="ts-ed-city-num tabular">0{idx + 1}</span>
-                <span className="ts-ed-city-transit">{d.transit}</span>
-              </div>
-              <div className="ts-ed-city-row">
-                <h3>{d.name}</h3>
-                <span className="ts-ed-city-arrow">→</span>
-              </div>
-              <p className="ts-ed-city-sub">{d.tagline}</p>
-            </Link>
-          ))}
-        </div>
+        <DestinationsGrid altSuffix="student experience" />
       </section>
 
       {lightboxIdx !== null && visibleMoments[lightboxIdx] && (

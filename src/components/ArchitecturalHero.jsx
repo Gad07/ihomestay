@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { RollLink } from './SiteShell';
 
-function WordReveal({ text, inView }) {
+export function WordReveal({ text, inView }) {
   const words = text.split(' ');
   return (
     <span className={inView ? 'ts-inview' : ''}>

@@ -3,12 +3,14 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import {
-  DESTINATIONS_DATA,
   PARTNER_LOGOS,
   SITE_CONTACT,
 } from '@/data/ihomestayData';
 import { JOIN_US_NAV, SERVICES_NAV } from '@/data/navigationData';
+import { WordReveal } from './ArchitecturalHero';
+import DestinationsGrid from './DestinationsGrid';
 import { Icon } from './Icons';
+import { FaqAccordionList } from './JoinUsProcessSection';
 import SiteShell, { RollLink } from './SiteShell';
 
 const HERO_HEX_PHOTOS = [
@@ -61,27 +63,11 @@ const TESTIMONIALS = [
   },
 ];
 
-function WordReveal({ text, inView }) {
-  const words = text.split(' ');
-  return (
-    <span className={inView ? 'ts-inview' : ''}>
-      {words.map((w, i) => (
-        <span key={`${w}-${i}`} className="ts-word-mask">
-          <span className="ts-word-inner" style={{ '--wi': i }}>
-            {w}
-          </span>
-        </span>
-      ))}
-    </span>
-  );
-}
-
 export default function ProposalTwo() {
   const [heroIn, setHeroIn] = useState(false);
   const [photoIn, setPhotoIn] = useState(false);
   const [activeHub, setActiveHub] = useState(null);
   const [activeTesti, setActiveTesti] = useState(0);
-  const [openFaq, setOpenFaq] = useState(0);
   const [season, setSeason] = useState('low');
 
   const rootRef = useRef(null);
@@ -460,29 +446,8 @@ export default function ProposalTwo() {
             </p>
           </div>
 
-          <div className="ts-ed-cities ts-reveal ts-d1">
-            {DESTINATIONS_DATA.map((d, idx) => (
-              <Link
-                key={d.id}
-                href={`/destinations/${d.id}`}
-                className="ts-ed-city"
-                onMouseEnter={() => setCursorView(true)}
-                onMouseLeave={() => setCursorView(false)}
-              >
-                <div className="ts-ed-city-media">
-                  <img src={d.img} alt={`${d.name} — ${d.tagline}`} loading="lazy" />
-                </div>
-                <div className="ts-ed-city-meta">
-                  <span className="ts-ed-city-num tabular">0{idx + 1}</span>
-                  <span className="ts-ed-city-transit">{d.transit}</span>
-                </div>
-                <div className="ts-ed-city-row">
-                  <h3>{d.name}</h3>
-                  <span className="ts-ed-city-arrow">→</span>
-                </div>
-                <p className="ts-ed-city-sub">{d.tagline}</p>
-              </Link>
-            ))}
+          <div className="ts-reveal ts-d1">
+            <DestinationsGrid />
           </div>
         </section>
 
@@ -750,8 +715,8 @@ export default function ProposalTwo() {
               </Link>
             </div>
 
-            <div className="ts-faq-list">
-              {[
+            <FaqAccordionList
+              faqs={[
                 {
                   q: 'What is included in a homestay?',
                   a: 'A furnished private room with a desk, agreed meal plan (2 or 3 home-cooked meals per day, or room only), high-speed Wi-Fi, laundry access, and 24/7 support from our Toronto team.',
@@ -772,26 +737,8 @@ export default function ProposalTwo() {
                   q: 'What if I need support or want to change my family?',
                   a: 'Our bilingual team (EN / ES) is available 24/7 by phone and WhatsApp (+1 416-579-9541) to mediate any issue or arrange a smooth relocation if needed.',
                 },
-              ].map((item, idx) => {
-                const isOpen = openFaq === idx;
-                return (
-                  <div key={item.q} className={`ts-faq-item ${isOpen ? 'is-open' : ''}`}>
-                    <button
-                      type="button"
-                      className="ts-faq-q"
-                      aria-expanded={isOpen}
-                      onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                    >
-                      <span>{item.q}</span>
-                      <span className="ts-faq-icon" aria-hidden="true">
-                        {isOpen ? '−' : '+'}
-                      </span>
-                    </button>
-                    {isOpen && <p className="ts-faq-a">{item.a}</p>}
-                  </div>
-                );
-              })}
-            </div>
+              ]}
+            />
           </div>
         </section>
 
