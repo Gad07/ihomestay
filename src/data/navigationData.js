@@ -115,3 +115,10 @@ export const JOIN_US_NAV = [
     tone: 'ts-ico-sky',
   },
 ];
+
+export const SOCIAL_LINKS = [
+  { label: 'Facebook', short: 'FB', href: 'https://www.facebook.com/ihomestaycanada/' },
+  { label: 'Instagram', short: 'IG', href: 'https://www.instagram.com/ihomestay.ca/' },
+  { label: 'TikTok', short: 'TK', href: 'https://www.tiktok.com/@ihomestayca' },
+  { label: 'LinkedIn', short: 'IN', href: 'https://www.linkedin.com/company/ihomestay' },
+];

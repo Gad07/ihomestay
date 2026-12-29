@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import ArchitecturalHero from '@/components/ArchitecturalHero';
 import { Icon } from '@/components/Icons';
 import SiteShell, { RollLink } from '@/components/SiteShell';
@@ -146,17 +146,20 @@ export default function ExperiencesPage() {
       ? REAL_MOMENTS
       : REAL_MOMENTS.filter((m) => m.group === momentFilter);
 
-  const navigatePolaroid = (step) => {
-    if (lightboxIdx === null || visibleMoments.length < 2) return;
-    const dir = step > 0 ? 'next' : 'prev';
-    const leaving = visibleMoments[lightboxIdx];
-    const nextIdx = (lightboxIdx + step + visibleMoments.length) % visibleMoments.length;
-    setSlideDir(dir);
-    setExitingCard({ item: leaving, dir, key: `${leaving.src}-${Date.now()}` });
-    setLightboxIdx(nextIdx);
-    if (exitTimerRef.current) clearTimeout(exitTimerRef.current);
-    exitTimerRef.current = setTimeout(() => setExitingCard(null), 420);
-  };
+  const navigatePolaroid = useCallback(
+    (step) => {
+      if (lightboxIdx === null || visibleMoments.length < 2) return;
+      const dir = step > 0 ? 'next' : 'prev';
+      const leaving = visibleMoments[lightboxIdx];
+      const nextIdx = (lightboxIdx + step + visibleMoments.length) % visibleMoments.length;
+      setSlideDir(dir);
+      setExitingCard({ item: leaving, dir, key: `${leaving.src}-${Date.now()}` });
+      setLightboxIdx(nextIdx);
+      if (exitTimerRef.current) clearTimeout(exitTimerRef.current);
+      exitTimerRef.current = setTimeout(() => setExitingCard(null), 420);
+    },
+    [lightboxIdx, visibleMoments]
+  );
 
   useEffect(() => {
     return () => {
@@ -176,7 +179,7 @@ export default function ExperiencesPage() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [lightboxIdx, visibleMoments.length]);
+  }, [lightboxIdx, navigatePolaroid]);
 
   return (
     <SiteShell>
@@ -421,7 +424,7 @@ export default function ExperiencesPage() {
 
         <div className="ts-ed-cities">
           {DESTINATIONS_DATA.map((d, idx) => (
-            <Link key={d.slug} href={`/destinations/${d.slug}`} className="ts-ed-city">
+            <Link key={d.id} href={`/destinations/${d.id}`} className="ts-ed-city">
               <div className="ts-ed-city-media">
                 <img src={d.img} alt={`${d.name} student experience`} loading="lazy" />
               </div>

@@ -29,18 +29,6 @@ export function BrandMark() {
   );
 }
 
-export function BrandLogo({ dark = false }) {
-  return (
-    <a href="#" className="brand-logo" style={dark ? { color: '#FFFFFF' } : undefined}>
-      <BrandMark />
-      <span className="brand-wordmark">
-        <span className="top">iHOMESTAY</span>
-        <span className="bot" style={dark ? { color: '#F5DD90' } : undefined}>CANADA</span>
-      </span>
-    </a>
-  );
-}
-
 export function Icon({ name, size = 24 }) {
   const props = {
     width: size,

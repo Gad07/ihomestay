@@ -218,7 +218,7 @@ export default function ApiRegistrationForm({
 
   if (result) {
     return (
-      <div className="ts-api-success">
+      <div className="ts-api-success" role="status" aria-live="polite">
         <span className="ts-api-ref tabular">Reference #{result.referenceId}</span>
         <h3>Application received</h3>
         <p>{result.message}</p>
@@ -245,6 +245,16 @@ export default function ApiRegistrationForm({
 
   return (
     <form className="ts-api-form" onSubmit={handleSubmit}>
+      <input
+        type="text"
+        name="_hp"
+        value={values._hp || ''}
+        onChange={(e) => handleChange('_hp', e.target.value)}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="ts-hp-field"
+      />
       <div className="ts-api-grid">
         {schema.fields.map((f) => (
           <div key={f.name} className={`ts-est-field ${f.full ? 'ts-api-full' : ''}`}>

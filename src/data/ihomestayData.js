@@ -93,27 +93,6 @@ export const DESTINATIONS_DATA = [
   },
 ];
 
-export const ADDITIONAL_SERVICES = [
-  {
-    num: '01',
-    title: 'Transport Service',
-    desc: 'From airport pickups to daily commutes, our transfer services offer reliable, comfortable, and punctual rides. We serve individuals, families, and large groups.',
-    img: '/images/ihomestay/brand/brand-airport-wave.jpg',
-  },
-  {
-    num: '02',
-    title: 'Organization of Tourist Activities',
-    desc: 'We craft personalized activities, from guided tours to cultural immersions and thrilling outdoor adventures. Our team handles scheduling and reservations.',
-    img: '/images/ihomestay/brand/brand-toronto-sign.jpg',
-  },
-  {
-    num: '03',
-    title: 'Large Group Management',
-    desc: 'Leave the logistics to us — our team expertly manages groups from 10 to 500 people: airport transfers, daily activities, bookings, day tours, and excursions.',
-    img: '/images/ihomestay/brand/brand-campus-group.jpg',
-  },
-];
-
 export const HOMESTAY_DATA = {
   eyebrow: 'Student Housing · Homestay',
   title: 'Accommodation in Canada',
@@ -245,29 +224,6 @@ export const LEASING_DATA = {
     { src: '/images/ihomestay/leasing-02.jpg', caption: 'Executive & student suites' },
     { src: '/images/ihomestay/leasing-03.jpg', caption: 'Inspected & maintained properties' },
     { src: '/images/ihomestay/leasing-04.jpg', caption: 'Clear, transparent leasing' },
-  ],
-};
-
-export const PARTNERS_DATA = {
-  eyebrow: 'Strategic Partner · Agencies & Schools',
-  title: 'Homestay Solutions for International Students',
-  subtitle:
-    'At iHomestay, we collaborate with educational agencies, schools, and summer camp groups to provide accommodation solutions designed specifically for the needs of international students.',
-  body:
-    'Our services cover everything, from carefully selecting host families to managing logistics and providing ongoing support. We ensure a hassle-free experience for both students and organizations, creating a foundation for success.',
-  closing:
-    'Count on iHomestay for reliable, flexible, and high-quality homestay solutions that exceed expectations. Say "Yes" and let’s create a remarkable partnership together!',
-  gallery: [
-    { src: '/images/ihomestay/brand/brand-campus-group.jpg', caption: 'Dedicated agency & school coordination' },
-    { src: '/images/ihomestay/brand/brand-welcome-group.jpg', caption: 'Large group management (10 to 500+ students)' },
-    { src: '/images/ihomestay/brand/brand-airport-wave.jpg', caption: 'Airport transfers & excursion logistics' },
-    { src: '/images/ihomestay/brand/brand-arrival-living.jpg', caption: 'Centralized operations via iHomeHub' },
-  ],
-  capabilities: [
-    { num: '01', title: 'Vetted Host Family Matching', desc: 'Every student is matched to inspected, welcoming host families near their school and transit.' },
-    { num: '02', title: 'Group Logistics (10 – 500+)', desc: 'Summer camps, high school cohorts, and university groups with end-to-end itinerary support.' },
-    { num: '03', title: 'Airport Transfers & Activities', desc: 'Coordinated arrival reception, daily commutes, and curated cultural excursions.' },
-    { num: '04', title: 'iHomeHub Partner Portal', desc: 'Real-time placement tracking, net CAD rates, and streamlined invoicing for strategic partners.' },
   ],
 };
 

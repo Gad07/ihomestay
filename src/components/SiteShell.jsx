@@ -3,9 +3,8 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { SOCIAL_LINKS } from '@/data/content';
 import { SITE_CONTACT } from '@/data/ihomestayData';
-import { JOIN_US_NAV, SERVICES_NAV } from '@/data/navigationData';
+import { JOIN_US_NAV, SERVICES_NAV, SOCIAL_LINKS } from '@/data/navigationData';
 import { BrandMark, Icon } from './Icons';
 import WhatsAppWidget from './WhatsAppWidget';
 
@@ -59,9 +58,7 @@ export function RollLink({ label, href, dark = false, className = '', external =
 export default function SiteShell({ children }) {
   const pathname = usePathname();
   const [navScrolled, setNavScrolled] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
-  const [becomeOpen, setBecomeOpen] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState({ type: null, path: pathname });
   const [loginOpen, setLoginOpen] = useState(false);
   const [lang, setLang] = useState('EN');
   const dropdownRef = useRef(null);
@@ -69,53 +66,62 @@ export default function SiteShell({ children }) {
   const closeTimerRef = useRef(null);
   const becomeCloseTimerRef = useRef(null);
 
+  const servicesOpen = openMenu.type === 'services' && openMenu.path === pathname;
+  const becomeOpen = openMenu.type === 'join' && openMenu.path === pathname;
+  const mobileOpen = openMenu.type === 'mobile' && openMenu.path === pathname;
+
+  const setServicesOpen = (val) =>
+    setOpenMenu((prev) => {
+      const next = typeof val === 'function' ? val(prev.type === 'services' && prev.path === pathname) : val;
+      return { type: next ? 'services' : null, path: pathname };
+    });
+  const setBecomeOpen = (val) =>
+    setOpenMenu((prev) => {
+      const next = typeof val === 'function' ? val(prev.type === 'join' && prev.path === pathname) : val;
+      return { type: next ? 'join' : null, path: pathname };
+    });
+  const setMobileOpen = (val) =>
+    setOpenMenu((prev) => {
+      const next = typeof val === 'function' ? val(prev.type === 'mobile' && prev.path === pathname) : val;
+      return { type: next ? 'mobile' : null, path: pathname };
+    });
+
   useEffect(() => {
     const onScroll = () => setNavScrolled(window.scrollY > 24);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    if (window.location.hash === '#login-modal') {
-      setLoginOpen(true);
-    }
-
     const onHash = () => {
       if (window.location.hash === '#login-modal') setLoginOpen(true);
     };
+    const hashTimer = setTimeout(onHash, 0);
     window.addEventListener('hashchange', onHash);
 
     const onKey = (e) => {
       if (e.key === 'Escape') {
         setLoginOpen(false);
-        setServicesOpen(false);
-        setBecomeOpen(false);
-        setMobileOpen(false);
+        setOpenMenu({ type: null, path: '' });
       }
     };
     window.addEventListener('keydown', onKey);
 
     const onDocClick = (e) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
-        setServicesOpen(false);
-      }
-      if (becomeDropdownRef.current && !becomeDropdownRef.current.contains(e.target)) {
-        setBecomeOpen(false);
+      const outsideServices = !dropdownRef.current || !dropdownRef.current.contains(e.target);
+      const outsideJoin = !becomeDropdownRef.current || !becomeDropdownRef.current.contains(e.target);
+      if (outsideServices && outsideJoin) {
+        setOpenMenu((prev) => (prev.type === 'services' || prev.type === 'join' ? { type: null, path: '' } : prev));
       }
     };
     document.addEventListener('mousedown', onDocClick);
 
     return () => {
+      clearTimeout(hashTimer);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('hashchange', onHash);
       window.removeEventListener('keydown', onKey);
       document.removeEventListener('mousedown', onDocClick);
     };
   }, []);
-
-  useEffect(() => {
-    setServicesOpen(false);
-    setBecomeOpen(false);
-    setMobileOpen(false);
-  }, [pathname]);
 
   const openLogin = () => {
     setMobileOpen(false);
@@ -159,6 +165,9 @@ export default function SiteShell({ children }) {
 
   return (
     <div className="ts-root">
+      <a href="#main-content" className="ts-skip-link">
+        Skip to main content
+      </a>
       <header className={`ts-nav ${navScrolled ? 'is-scrolled' : ''} ${mobileOpen ? 'is-menu-open' : ''}`}>
         <div className="ts-nav-inner">
           <Link href="/" className="ts-nav-brand" aria-label="iHomestay Canada Home">
@@ -408,7 +417,7 @@ export default function SiteShell({ children }) {
         </div>
       )}
 
-      <main>{children}</main>
+      <main id="main-content" tabIndex={-1}>{children}</main>
 
       {/* Creative-Agency Editorial White Footer */}
       <footer className="ts-footer">
