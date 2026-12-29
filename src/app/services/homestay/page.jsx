@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import EditorialServiceView from '@/components/EditorialServiceView';
+import HomestayRateTable from '@/components/HomestayRateTable';
 import { RollLink } from '@/components/SiteShell';
 import { HOMESTAY_DATA } from '@/data/ihomestayData';
 
@@ -60,30 +61,7 @@ export default function HomestayPage() {
           </div>
         </div>
 
-        <div className="ts-rate-table-wrap">
-          <table className="ts-rate-table">
-            <thead>
-              <tr>
-                <th>Room Type</th>
-                <th>Meal Plan</th>
-                <th>Weekly</th>
-                <th>4 Weeks</th>
-                <th>Extra Day</th>
-              </tr>
-            </thead>
-            <tbody>
-              {activeRates.rows.map((r) => (
-                <tr key={`${r.room}-${r.meals}`}>
-                  <td><strong>{r.room}</strong></td>
-                  <td>{r.meals}</td>
-                  <td className="tabular">{r.weekly} CAD</td>
-                  <td className="tabular"><strong>{r.fourWeeks} CAD</strong></td>
-                  <td className="tabular">{r.extraDay} CAD</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <HomestayRateTable rows={activeRates.rows} />
 
         <div className="ts-rate-table-wrap" style={{ marginTop: 22 }}>
           <table className="ts-rate-table">

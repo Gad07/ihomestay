@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ArchitecturalHero from '@/components/ArchitecturalHero';
+import HomestayRateTable from '@/components/HomestayRateTable';
 import ServiceActionsBand from '@/components/ServiceActionsBand';
 import SiteShell, { RollLink } from '@/components/SiteShell';
 import { DESTINATIONS_DATA, HOMESTAY_DATA } from '@/data/ihomestayData';
@@ -150,30 +151,7 @@ export default async function CityDestinationPage({ params }) {
             <RollLink label="Full 2026–2027 Rate Card" href="/services/homestay#rates" />
           </div>
 
-          <div className="ts-rate-table-wrap">
-            <table className="ts-rate-table">
-              <thead>
-                <tr>
-                  <th>Room Type</th>
-                  <th>Meal Plan</th>
-                  <th>Weekly</th>
-                  <th>4 Weeks</th>
-                  <th>Extra Day</th>
-                </tr>
-              </thead>
-              <tbody>
-                {HOMESTAY_DATA.rates.lowSeason.rows.slice(0, 3).map((r) => (
-                  <tr key={`${r.room}-${r.meals}`}>
-                    <td><strong>{r.room}</strong></td>
-                    <td>{r.meals}</td>
-                    <td className="tabular">{r.weekly} CAD</td>
-                    <td className="tabular"><strong>{r.fourWeeks} CAD</strong></td>
-                    <td className="tabular">{r.extraDay} CAD</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <HomestayRateTable rows={HOMESTAY_DATA.rates.lowSeason.rows.slice(0, 3)} />
         </div>
       </section>
 
@@ -181,7 +159,7 @@ export default async function CityDestinationPage({ params }) {
       <section className="ts-section ts-bg-stone">
         <div className="ts-dest-gallery-head">
           <h2 className="ts-dest-heading">Explore our other Canadian cities</h2>
-          <Link href="/apply" className="ts-logi-cta">Start Student Register →</Link>
+          <Link href="/join-us/student" className="ts-logi-cta">Start Student Register →</Link>
         </div>
         <div className="ts-ed-cities" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
           {otherCities.map((c, idx) => (
