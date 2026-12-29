@@ -11869,6 +11869,12 @@ body,
 .ts-exp-lightbox {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: none;
   z-index: 9999;
   background: rgba(255, 255, 255, 0.72);
   backdrop-filter: blur(22px) saturate(160%);
@@ -11876,6 +11882,17 @@ body,
   display: grid;
   place-items: center;
   padding: 32px 20px;
+}
+.ts-exp-lb-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
 }
 .ts-exp-lb-close {
   position: fixed;
@@ -11901,6 +11918,7 @@ body,
 }
 .ts-polaroid-stack {
   position: relative;
+  z-index: 2;
   width: 100%;
   max-width: 560px;
   min-height: 490px;

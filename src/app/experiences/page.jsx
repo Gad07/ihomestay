@@ -441,13 +441,18 @@ export default function ExperiencesPage() {
       </section>
 
       {lightboxIdx !== null && visibleMoments[lightboxIdx] && (
-        <div
+        <dialog
+          open
           className="ts-exp-lightbox"
-          role="dialog"
           aria-modal="true"
           aria-label={visibleMoments[lightboxIdx].caption}
-          onClick={() => setLightboxIdx(null)}
         >
+          <button
+            type="button"
+            className="ts-exp-lb-backdrop"
+            aria-label="Close photo stack"
+            onClick={() => setLightboxIdx(null)}
+          />
           <button
             type="button"
             className="ts-exp-lb-close"
@@ -457,7 +462,7 @@ export default function ExperiencesPage() {
             ✕
           </button>
 
-          <div className="ts-polaroid-stack" onClick={(e) => e.stopPropagation()}>
+          <div className="ts-polaroid-stack">
             {/* Back Polaroid 2 */}
             {visibleMoments.length > 2 && (
               <button
@@ -548,7 +553,7 @@ export default function ExperiencesPage() {
               </div>
             )}
           </div>
-        </div>
+        </dialog>
       )}
     </SiteShell>
   );
