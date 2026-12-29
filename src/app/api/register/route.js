@@ -8,12 +8,22 @@ const PREFIX_BY_TYPE = {
   contact: 'MSG',
 };
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MAX_PAYLOAD_BYTES = 16_384;
 const MAX_FIELDS = 30;
 const MAX_VALUE_LEN = 600;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX_REQUESTS = 10;
+
+// Linear-time email validation (zero regex backtracking — OWASP ASVS / Sonar S5852)
+function isValidEmail(value) {
+  if (typeof value !== 'string' || value.length < 5 || value.length > 254) return false;
+  if (/\s/.test(value)) return false;
+  const atIndex = value.indexOf('@');
+  if (atIndex <= 0 || atIndex !== value.lastIndexOf('@')) return false;
+  const domain = value.slice(atIndex + 1);
+  const dotIndex = domain.lastIndexOf('.');
+  return dotIndex > 0 && dotIndex < domain.length - 2 && !domain.includes('..');
+}
 
 // In-memory sliding-window rate limiter per IP (OWASP ASVS V11.1.4)
 const rateBuckets = new Map();
@@ -109,7 +119,7 @@ export async function POST(request) {
     }
 
     const email = String(fields.email || '').toLowerCase();
-    if (!EMAIL_RE.test(email)) {
+    if (!isValidEmail(email)) {
       return NextResponse.json(
         { ok: false, error: 'Please enter a valid email address.' },
         { status: 400, headers }

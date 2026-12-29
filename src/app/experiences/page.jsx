@@ -393,21 +393,19 @@ export default function ExperiencesPage() {
             <figure
               key={item.src}
               className={`ts-exp-photo ${momentFilter === 'all' ? item.span : ''}`}
-              onClick={() => setLightboxIdx(idx)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  setLightboxIdx(idx);
-                }
-              }}
             >
-              <img src={item.src} alt={item.caption} loading="lazy" />
-              <figcaption>
-                <strong>{item.caption}</strong>
-                <span className="ts-exp-zoom" aria-hidden="true">↗</span>
-              </figcaption>
+              <button
+                type="button"
+                className="ts-exp-photo-btn"
+                aria-label={`View photo: ${item.caption}`}
+                onClick={() => setLightboxIdx(idx)}
+              >
+                <img src={item.src} alt={item.caption} loading="lazy" />
+                <figcaption>
+                  <strong>{item.caption}</strong>
+                  <span className="ts-exp-zoom" aria-hidden="true">↗</span>
+                </figcaption>
+              </button>
             </figure>
           ))}
         </div>
@@ -462,34 +460,36 @@ export default function ExperiencesPage() {
           <div className="ts-polaroid-stack" onClick={(e) => e.stopPropagation()}>
             {/* Back Polaroid 2 */}
             {visibleMoments.length > 2 && (
-              <div
+              <button
+                type="button"
                 className="ts-polaroid-card is-back-2"
-                aria-hidden="true"
+                aria-label="Skip two photos ahead"
                 onClick={() => navigatePolaroid(2)}
               >
-                <div className="ts-polaroid-img-wrap">
+                <span className="ts-polaroid-img-wrap">
                   <img
                     src={visibleMoments[(lightboxIdx + 2) % visibleMoments.length].src}
                     alt=""
                   />
-                </div>
-              </div>
+                </span>
+              </button>
             )}
 
             {/* Back Polaroid 1 */}
             {visibleMoments.length > 1 && (
-              <div
+              <button
+                type="button"
                 className="ts-polaroid-card is-back-1"
-                aria-hidden="true"
+                aria-label="Next photo in stack"
                 onClick={() => navigatePolaroid(1)}
               >
-                <div className="ts-polaroid-img-wrap">
+                <span className="ts-polaroid-img-wrap">
                   <img
                     src={visibleMoments[(lightboxIdx + 1) % visibleMoments.length].src}
                     alt=""
                   />
-                </div>
-              </div>
+                </span>
+              </button>
             )}
 
             {/* Front Active Polaroid */}
