@@ -7,16 +7,22 @@ import { SITE_CONTACT } from '@/data/ihomestayData';
 
 const JOTFORM_ID = '220667144424857';
 const JOTFORM_URL = `https://form.jotform.com/${JOTFORM_ID}`;
+const JOTFORM_ORIGINS = new Set([
+  'https://form.jotform.com',
+  'https://pci.jotform.com',
+  'https://submit.jotform.com',
+]);
 
 export default function PaymentPage() {
   const [iframeHeight, setIframeHeight] = useState(520);
 
   useEffect(() => {
     const onMessage = (e) => {
+      if (!JOTFORM_ORIGINS.has(e.origin)) return;
       if (typeof e.data !== 'string') return;
       const args = e.data.split(':');
       if (args[0] === 'setHeight' && args[1]) {
-        const next = parseInt(args[1], 10);
+        const next = Number.parseInt(args[1], 10);
         if (!Number.isNaN(next) && next > 220) {
           setIframeHeight(next + 32);
         }

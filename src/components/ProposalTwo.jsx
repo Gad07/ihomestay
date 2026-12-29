@@ -1,66 +1,41 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { BLOG_POSTS } from '@/data/content';
+import { useEffect, useRef, useState } from 'react';
 import {
-  ADDITIONAL_SERVICES,
   DESTINATIONS_DATA,
   PARTNER_LOGOS,
   SITE_CONTACT,
 } from '@/data/ihomestayData';
+import { JOIN_US_NAV, SERVICES_NAV } from '@/data/navigationData';
 import { Icon } from './Icons';
 import SiteShell, { RollLink } from './SiteShell';
 
-const REAL_WEEKLY_RATES = {
-  low: {
-    private: { '0': 315, '2': 360, '3': 380 },
-    shared: { '0': 295, '2': 320, '3': 345 },
-  },
-  high: {
-    private: { '0': 345, '2': 390, '3': 410 },
-    shared: { '0': 325, '2': 350, '3': 375 },
-  },
-};
-
-const CORE_SERVICES = [
-  {
-    name: 'Homestay',
-    sub: 'Welcoming, vetted Canadian host families with private study rooms, meal plans, and 24/7 support.',
-    href: '/services/homestay',
-    cta: 'Explore Homestay',
-  },
-  {
-    name: 'Co-Living',
-    sub: 'Furnished & comfortable shared residences in prime locations with all-inclusive utilities and laundry.',
-    href: '/services/co-living',
-    cta: 'Explore Co-Living',
-  },
-  {
-    name: 'Leasing Program',
-    sub: 'High-quality housing for executives, new residents, and students with transparent contracts.',
-    href: '/services/leasing-program',
-    cta: 'Explore Leasing',
-  },
-  {
-    name: 'Agencies & Schools',
-    sub: 'Strategic partnerships for educational agencies, language schools, and groups of 10 to 500+ students.',
-    href: '/agencies-schools',
-    cta: 'Strategic Partner',
-  },
-  {
-    name: 'Become a Host',
-    sub: 'Open your home to an international student — earn monthly CAD income and share Canadian culture.',
-    href: '/become-a-host',
-    cta: 'Register as a Host',
-  },
-  {
-    name: 'Make a Payment',
-    sub: 'Secure online accommodation fee settlement in CAD synced with our Toronto operations team.',
-    href: '/payment',
-    cta: 'Go to Payment',
-  },
+const HERO_HEX_PHOTOS = [
+  { src: '/images/ihomestay/brand/brand-host-family.jpg', alt: 'Canadian host family welcoming an international student' },
+  { src: '/images/ihomestay/brand/brand-toronto-sign.jpg', alt: 'International students exploring Toronto' },
+  { src: '/images/ihomestay/brand/brand-coliving-students.jpg', alt: 'Students sharing modern co-living accommodation' },
+  { src: '/images/ihomestay/brand/brand-campus-group.jpg', alt: 'Student groups and school cohorts across Canada' },
+  { src: '/images/ihomestay/brand/brand-airport-wave.jpg', alt: 'Warm arrival pickup in Canada' },
+  { src: '/images/ihomestay/brand/brand-firepit.jpg', alt: 'Evening gathering with Canadian host family' },
+  { src: '/images/ihomestay/brand/brand-niagara-wheel.jpg', alt: 'Cultural excursions and weekend trips in Canada' },
+  { src: '/images/ihomestay/brand/brand-porch-family.jpg', alt: 'Canadian host family welcoming students on the porch' },
+  { src: '/images/ihomestay/brand/brand-arrival-living.jpg', alt: 'Students settling into their Canadian homestay living room' },
+  { src: '/images/ihomestay/brand/brand-welcome-group.jpg', alt: 'International student welcome group in Canada' },
+  { src: '/images/ihomestay/brand/brand-student-hoodie.jpg', alt: 'International student enjoying life in Canada' },
+  { src: '/images/ihomestay/brand/brand-brick-home.jpg', alt: 'Verified Canadian homestay residence' },
+  { src: '/images/ihomestay/brand/brand-checkin-door.jpg', alt: 'Student arriving at their Canadian home' },
+  { src: '/images/ihomestay/brand/brand-living-room.jpg', alt: 'Comfortable family living space in Canada' },
 ];
+
+const HERO_HEX_ROWS = Array.from({ length: 5 }, (_, rowIdx) =>
+  Array.from({ length: 7 }, (_, colIdx) => ({
+    key: `hex-${rowIdx}-${colIdx}`,
+    photo: HERO_HEX_PHOTOS[(rowIdx * 5 + colIdx) % HERO_HEX_PHOTOS.length],
+    delay: Number(((4 - rowIdx) * 1.15 + (6 - colIdx) * 0.65).toFixed(2)),
+    eager: true,
+  }))
+);
 
 const TESTIMONIALS = [
   {
@@ -104,31 +79,16 @@ function WordReveal({ text, inView }) {
 export default function ProposalTwo() {
   const [heroIn, setHeroIn] = useState(false);
   const [photoIn, setPhotoIn] = useState(false);
-  const [activeCityIdx, setActiveCityIdx] = useState(0);
+  const [activeHub, setActiveHub] = useState(null);
   const [activeTesti, setActiveTesti] = useState(0);
-  const [activeLogi, setActiveLogi] = useState(0);
   const [openFaq, setOpenFaq] = useState(0);
-  const [cursorView, setCursorView] = useState(false);
-
-  // Real 2026-2027 CAD estimator state
   const [season, setSeason] = useState('low');
-  const [roomType, setRoomType] = useState('private');
-  const [meals, setMeals] = useState('2');
-  const [weeks, setWeeks] = useState(4);
 
   const rootRef = useRef(null);
-  const bgRef = useRef(null);
-  const cursorRef = useRef(null);
-
-  const weeklyRate = REAL_WEEKLY_RATES[season]?.[roomType]?.[meals] || 360;
-  const total = useMemo(() => {
-    const safeWeeks = Math.max(1, Math.min(52, Number(weeks) || 1));
-    return weeklyRate * safeWeeks;
-  }, [weeklyRate, weeks]);
 
   useEffect(() => {
     const t1 = setTimeout(() => setHeroIn(true), 80);
-    const t2 = setTimeout(() => setPhotoIn(true), 760);
+    const t2 = setTimeout(() => setPhotoIn(true), 380);
 
     const root = rootRef.current;
     const io = new IntersectionObserver(
@@ -144,58 +104,49 @@ export default function ProposalTwo() {
     );
     root?.querySelectorAll('.ts-reveal').forEach((el) => io.observe(el));
 
-    const onScroll = () => {
-      const y = window.scrollY;
-      if (bgRef.current && y < 900) {
-        bgRef.current.style.transform = `translate3d(0, ${y * 0.18}px, 0)`;
-      }
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-
-    let cx = -100;
-    let cy = -100;
-    let tx = -100;
-    let ty = -100;
-    let raf;
-    const onMove = (e) => {
-      tx = e.clientX;
-      ty = e.clientY;
-    };
-    const tick = () => {
-      cx += (tx - cx) * 0.18;
-      cy += (ty - cy) * 0.18;
-      if (cursorRef.current) {
-        cursorRef.current.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-      }
-      raf = requestAnimationFrame(tick);
-    };
-    window.addEventListener('mousemove', onMove, { passive: true });
-    raf = requestAnimationFrame(tick);
-
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
       io.disconnect();
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('mousemove', onMove);
-      cancelAnimationFrame(raf);
     };
   }, []);
 
   return (
     <SiteShell>
       <div ref={rootRef}>
-        {/* Full-bleed Architectural Hero — 2-beat reveal */}
-        <section className={`ts-hero ${photoIn ? 'photo-revealed' : ''}`}>
-          <img
-            ref={bgRef}
-            className="ts-hero-bg"
-            src="/images/ihomestay/hero-home.webp"
-            alt="iHomestay Canada — Authentic Homestay Experience"
-          />
-          <div className="ts-hero-scrim" />
+        {/* Full-bleed Interlocking Hexagonal Carpet Hero — Progressive Fill Reveal */}
+        <section className={`ts-hero ts-hero-hex ${photoIn ? 'photo-revealed' : ''}`}>
+          <div className="ts-hex-bg-stage" aria-hidden="true">
+            <div className="ts-hex-carpet">
+              {HERO_HEX_ROWS.map((row, rowIdx) => (
+                <div
+                  key={`hex-row-${rowIdx}`}
+                  className={`ts-hex-row ${rowIdx % 2 === 1 ? 'is-offset' : ''}`}
+                >
+                  {row.map((cell) => (
+                    <div
+                      key={cell.key}
+                      className="ts-hex-cell"
+                      style={{ '--hi': cell.delay }}
+                    >
+                      <div className="ts-hex-frame">
+                        <img
+                          src={cell.photo.src}
+                          alt={cell.photo.alt}
+                          className="ts-hex-img"
+                          loading={cell.eager ? 'eager' : 'lazy'}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="ts-hero-hex-scrim" aria-hidden="true" />
           <div className="ts-watermark" aria-hidden="true">iHOMESTAY</div>
+
           <div className="ts-hero-inner" style={{ zIndex: 4 }}>
             <h1>
               <WordReveal text="A life-changing experience" inView={heroIn} />
@@ -208,8 +159,8 @@ export default function ProposalTwo() {
                 <strong>{SITE_CONTACT.studentsServed}</strong> students served across Toronto, Montreal, and Vancouver.
               </p>
               <div className="ts-hero-actions">
-                <RollLink label="Register as a Student" href="/apply" />
-                <Link href="/agencies-schools" className="ts-link-light">
+                <RollLink label="Register as a Student" href="/join-us/student" />
+                <Link href="/join-us/agency" className="ts-link-light">
                   Agencies &amp; Schools →
                 </Link>
               </div>
@@ -221,10 +172,10 @@ export default function ProposalTwo() {
         <section className="ts-audience-band" aria-label="Choose your path">
           <div className="ts-audience-grid">
             {[
-              { num: '01', role: 'Student', sub: 'Book a vetted Canadian home', href: '/apply' },
-              { num: '02', role: 'Agency', sub: 'Net CAD rates & iHomeHub', href: '/agencies-schools' },
-              { num: '03', role: 'School', sub: 'Groups of 10–500+ students', href: '/agencies-schools#partner-form' },
-              { num: '04', role: 'Host Family', sub: 'Host & earn monthly in CAD', href: '/become-a-host' },
+              { num: '01', role: 'Student', sub: 'Book a vetted Canadian home', href: '/join-us/student' },
+              { num: '02', role: 'Agency', sub: 'Net CAD rates & iHomeHub', href: '/join-us/agency' },
+              { num: '03', role: 'School', sub: 'Groups of 10–500+ students', href: '/join-us/school' },
+              { num: '04', role: 'Host Family', sub: 'Host & earn monthly in CAD', href: '/join-us/host' },
             ].map((item) => (
               <Link key={item.role} href={item.href} className="ts-audience-cell">
                 <span className="ts-audience-num tabular">{item.num}</span>
@@ -239,40 +190,15 @@ export default function ProposalTwo() {
           </div>
         </section>
 
-        {/* Iconic Dotted Canada Map + 6 Circular Student Photos + +2,700 Showcase */}
+        {/* Solid Editorial Photograph + +2,700 & 25+ Showcase */}
         <section id="about-intro" className="ts-map-section ts-reveal">
           <div className="ts-map-inner">
-            <div className="ts-map-visual">
+            <div className="ts-solid-photo-frame">
               <img
-                src="/images/ihomestay/map/canada-dots.png"
-                alt=""
-                aria-hidden="true"
-                className="ts-map-dots"
+                src="/images/ihomestay/brand/brand-firepit.jpg"
+                alt="Canadian host family and international students sharing an evening together"
+                loading="lazy"
               />
-              <span className="ts-map-dot ts-map-dot-blue-l" aria-hidden="true" />
-              <span className="ts-map-dot ts-map-dot-purple" aria-hidden="true" />
-              <span className="ts-map-dot ts-map-dot-blue-r" aria-hidden="true" />
-              <span className="ts-map-orb-white ts-map-orb-white-1" aria-hidden="true" />
-              <span className="ts-map-orb-white ts-map-orb-white-2" aria-hidden="true" />
-
-              <div className="ts-map-circle ts-mc-1">
-                <img src="/images/ihomestay/brand/brand-firepit.jpg" alt="Host family and students around a Canadian firepit" loading="lazy" />
-              </div>
-              <div className="ts-map-circle ts-mc-2">
-                <img src="/images/ihomestay/brand/brand-porch-family.jpg" alt="Host mom welcoming international students" loading="lazy" />
-              </div>
-              <div className="ts-map-circle ts-mc-3">
-                <img src="/images/ihomestay/brand/brand-toronto-sign.jpg" alt="iHomestay students at the Toronto sign" loading="lazy" />
-              </div>
-              <div className="ts-map-circle ts-mc-4">
-                <img src="/images/ihomestay/brand/brand-welcome-group.jpg" alt="International students holding iHomestay welcome sign" loading="lazy" />
-              </div>
-              <div className="ts-map-circle ts-mc-5">
-                <img src="/images/ihomestay/brand/brand-living-room.jpg" alt="Warm Canadian host family living room" loading="lazy" />
-              </div>
-              <div className="ts-map-circle ts-mc-6">
-                <img src="/images/ihomestay/brand/brand-niagara-wheel.jpg" alt="International students exploring Canada" loading="lazy" />
-              </div>
             </div>
 
             <div className="ts-map-copy">
@@ -295,7 +221,7 @@ export default function ProposalTwo() {
               </div>
 
               <div className="ts-map-actions">
-                <RollLink label="Request Information" href="/apply" dark />
+                <RollLink label="Request Information" href="/join-us/student" dark />
                 <Link href="/about" className="ts-map-secondary">
                   Know more about us →
                 </Link>
@@ -324,91 +250,197 @@ export default function ProposalTwo() {
           </div>
         </section>
 
-        {/* Flagship Visual Services Showcase + 3 Quick Portal Strips */}
-        <section id="services" className="ts-section ts-svc-section ts-bg-white">
-          <div className="ts-head-center ts-reveal">
-            <h2 className="ts-dest-heading">
-              Enjoy the ideal accommodation for you
-            </h2>
-            <p className="ts-dest-sub-clean">
-              Homestay, Co-Living, and Leasing Program — plus dedicated portals for agencies, host families, and online CAD payments.
-            </p>
-          </div>
-
-          {/* Top Row: 3 Clean Full-Bleed Photo Cards (Zero Floating Pills) */}
-          <div className="ts-svc-visual-grid ts-reveal ts-d1">
-            {[
-              {
-                title: 'Homestay',
-                desc: 'Vetted Canadian host families, private study rooms & home-cooked meal plans.',
-                href: '/services/homestay',
-                img: '/images/ihomestay/brand/brand-host-family.jpg',
-              },
-              {
-                title: 'Co-Living',
-                desc: 'Furnished modern residences near transit with high-speed Wi-Fi & laundry.',
-                href: '/services/co-living',
-                img: '/images/ihomestay/brand/brand-coliving-students.jpg',
-              },
-              {
-                title: 'Leasing Program',
-                desc: 'Hassle-free housing for executives, new residents, students & landlords.',
-                href: '/services/leasing-program',
-                img: '/images/ihomestay/brand/brand-checkin-door.jpg',
-              },
-            ].map((item) => (
-              <Link
-                key={item.title}
-                href={item.href}
-                className="ts-svc-photo-card"
+        {/* Interactive Dual Pillar Cards — Services & Join Us (Image + Text -> Click to Expand List) */}
+        <section id="services" className="ts-dual-hub-band" aria-label="Services and Join Us">
+          <div className={`ts-dual-hub-wrap ${activeHub ? 'is-expanded' : ''}`}>
+            {/* Card 1: Services */}
+            {(!activeHub || activeHub === 'services') && (
+              <div
+                role={activeHub ? undefined : 'button'}
+                tabIndex={activeHub ? undefined : 0}
+                className={`ts-dual-photo-card ${activeHub === 'services' ? 'is-active' : ''}`}
+                onClick={() => !activeHub && setActiveHub('services')}
+                onKeyDown={(e) => {
+                  if (!activeHub && (e.key === 'Enter' || e.key === ' ')) {
+                    e.preventDefault();
+                    setActiveHub('services');
+                  }
+                }}
               >
-                <img src={item.img} alt={item.title} loading="lazy" />
-                <div className="ts-svc-photo-scrim" aria-hidden="true" />
-                <div className="ts-svc-photo-body">
-                  <div>
-                    <h3>{item.title}</h3>
-                    <p>{item.desc}</p>
+                <img
+                  src="/images/ihomestay/brand/brand-host-family.jpg"
+                  alt="iHomestay Canada Services"
+                  className="ts-dual-photo-bg"
+                  loading="lazy"
+                />
+                <div className="ts-dual-photo-scrim" aria-hidden="true" />
+                <div className="ts-dual-photo-content">
+                  <div className="ts-dual-photo-top">
+                    <span className="ts-join-ico ts-ico-purple">
+                      <Icon name="host-home" size={22} />
+                    </span>
+                    {activeHub === 'services' && (
+                      <button
+                        type="button"
+                        className="ts-dual-back-btn"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setActiveHub(null);
+                        }}
+                      >
+                        ← Back
+                      </button>
+                    )}
                   </div>
-                  <span className="ts-svc-photo-arrow" aria-hidden="true">→</span>
+                  <div className="ts-dual-photo-bottom">
+                    <h2>Services</h2>
+                    <p>
+                      Homestay, Co-Living, Leasing, Residences, Group Support, Camps, and Personalized stays across Canada.
+                    </p>
+                    {!activeHub ? (
+                      <span className="ts-dual-photo-cta">
+                        View 7 Services <span>→</span>
+                      </span>
+                    ) : (
+                      <button
+                        type="button"
+                        className="ts-dual-switch-btn"
+                        onClick={() => setActiveHub('join')}
+                      >
+                        Switch to Join Us →
+                      </button>
+                    )}
+                  </div>
                 </div>
-              </Link>
-            ))}
-          </div>
-
-          {/* Bottom Row: 3 Refined Portal Dock Tiles */}
-          <div className="ts-svc-portals ts-reveal ts-d2">
-            <Link href="/agencies-schools" className="ts-svc-portal-strip">
-              <span className="ts-svc-portal-icon">
-                <Icon name="users" size={17} />
-              </span>
-              <div>
-                <strong>Agencies &amp; Schools</strong>
-                <span>Groups of 10–500+ &amp; iHomeHub</span>
               </div>
-              <span className="ts-svc-portal-arrow">→</span>
-            </Link>
+            )}
 
-            <Link href="/become-a-host" className="ts-svc-portal-strip">
-              <span className="ts-svc-portal-icon ts-svc-portal-icon-pink">
-                <Icon name="heart" size={17} />
-              </span>
-              <div>
-                <strong>Become a Host</strong>
-                <span>Host international students &amp; earn CAD</span>
+            {/* Expanded Services List Panel */}
+            {activeHub === 'services' && (
+              <div className="ts-dual-list-panel is-from-right" key="panel-services">
+                <div className="ts-dual-list-head">
+                  <div>
+                    <h3>Our 7 Services</h3>
+                    <p>Select any program to view inclusions, rates, and payment options.</p>
+                  </div>
+                  <Link href="/services/homestay#rates" className="ts-dual-rates-link">
+                    2026–2027 Rates →
+                  </Link>
+                </div>
+                <div className="ts-dual-list-grid">
+                  {SERVICES_NAV.map((item, idx) => (
+                    <Link
+                      key={item.slug}
+                      href={item.href}
+                      className="ts-dual-list-item"
+                      style={{ '--li': idx }}
+                    >
+                      <span className={`ts-join-ico ${item.tone}`}>
+                        <Icon name={item.icon} size={18} />
+                      </span>
+                      <div>
+                        <strong>{item.label}</strong>
+                        <span>{item.desc}</span>
+                      </div>
+                      <span className="ts-dual-list-arrow">→</span>
+                    </Link>
+                  ))}
+                </div>
               </div>
-              <span className="ts-svc-portal-arrow">→</span>
-            </Link>
+            )}
 
-            <Link href="/payment" className="ts-svc-portal-strip">
-              <span className="ts-svc-portal-icon">
-                <Icon name="shield" size={17} />
-              </span>
-              <div>
-                <strong>Make a Payment</strong>
-                <span>Secure online CAD settlement</span>
+            {/* Expanded Join Us List Panel (replaces left slot so Join Us card stays in place) */}
+            {activeHub === 'join' && (
+              <div className="ts-dual-list-panel is-from-left" key="panel-join">
+                <div className="ts-dual-list-head">
+                  <div>
+                    <h3>Join iHomestay Canada</h3>
+                    <p>Choose your profile to view steps, CAD details, and registration.</p>
+                  </div>
+                </div>
+                <div className="ts-dual-list-grid">
+                  {JOIN_US_NAV.map((item, idx) => (
+                    <Link
+                      key={item.key}
+                      href={item.href}
+                      className="ts-dual-list-item"
+                      style={{ '--li': idx }}
+                    >
+                      <span className={`ts-join-ico ${item.tone}`}>
+                        <Icon name={item.icon} size={18} />
+                      </span>
+                      <div>
+                        <strong>{item.label}</strong>
+                        <span>{item.desc}</span>
+                      </div>
+                      <span className="ts-dual-list-arrow">→</span>
+                    </Link>
+                  ))}
+                </div>
               </div>
-              <span className="ts-svc-portal-arrow">→</span>
-            </Link>
+            )}
+
+            {/* Card 2: Join Us */}
+            {(!activeHub || activeHub === 'join') && (
+              <div
+                role={activeHub ? undefined : 'button'}
+                tabIndex={activeHub ? undefined : 0}
+                className={`ts-dual-photo-card ${activeHub === 'join' ? 'is-active' : ''}`}
+                onClick={() => !activeHub && setActiveHub('join')}
+                onKeyDown={(e) => {
+                  if (!activeHub && (e.key === 'Enter' || e.key === ' ')) {
+                    e.preventDefault();
+                    setActiveHub('join');
+                  }
+                }}
+              >
+                <img
+                  src="/images/ihomestay/brand/brand-welcome-group.jpg"
+                  alt="Join iHomestay Canada"
+                  className="ts-dual-photo-bg"
+                  loading="lazy"
+                />
+                <div className="ts-dual-photo-scrim ts-dual-photo-scrim-purple" aria-hidden="true" />
+                <div className="ts-dual-photo-content">
+                  <div className="ts-dual-photo-top">
+                    <span className="ts-join-ico ts-ico-pink">
+                      <Icon name="graduation" size={22} />
+                    </span>
+                    {activeHub === 'join' && (
+                      <button
+                        type="button"
+                        className="ts-dual-back-btn"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setActiveHub(null);
+                        }}
+                      >
+                        ← Back
+                      </button>
+                    )}
+                  </div>
+                  <div className="ts-dual-photo-bottom">
+                    <h2>Join Us</h2>
+                    <p>
+                      Register as an international student, Canadian host family, educational agency, or partner school.
+                    </p>
+                    {!activeHub ? (
+                      <span className="ts-dual-photo-cta ts-dual-photo-cta-pink">
+                        View 4 Options <span>→</span>
+                      </span>
+                    ) : (
+                      <button
+                        type="button"
+                        className="ts-dual-switch-btn"
+                        onClick={() => setActiveHub('services')}
+                      >
+                        Switch to Services →
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </section>
 
@@ -432,7 +464,7 @@ export default function ProposalTwo() {
             {DESTINATIONS_DATA.map((d, idx) => (
               <Link
                 key={d.id}
-                href={`/apply?city=${d.id}`}
+                href={`/destinations/${d.id}`}
                 className="ts-ed-city"
                 onMouseEnter={() => setCursorView(true)}
                 onMouseLeave={() => setCursorView(false)}
@@ -454,85 +486,49 @@ export default function ProposalTwo() {
           </div>
         </section>
 
-        {/* Additional Services — Interactive Asymmetric Logistics Showcase */}
-        <section className="ts-section ts-bg-white ts-logi-section">
-          <div className="ts-logi-grid ts-reveal">
-            <div className="ts-logi-left">
-              <h2 className="ts-logi-heading">
-                End-to-end logistics for individuals &amp; large groups
-              </h2>
-              <p className="ts-logi-lead">
-                From punctual airport pickups to curated cultural excursions and full group coordination from 10 to 500 people.
-              </p>
-
-              <div className="ts-logi-tabs" role="tablist" aria-label="Additional services">
-                {[
-                  {
-                    ...ADDITIONAL_SERVICES[0],
-                    icon: 'plane',
-                    img: ADDITIONAL_SERVICES[0].img,
-                    meta: 'YYZ · YUL · YVR · Door-to-door',
-                  },
-                  {
-                    ...ADDITIONAL_SERVICES[1],
-                    icon: 'globe',
-                    img: ADDITIONAL_SERVICES[1].img,
-                    meta: 'Guided tours & cultural immersions',
-                  },
-                  {
-                    ...ADDITIONAL_SERVICES[2],
-                    icon: 'users',
-                    img: ADDITIONAL_SERVICES[2].img,
-                    meta: 'Groups from 10 to 500 people',
-                  },
-                ].map((item, idx) => {
-                  const isActive = activeLogi === idx;
-                  return (
-                    <button
-                      key={item.title}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      className={`ts-logi-tab ${isActive ? 'is-active' : ''}`}
-                      onMouseEnter={() => setActiveLogi(idx)}
-                      onClick={() => setActiveLogi(idx)}
-                    >
-                      <span className="ts-logi-tab-icon">
-                        <Icon name={item.icon} size={17} />
-                      </span>
-                      <div className="ts-logi-tab-text">
-                        <strong>{item.title}</strong>
-                        <span>{item.meta}</span>
-                      </div>
-                      <span className="ts-logi-tab-num tabular">{item.num}</span>
-                    </button>
-                  );
-                })}
+        {/* How We Choose Host Families + Same-Day Safety-Net Guarantee (Brief 2027) */}
+        <section id="safety-net" className="ts-section ts-bg-stone">
+          <div className="ts-vet-wrap ts-reveal">
+            <div className="ts-vet-head">
+              <div>
+                <h2 className="ts-logi-heading">How we choose &amp; inspect every host family</h2>
+                <p className="ts-logi-lead" style={{ marginBottom: 0 }}>
+                  Every home in our Canadian network passes a strict four-stage screening before welcoming a student.
+                </p>
               </div>
+              <Link href="/join-us/host" className="ts-logi-cta">
+                Become a Host Family →
+              </Link>
             </div>
 
-            <div className="ts-logi-right">
-              <div className="ts-logi-frame">
-                {[
-                  ADDITIONAL_SERVICES[0].img,
-                  ADDITIONAL_SERVICES[1].img,
-                  ADDITIONAL_SERVICES[2].img,
-                ].map((src, idx) => (
-                  <img
-                    key={src}
-                    src={src}
-                    alt={ADDITIONAL_SERVICES[idx]?.title}
-                    className={activeLogi === idx ? 'active' : ''}
-                    loading="lazy"
-                  />
-                ))}
+            <div className="ts-vet-steps">
+              {[
+                { num: '01', title: 'In-Person Interview', desc: 'Personal interview with every household member to confirm warmth, communication, and cultural openness.' },
+                { num: '02', title: 'Home & Room Inspection', desc: 'On-site visit verifying bedroom desk, natural light, cleanliness, transit time, and photographed standards.' },
+                { num: '03', title: 'Police Background Check', desc: 'Mandatory criminal record verification for every adult living in the home prior to approval.' },
+                { num: '04', title: 'Ongoing Re-Visits', desc: 'Regular quality check-ins and student feedback reviews throughout the academic year.' },
+              ].map((step) => (
+                <div key={step.num} className="ts-vet-step">
+                  <span className="ts-ed-city-num tabular">{step.num}</span>
+                  <strong>{step.title}</strong>
+                  <p>{step.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="ts-safetynet-box">
+              <div className="ts-safetynet-icon" aria-hidden="true">
+                <Icon name="shield" size={20} />
               </div>
-              <div className="ts-logi-caption">
-                <p>{ADDITIONAL_SERVICES[activeLogi]?.desc}</p>
-                <Link href="/apply" className="ts-logi-cta">
-                  Request service →
-                </Link>
+              <div className="ts-safetynet-copy">
+                <strong>24/7 Student Safety-Net Guarantee</strong>
+                <p>
+                  If a homestay placement ever feels uncomfortable or does not match agreed standards, our Toronto support team steps in immediately with priority mediation and same-day relocation to another vetted Canadian host family.
+                </p>
               </div>
+              <Link href="/contact" className="ts-safetynet-link">
+                Speak with Support →
+              </Link>
             </div>
           </div>
         </section>
@@ -540,7 +536,7 @@ export default function ProposalTwo() {
         {/* Editorial Testimonials Showcase — Flipped: Visual Diptych Left, Quote Right */}
         <section
           id="testimonials"
-          className="ts-section ts-testi-section ts-bg-stone"
+          className="ts-section ts-testi-section ts-bg-white"
         >
           <div className="ts-testi-grid ts-testi-grid-flipped">
             <div className="ts-testi-diptych ts-reveal">
@@ -799,62 +795,6 @@ export default function ProposalTwo() {
           </div>
         </section>
 
-        {/* Our Blog — "Connect, learn and live" */}
-        <section id="blog" className="ts-section ts-bg-white">
-          <div className="ts-carousel-head ts-reveal" style={{ marginBottom: 24 }}>
-            <div>
-              <div className="ts-kicker" style={{ marginBottom: 8 }}>Our Blog</div>
-              <h2
-                style={{
-                  fontFamily: 'var(--f-sans)',
-                  fontSize: 'clamp(1.85rem, 2.8vw, 2.5rem)',
-                  fontWeight: 500,
-                  letterSpacing: '-0.03em',
-                }}
-              >
-                Connect, learn and live
-              </h2>
-            </div>
-            <a
-              href="https://ihomestay.ca/blog/"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ fontSize: 13, fontWeight: 600, borderBottom: '1px solid #1A1917', paddingBottom: 2 }}
-            >
-              View all articles →
-            </a>
-          </div>
-
-          <div className="ts-reveal ts-d1">
-            {BLOG_POSTS.map((post) => (
-              <a
-                key={post.href}
-                href={post.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ts-blog-row"
-              >
-                <span className="tabular" style={{ fontSize: 12.5, color: '#7C7469' }}>
-                  {post.date}
-                </span>
-                <span
-                  className="ts-blog-cat"
-                  style={{
-                    fontSize: 11,
-                    fontWeight: 700,
-                    letterSpacing: '0.08em',
-                    textTransform: 'uppercase',
-                    color: '#7C7469',
-                  }}
-                >
-                  {post.category}
-                </span>
-                <strong style={{ fontSize: 16.5, fontWeight: 500 }}>{post.title}</strong>
-                <span style={{ fontSize: 13, fontWeight: 600 }}>Read →</span>
-              </a>
-            ))}
-          </div>
-        </section>
       </div>
     </SiteShell>
   );

@@ -5,7 +5,8 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { SOCIAL_LINKS } from '@/data/content';
 import { SITE_CONTACT } from '@/data/ihomestayData';
-import { BrandMark } from './Icons';
+import { JOIN_US_NAV, SERVICES_NAV } from '@/data/navigationData';
+import { BrandMark, Icon } from './Icons';
 import WhatsAppWidget from './WhatsAppWidget';
 
 export function RollButton({ label, dark = false, onClick, type = 'button', className = '' }) {
@@ -59,11 +60,14 @@ export default function SiteShell({ children }) {
   const pathname = usePathname();
   const [navScrolled, setNavScrolled] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [becomeOpen, setBecomeOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
   const [lang, setLang] = useState('EN');
   const dropdownRef = useRef(null);
+  const becomeDropdownRef = useRef(null);
   const closeTimerRef = useRef(null);
+  const becomeCloseTimerRef = useRef(null);
 
   useEffect(() => {
     const onScroll = () => setNavScrolled(window.scrollY > 24);
@@ -83,6 +87,7 @@ export default function SiteShell({ children }) {
       if (e.key === 'Escape') {
         setLoginOpen(false);
         setServicesOpen(false);
+        setBecomeOpen(false);
         setMobileOpen(false);
       }
     };
@@ -91,6 +96,9 @@ export default function SiteShell({ children }) {
     const onDocClick = (e) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
         setServicesOpen(false);
+      }
+      if (becomeDropdownRef.current && !becomeDropdownRef.current.contains(e.target)) {
+        setBecomeOpen(false);
       }
     };
     document.addEventListener('mousedown', onDocClick);
@@ -105,6 +113,7 @@ export default function SiteShell({ children }) {
 
   useEffect(() => {
     setServicesOpen(false);
+    setBecomeOpen(false);
     setMobileOpen(false);
   }, [pathname]);
 
@@ -126,14 +135,26 @@ export default function SiteShell({ children }) {
   };
 
   const isServiceActive = pathname?.startsWith('/services');
+  const isJoinActive = pathname?.startsWith('/join-us') || ['/apply', '/become-a-host', '/become-a-school', '/become-an-agency'].includes(pathname);
 
   const handleServicesEnter = () => {
     if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    setBecomeOpen(false);
     setServicesOpen(true);
   };
 
   const handleServicesLeave = () => {
     closeTimerRef.current = setTimeout(() => setServicesOpen(false), 140);
+  };
+
+  const handleBecomeEnter = () => {
+    if (becomeCloseTimerRef.current) clearTimeout(becomeCloseTimerRef.current);
+    setServicesOpen(false);
+    setBecomeOpen(true);
+  };
+
+  const handleBecomeLeave = () => {
+    becomeCloseTimerRef.current = setTimeout(() => setBecomeOpen(false), 140);
   };
 
   return (
@@ -180,77 +201,91 @@ export default function SiteShell({ children }) {
                 </svg>
               </button>
 
-              <div className="ts-dropdown-panel" role="menu">
-                <div className="ts-dropdown-list">
-                  <Link
-                    href="/services/homestay"
-                    className={`ts-dropdown-item ${pathname === '/services/homestay' ? 'is-current' : ''}`}
-                    role="menuitem"
-                  >
-                    <span className="ts-dropdown-num tabular">01</span>
-                    <div>
-                      <strong>Homestay</strong>
-                      <span>Vetted Canadian host families, private rooms &amp; meal plans</span>
-                    </div>
-                    <span className="ts-dropdown-arrow">→</span>
-                  </Link>
-                  <Link
-                    href="/services/co-living"
-                    className={`ts-dropdown-item ${pathname === '/services/co-living' ? 'is-current' : ''}`}
-                    role="menuitem"
-                  >
-                    <span className="ts-dropdown-num tabular">02</span>
-                    <div>
-                      <strong>Co-Living</strong>
-                      <span>Furnished residences, prime transit &amp; all-inclusive utilities</span>
-                    </div>
-                    <span className="ts-dropdown-arrow">→</span>
-                  </Link>
-                  <Link
-                    href="/services/leasing-program"
-                    className={`ts-dropdown-item ${pathname === '/services/leasing-program' ? 'is-current' : ''}`}
-                    role="menuitem"
-                  >
-                    <span className="ts-dropdown-num tabular">03</span>
-                    <div>
-                      <strong>Leasing Program</strong>
-                      <span>Transparent contracts for tenants, executives &amp; landlords</span>
-                    </div>
-                    <span className="ts-dropdown-arrow">→</span>
-                  </Link>
+              <div className="ts-dropdown-panel ts-dropdown-panel-services" role="menu">
+                <div className="ts-dropdown-list ts-dropdown-list-services">
+                  {SERVICES_NAV.map((svc) => (
+                    <Link
+                      key={svc.slug}
+                      href={svc.href}
+                      className={`ts-dropdown-item ts-join-item ${pathname === svc.href ? 'is-current' : ''}`}
+                      role="menuitem"
+                    >
+                      <span className={`ts-join-ico ${svc.tone}`}>
+                        <Icon name={svc.icon} size={20} />
+                      </span>
+                      <div>
+                        <strong>{svc.label}</strong>
+                        <span>{svc.desc}</span>
+                      </div>
+                    </Link>
+                  ))}
                 </div>
 
-                <div className="ts-dropdown-aside">
-                  <img
-                    src="/images/ihomestay/homestay-01.jpg"
-                    alt="iHomestay Canada accommodation"
-                    className="ts-dropdown-thumb"
+                <div className="ts-dropdown-foot">
+                  <span>2026–2027 CAD Rates</span>
+                  <Link href="/services/homestay#rates">View Rate Card →</Link>
+                </div>
+              </div>
+            </div>
+
+            <div
+              className={`ts-dropdown ${becomeOpen ? 'is-open' : ''}`}
+              ref={becomeDropdownRef}
+              onMouseEnter={handleBecomeEnter}
+              onMouseLeave={handleBecomeLeave}
+            >
+              <button
+                type="button"
+                className={`ts-nav-trigger ${isJoinActive ? 'is-active' : ''}`}
+                aria-expanded={becomeOpen}
+                aria-haspopup="menu"
+                onClick={() => setBecomeOpen((v) => !v)}
+              >
+                <span>Join Us</span>
+                <svg
+                  className="ts-caret-svg"
+                  width="11"
+                  height="11"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M2.5 4.5L6 8L9.5 4.5"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="square"
                   />
-                  <div className="ts-dropdown-aside-meta">
-                    <span>2026–2027 CAD Rates</span>
-                    <Link href="/services/homestay#rates">View Rate Card →</Link>
-                  </div>
+                </svg>
+              </button>
+
+              <div className="ts-dropdown-panel ts-dropdown-panel-compact" role="menu">
+                <div className="ts-dropdown-list ts-dropdown-list-join">
+                  {JOIN_US_NAV.map((item) => (
+                    <Link
+                      key={item.key}
+                      href={item.href}
+                      className={`ts-dropdown-item ts-join-item ${pathname === item.href ? 'is-current' : ''}`}
+                      role="menuitem"
+                    >
+                      <span className={`ts-join-ico ${item.tone}`}>
+                        <Icon name={item.icon} size={20} />
+                      </span>
+                      <div>
+                        <strong>{item.label}</strong>
+                        <span>{item.desc}</span>
+                      </div>
+                    </Link>
+                  ))}
                 </div>
               </div>
             </div>
 
             <Link
-              href="/agencies-schools"
-              className={pathname === '/agencies-schools' ? 'is-active' : ''}
+              href="/experiences"
+              className={pathname === '/experiences' ? 'is-active' : ''}
             >
-              Agencies &amp; Schools
-            </Link>
-            <Link
-              href="/become-a-host"
-              className={pathname === '/become-a-host' ? 'is-active' : ''}
-            >
-              Become a Host
-            </Link>
-            <Link
-              href="/payment"
-              className={pathname === '/payment' ? 'is-active' : ''}
-            >
-              Make a Payment
+              Experiences
             </Link>
             <Link
               href="/about"
@@ -261,57 +296,6 @@ export default function SiteShell({ children }) {
           </nav>
 
           <div className="ts-nav-right">
-            <div className="ts-nav-socials" aria-label="Social media">
-              <a
-                href="https://www.instagram.com/ihomestay.ca/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                title="Instagram"
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="2" y="2" width="20" height="20" rx="5" />
-                  <circle cx="12" cy="12" r="4" />
-                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-                </svg>
-              </a>
-              <a
-                href="https://www.facebook.com/ihomestaycanada/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                title="Facebook"
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-                </svg>
-              </a>
-              <a
-                href="https://www.tiktok.com/@ihomestayca"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="TikTok"
-                title="TikTok"
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
-                </svg>
-              </a>
-              <a
-                href="https://www.linkedin.com/company/ihomestay"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                title="LinkedIn"
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
-                  <rect x="2" y="9" width="4" height="12" />
-                  <circle cx="4" cy="4" r="2" />
-                </svg>
-              </a>
-            </div>
-            <span className="ts-nav-sep" aria-hidden="true" />
             <select
               className="ts-nav-lang"
               aria-label="Language"
@@ -335,8 +319,6 @@ export default function SiteShell({ children }) {
               </svg>
               <span>Login</span>
             </button>
-            <span className="ts-nav-sep" aria-hidden="true" />
-            <RollLink label="Apply" href="/apply" dark className="ts-nav-apply" />
             <button
               type="button"
               className={`ts-mobile-toggle ${mobileOpen ? 'is-open' : ''}`}
@@ -364,14 +346,41 @@ export default function SiteShell({ children }) {
           <Link href="/services/leasing-program">
             <span className="ts-mobile-num tabular">03</span> Leasing Program
           </Link>
+          <Link href="/services/residence">
+            <span className="ts-mobile-num tabular">04</span> Residence
+          </Link>
+          <Link href="/services/group-support">
+            <span className="ts-mobile-num tabular">05</span> Group Support
+          </Link>
+          <Link href="/services/camps">
+            <span className="ts-mobile-num tabular">06</span> Camps
+          </Link>
+          <Link href="/services/personalized">
+            <span className="ts-mobile-num tabular">07</span> Personalized
+          </Link>
           <div className="ts-mobile-divider" />
-          <Link href="/agencies-schools">Agencies &amp; Schools</Link>
-          <Link href="/become-a-host">Become a Host</Link>
-          <Link href="/payment">Make a Payment</Link>
+          <div className="ts-mobile-group-label">Join Us</div>
+          <Link href="/join-us/student">
+            <span className="ts-mobile-num tabular">01</span> As a Student
+          </Link>
+          <Link href="/join-us/host">
+            <span className="ts-mobile-num tabular">02</span> As a Host
+          </Link>
+          <Link href="/join-us/agency">
+            <span className="ts-mobile-num tabular">03</span> As an Agency
+          </Link>
+          <Link href="/join-us/school">
+            <span className="ts-mobile-num tabular">04</span> As a School
+          </Link>
+          <div className="ts-mobile-divider" />
+          <Link href="/experiences">Experiences</Link>
           <Link href="/about">About</Link>
           <div className="ts-mobile-actions">
-            <Link href="/apply" className="ts-roll-btn ts-roll-btn-dark">
-              Apply Now →
+            <Link href="/join-us/student" className="ts-roll-btn ts-roll-btn-dark">
+              Student Register
+            </Link>
+            <Link href="/join-us/host" className="ts-mobile-login-btn">
+              Join Us Provider
             </Link>
             <button type="button" className="ts-mobile-login-btn" onClick={openLogin}>
               Login to iHomeHub
@@ -426,7 +435,10 @@ export default function SiteShell({ children }) {
                 <li><Link href="/services/homestay">Homestay</Link></li>
                 <li><Link href="/services/co-living">Co-Living</Link></li>
                 <li><Link href="/services/leasing-program">Leasing Program</Link></li>
-                <li><Link href="/payment">Make a Payment</Link></li>
+                <li><Link href="/services/residence">Residence</Link></li>
+                <li><Link href="/services/group-support">Group Support</Link></li>
+                <li><Link href="/services/camps">Camps</Link></li>
+                <li><Link href="/services/personalized">Personalized</Link></li>
               </ul>
             </div>
 
@@ -434,8 +446,9 @@ export default function SiteShell({ children }) {
               <h5>Company</h5>
               <ul>
                 <li><Link href="/about">About</Link></li>
-                <li><Link href="/agencies-schools">Agencies &amp; Schools</Link></li>
-                <li><Link href="/become-a-host">Become a Host</Link></li>
+                <li><Link href="/join-us/school">Join as a School</Link></li>
+                <li><Link href="/join-us/agency">Join as an Agency</Link></li>
+                <li><Link href="/join-us/host">Join as a Host</Link></li>
                 <li><Link href="/contact">Contact</Link></li>
                 <li><Link href="/legal">Privacy &amp; Legal</Link></li>
                 <li>
@@ -528,7 +541,7 @@ export default function SiteShell({ children }) {
 
             <div className="ts-modal-actions">
               <RollLink label="Continue to sign in" href={SITE_CONTACT.hubUrl} dark external />
-              <Link href="/apply" className="ts-slider-cta" onClick={closeLogin}>
+              <Link href="/join-us/student" className="ts-slider-cta" onClick={closeLogin}>
                 New student? Apply here →
               </Link>
             </div>

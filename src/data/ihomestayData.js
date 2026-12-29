@@ -28,6 +28,8 @@ export const DESTINATIONS_DATA = [
   {
     id: 'toronto',
     name: 'Toronto',
+    province: 'Ontario',
+    airport: 'Toronto Pearson (YYZ)',
     tagline: 'A cosmopolitan city',
     transit: 'TTC Subway & GO Transit · GTA',
     status: 'Active',
@@ -35,10 +37,21 @@ export const DESTINATIONS_DATA = [
     fallbackImg: '/images/toronto-city.jpg',
     summary:
       'Our headquarters and largest network of verified host families, co-living residences, and leasing properties across the Greater Toronto Area.',
+    startingRate: '$315 CAD / week',
+    commuteAvg: '25 – 45 min by TTC Subway & Bus',
+    neighborhoods: ['Midtown & Eglinton', 'North York', 'Etobicoke', 'Scarborough', 'High Park & Bloor West', 'East York'],
+    nearbySchools: ['University of Toronto', 'Toronto Metropolitan University', 'George Brown College', 'Seneca Polytechnic', 'ILAC · Hansa · SGIC · English Path'],
+    gallery: [
+      { src: '/images/ihomestay/real/toronto-1.jpg', caption: 'Downtown Toronto skyline & waterfront' },
+      { src: '/images/ihomestay/brand/brand-toronto-sign.jpg', caption: 'iHomestay students at Nathan Phillips Square' },
+      { src: '/images/ihomestay/brand/brand-brick-home.jpg', caption: 'Welcoming GTA residential homes' },
+    ],
   },
   {
     id: 'montreal',
     name: 'Montreal',
+    province: 'Quebec',
+    airport: 'Montréal-Trudeau (YUL)',
     tagline: 'A vibrant and cultural city',
     transit: 'STM Metro · English & French',
     status: 'Active',
@@ -46,10 +59,21 @@ export const DESTINATIONS_DATA = [
     fallbackImg: '/images/montreal-city.jpg',
     summary:
       'Bilingual cultural immersion with welcoming host families and accessible student residences close to downtown campuses.',
+    startingRate: '$315 CAD / week',
+    commuteAvg: '20 – 40 min by STM Metro',
+    neighborhoods: ['Plateau-Mont-Royal', 'NDG (Notre-Dame-de-Grâce)', 'Côte-des-Neiges', 'Verdun', 'Rosemont', 'Westmount Border'],
+    nearbySchools: ['McGill University', 'Concordia University', 'Université de Montréal', 'Lasalle College', 'EC Montreal · ILSC · BLI'],
+    gallery: [
+      { src: '/images/ihomestay/real/montreal-1.jpg', caption: 'Vibrant bilingual culture & Old Port' },
+      { src: '/images/ihomestay/real/montreal-4.jpg', caption: 'Charming residential neighborhoods' },
+      { src: '/images/ihomestay/brand/brand-coliving-students.jpg', caption: 'International student community' },
+    ],
   },
   {
     id: 'vancouver',
     name: 'Vancouver',
+    province: 'British Columbia',
+    airport: 'Vancouver International (YVR)',
     tagline: 'Where nature meets the city',
     transit: 'SkyTrain & TransLink · BC',
     status: 'Active',
@@ -57,6 +81,15 @@ export const DESTINATIONS_DATA = [
     fallbackImg: '/images/vancouver-city.jpg',
     summary:
       'Coastal living paired with trusted host families and seamless airport reception for international students and groups.',
+    startingRate: '$330 CAD / week',
+    commuteAvg: '25 – 45 min by SkyTrain & Bus',
+    neighborhoods: ['Burnaby & Metrotown', 'New Westminster', 'Kitsilano & West Side', 'North Vancouver', 'Richmond', 'East Vancouver'],
+    nearbySchools: ['UBC (University of British Columbia)', 'Simon Fraser University', 'Langara College', 'BCIT', 'ILAC · Tamwood · VanWest'],
+    gallery: [
+      { src: '/images/ihomestay/real/vancouver-1.jpg', caption: 'Pacific coast & mountain views' },
+      { src: '/images/ihomestay/brand/brand-firepit.jpg', caption: 'Warm West Coast family hospitality' },
+      { src: '/images/ihomestay/real/vancouver-6.jpg', caption: 'Safe homes connected to SkyTrain' },
+    ],
   },
 ];
 
@@ -294,4 +327,124 @@ export const ABOUT_DATA = {
       img: '/images/ihomestay/brand/brand-student-hoodie.jpg',
     },
   ],
+};
+
+export const RESIDENCE_DATA = {
+  title: 'Student Residences',
+  heroLine1: 'Student Residences',
+  heroLine2: 'in prime locations.',
+  watermark: 'RESIDENCE',
+  subtitle:
+    'Modern, secure student residences in Toronto, Montreal, and Vancouver with private or shared suites, study lounges, and direct transit access to major campuses.',
+  heroImg: '/images/ihomestay/real/toronto-4.jpg',
+  diptychImgs: [
+    '/images/ihomestay/brand/brand-coliving-students.jpg',
+    '/images/ihomestay/real/montreal-4.jpg',
+  ],
+  benefitsTitle: 'Independence with full campus connectivity',
+  benefitsLead:
+    'Ideal for college, university, and language students seeking an independent residence lifestyle backed by iHomestay Canada’s 24/7 local support.',
+  benefits: [
+    { num: '01', title: 'Private & Shared Suites', desc: 'Furnished bedrooms with study desk, wardrobe, and high-speed Wi-Fi ready from day one.' },
+    { num: '02', title: 'Campus-Proximate Transit', desc: 'Steps from TTC Subway, STM Metro, and SkyTrain corridors for fast daily commutes.' },
+    { num: '03', title: 'All-Inclusive Utilities', desc: 'Heating, electricity, water, Wi-Fi, and shared kitchen/laundry facilities included.' },
+    { num: '04', title: '24/7 Local Support', desc: 'On-call iHomestay assistance, check-in coordination, and optional airport pickup.' },
+  ],
+  galleryTitle: 'Explore our Canadian residence network',
+  gallery: [
+    { src: '/images/ihomestay/real/toronto-4.jpg', caption: 'Downtown & midtown Toronto residences' },
+    { src: '/images/ihomestay/real/montreal-4.jpg', caption: 'Bilingual student hubs in Montreal' },
+    { src: '/images/ihomestay/real/vancouver-7.jpg', caption: 'Modern coastal suites in Vancouver' },
+  ],
+  applyHref: '/apply?program=residence',
+};
+
+export const GROUP_SUPPORT_DATA = {
+  title: 'Group Support',
+  heroLine1: 'End-to-end support',
+  heroLine2: 'for student groups.',
+  watermark: 'GROUPS',
+  subtitle:
+    'Complete accommodation, airport reception, and daily logistics for cohorts of 10 to 500+ students across Canada.',
+  heroImg: '/images/ihomestay/brand/brand-campus-group.jpg',
+  diptychImgs: [
+    '/images/ihomestay/brand/brand-campus-group.jpg',
+    '/images/ihomestay/brand/brand-welcome-group.jpg',
+  ],
+  benefitsTitle: 'Built for groups from 10 to 500+ students',
+  benefitsLead:
+    'Whether coordinating a high school exchange, university faculty-led trip, or language cohort, our Toronto team manages every operational detail.',
+  benefits: [
+    { num: '01', title: 'Clustered Host Placements', desc: 'Students placed in vetted host families grouped by neighborhood and transit line for easy supervision.' },
+    { num: '02', title: 'Airport Meet & Greet', desc: 'Private buses, vans, and dedicated staff welcoming your group at YYZ, YUL, or YVR.' },
+    { num: '03', title: 'Curated Cultural Excursions', desc: 'CN Tower, Niagara Falls, Montreal Old Port, and weekend itineraries booked end-to-end.' },
+    { num: '04', title: 'Consolidated Partner Billing', desc: 'Single net CAD invoice and live cohort tracking inside app.ihomehub.ca.' },
+  ],
+  galleryTitle: 'Coordinated group arrivals & excursions',
+  gallery: [
+    { src: '/images/ihomestay/brand/brand-campus-group.jpg', caption: 'High school & university cohorts' },
+    { src: '/images/ihomestay/brand/brand-welcome-group.jpg', caption: 'Dedicated arrival reception team' },
+    { src: '/images/ihomestay/brand/brand-toronto-sign.jpg', caption: 'Guided city & cultural tours' },
+  ],
+  applyHref: '/become-a-school#partner-form',
+};
+
+export const CAMPS_DATA = {
+  title: 'Youth & Summer Camps',
+  heroLine1: 'Safe, unforgettable',
+  heroLine2: 'Canadian camps.',
+  watermark: 'CAMPS',
+  subtitle:
+    'Specially vetted host families, custodianship coordination, full-board meals, and supervised activities for youth and summer camp programs in Canada.',
+  heroImg: '/images/ihomestay/brand/brand-toronto-sign.jpg',
+  diptychImgs: [
+    '/images/ihomestay/brand/brand-toronto-sign.jpg',
+    '/images/ihomestay/brand/brand-firepit.jpg',
+  ],
+  benefitsTitle: 'Designed for youth safety & cultural immersion',
+  benefitsLead:
+    'Parents, schools, and camp directors trust our strict screening standards and 24/7 bilingual supervision for junior and teen travelers.',
+  benefits: [
+    { num: '01', title: 'Police-Checked Host Families', desc: 'Criminal record checks for every adult in the household plus in-home inspections.' },
+    { num: '02', title: 'Full Board Meal Plans', desc: 'Nutritious breakfast, packed lunch for camp days, and warm family dinners.' },
+    { num: '03', title: 'Custodianship & Under-18 Care', desc: 'Optional Canadian custodianship documentation and airport accompaniment.' },
+    { num: '04', title: 'YLC & Seasonal Programs', desc: 'Seamless integration with summer language camps, sports camps, and winter immersions.' },
+  ],
+  galleryTitle: 'Moments from our summer & winter camps',
+  gallery: [
+    { src: '/images/ihomestay/brand/brand-toronto-sign.jpg', caption: 'Toronto city exploration days' },
+    { src: '/images/ihomestay/brand/brand-niagara-wheel.jpg', caption: 'Supervised Niagara & weekend trips' },
+    { src: '/images/ihomestay/brand/brand-firepit.jpg', caption: 'Warm evenings with host families' },
+  ],
+  applyHref: '/become-a-school#partner-form',
+};
+
+export const PERSONALIZED_DATA = {
+  title: 'Personalized Programs',
+  heroLine1: 'Tailor-made stays',
+  heroLine2: 'built around you.',
+  watermark: 'TAILOR-MADE',
+  subtitle:
+    'Custom Canadian accommodation, dietary care, private transfers, and concierge logistics designed for students, families, and VIP or specialized cohorts.',
+  heroImg: '/images/ihomestay/brand/brand-arrival-living.jpg',
+  diptychImgs: [
+    '/images/ihomestay/brand/brand-arrival-living.jpg',
+    '/images/ihomestay/brand/brand-airport-wave.jpg',
+  ],
+  benefitsTitle: 'Every detail adapted to your needs',
+  benefitsLead:
+    'From special dietary requirements and private-bathroom suites to custom arrival schedules and executive relocations, we build each stay from scratch.',
+  benefits: [
+    { num: '01', title: 'Custom Dietary & Lifestyle Match', desc: 'Vegetarian, vegan, halal, kosher, or allergy-aware host families matched with care.' },
+    { num: '02', title: 'Urgent & Short-Notice Placements', desc: 'Priority matching when arrival dates shift or last-minute housing is needed.' },
+    { num: '03', title: 'Private Door-to-Door Transfers', desc: 'Dedicated airport pickup, drop-off, and personalized city orientation.' },
+    { num: '04', title: 'Dedicated Bilingual Advisor', desc: 'One-on-one coordination in English, Spanish, French, or Portuguese before and during your stay.' },
+  ],
+  galleryTitle: 'Personalized care at every step',
+  gallery: [
+    { src: '/images/ihomestay/brand/brand-airport-wave.jpg', caption: 'Personalized arrival welcome' },
+    { src: '/images/ihomestay/brand/brand-arrival-living.jpg', caption: 'Tailored suites & study spaces' },
+    { src: '/images/ihomestay/brand/brand-host-family.jpg', caption: 'Carefully matched host families' },
+  ],
+  applyHref: '/apply?program=personalized',
 };

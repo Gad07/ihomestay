@@ -1,7 +1,14 @@
 import Link from 'next/link';
 import ArchitecturalHero from '@/components/ArchitecturalHero';
+import { Icon } from '@/components/Icons';
 import SiteShell, { RollLink } from '@/components/SiteShell';
 import { ABOUT_DATA, SITE_CONTACT } from '@/data/ihomestayData';
+
+const ABOUT_PILLAR_META = [
+  { icon: 'shield', href: '/services/homestay', cta: 'Explore Homestay →' },
+  { icon: 'host-home', href: '/join-us/host', cta: 'Meet Host Program →' },
+  { icon: 'heart', href: '/experiences', cta: 'Explore Experiences →' },
+];
 
 export const metadata = {
   title: 'About — iHomestay Canada',
@@ -19,8 +26,8 @@ export default function AboutPage() {
         image={ABOUT_DATA.heroImg}
         imageAlt="iHomestay Canada Team"
         watermark="ABOUT US"
-        primaryCta={{ label: 'Register as a Student', href: '/apply' }}
-        secondaryCta={{ label: 'Become a Host Family', href: '/become-a-host' }}
+        primaryCta={{ label: 'Register as a Student', href: '/join-us/student' }}
+        secondaryCta={{ label: 'Become a Host Family', href: '/join-us/host' }}
       />
 
       {/* Arch + Vertical Capsule Diptych + Mission & Vision (Exact Home Signature) */}
@@ -60,32 +67,42 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Why Us? — 3 Borderless Editorial Photo Columns (Same Pattern as Home Destinations) */}
-      <section className="ts-section ts-bg-white">
-        <div className="ts-head-center">
-          <h2 className="ts-dest-heading">Let iHomestay be your home away from home</h2>
-          <p className="ts-dest-sub-clean">
-            Trusted expertise, handpicked Canadian host families, and a student-centered approach in everything we do.
-          </p>
-        </div>
-
-        <div className="ts-ed-cities">
-          {ABOUT_DATA.whyUs.map((item) => (
-            <Link key={item.title} href="/apply" className="ts-ed-city">
-              <div className="ts-ed-city-media">
-                <img src={item.img} alt={item.title} loading="lazy" />
-              </div>
-              <div className="ts-ed-city-meta">
-                <span className="ts-ed-city-num tabular">{item.num}</span>
-                <span className="ts-ed-city-transit">iHomestay · Canada</span>
-              </div>
-              <div className="ts-ed-city-row">
-                <h3 style={{ fontSize: 21 }}>{item.title}</h3>
-                <span className="ts-ed-city-arrow">→</span>
-              </div>
-              <p className="ts-ed-city-sub">{item.desc}</p>
+      {/* Why Us? — Solid Light Purple + 3 Elevated Photo & Watermark-Icon Pillar Cards */}
+      <section className="ts-section ts-process-lilac">
+        <div className="ts-vet-wrap">
+          <div className="ts-vet-head">
+            <div>
+              <h2 className="ts-logi-heading">Let iHomestay be your home away from home</h2>
+              <p className="ts-logi-lead" style={{ marginBottom: 0 }}>
+                Trusted expertise, handpicked Canadian host families, and a student-centered approach in everything we do.
+              </p>
+            </div>
+            <Link href="/join-us/student" className="ts-process-head-cta">
+              Start Your Journey →
             </Link>
-          ))}
+          </div>
+
+          <div className="ts-about-pillars-grid">
+            {ABOUT_DATA.whyUs.map((item, idx) => {
+              const meta = ABOUT_PILLAR_META[idx] || ABOUT_PILLAR_META[0];
+              return (
+                <Link key={item.title} href={meta.href} className="ts-about-pillar-card">
+                  <div className="ts-about-pillar-media">
+                    <img src={item.img} alt={item.title} loading="lazy" />
+                  </div>
+                  <div className="ts-about-pillar-body">
+                    <div className="ts-step-card-bg-ico" aria-hidden="true">
+                      <Icon name={meta.icon} size={110} />
+                    </div>
+                    <span className="ts-step-card-num tabular">{item.num}</span>
+                    <h3>{item.title}</h3>
+                    <p>{item.desc}</p>
+                    <span className="ts-about-pillar-link">{meta.cta}</span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -97,7 +114,7 @@ export default function AboutPage() {
             <p>
               Whether you choose Homestay, Co-Living, or our Leasing Program, our Toronto headquarters supports you from arrival to graduation.
             </p>
-            <RollLink label="Apply Now" href="/apply" />
+            <RollLink label="Apply Now" href="/join-us/student" />
           </div>
           <div className="ts-list">
             <div className="ts-list-row">
