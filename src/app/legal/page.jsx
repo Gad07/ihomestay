@@ -49,7 +49,7 @@ export default function LegalPage() {
         line1="Privacy, terms &"
         line2="student code of conduct."
         description="Transparent policies governing privacy (PIPEDA), bookings, cancellations, and respectful homestay living across Canada."
-        image="/images/ihomestay/real/montreal-3.jpg"
+        image="/images/ihomestay/banco/suburban-home-arrival.jpg"
         imageAlt="iHomestay Canada — Legal & Privacy"
         watermark="LEGAL"
         primaryCta={{ label: 'Read Policies', href: '#policies' }}

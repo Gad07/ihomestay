@@ -2,10 +2,57 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import ArchitecturalHero from '@/components/ArchitecturalHero';
+import { WordReveal } from '@/components/ArchitecturalHero';
 import DestinationsGrid from '@/components/DestinationsGrid';
 import { Icon } from '@/components/Icons';
-import SiteShell from '@/components/SiteShell';
+import SiteShell, { RollLink } from '@/components/SiteShell';
+
+const EXPERIENCE_HEX_PHOTOS = [
+  { src: '/images/ihomestay/banco/ihomestay-airport-sign.jpg', alt: 'International students arriving in Canada with iHomestay sign' },
+  { src: '/images/ihomestay/banco/students-canada-pennant.jpg', alt: 'Happy international students celebrating arrival in Canada' },
+  { src: '/images/ihomestay/banco/host-family-living.jpg', alt: 'Welcoming Canadian host family with international student' },
+  { src: '/images/ihomestay/banco/group-cohort-arrival.jpg', alt: 'Student groups and school cohorts arriving in Canada' },
+  { src: '/images/ihomestay/banco/host-couple-porch.jpg', alt: 'Canadian host family welcoming student on the front porch' },
+  { src: '/images/ihomestay/banco/residence-arrival-transfer.jpg', alt: 'Students arriving at their Canadian residence' },
+  { src: '/images/ihomestay/banco/students-airport-smiles.jpg', alt: 'International students smiling at airport arrival' },
+  { src: '/images/ihomestay/banco/homestay-door-checkin.jpg', alt: 'Warm front-door check-in at a Canadian homestay' },
+  { src: '/images/ihomestay/banco/modern-home-student.jpg', alt: 'International student settling into a modern Canadian home' },
+  { src: '/images/ihomestay/banco/airport-curbside-welcome.jpg', alt: 'Warm airport welcome in Canada' },
+  { src: '/images/ihomestay/banco/host-family-frontyard.jpg', alt: 'Canadian host family outside their home with student' },
+  { src: '/images/ihomestay/banco/cohort-airport-welcome.jpg', alt: 'International student cohort arriving with luggage' },
+  { src: '/images/ihomestay/banco/suburban-home-arrival.jpg', alt: 'Student arriving at a peaceful Canadian neighborhood home' },
+  { src: '/images/ihomestay/banco/airport-suv-pickup.jpg', alt: 'Door-to-door airport transfer for international students' },
+  { src: '/images/ihomestay/banco/student-arrival-square.jpg', alt: 'Smiling student welcoming their Canadian journey' },
+  { src: '/images/ihomestay/banco/students-residence-friends.jpg', alt: 'International students making friends at residence' },
+  { src: '/images/ihomestay/banco/host-family-driveway.jpg', alt: 'Host family and students outside a verified Canadian home' },
+  { src: '/images/ihomestay/banco/students-townhouse-group.jpg', alt: 'Students outside their Canadian townhouse residence' },
+  { src: '/images/ihomestay/banco/airport-reception-team.jpg', alt: 'iHomestay arrival reception team at Canadian airport' },
+  { src: '/images/ihomestay/banco/driveway-luggage-arrival.jpg', alt: 'Student arriving with luggage at Canadian homestay' },
+  { src: '/images/ihomestay/banco/student-airport-jacket.jpg', alt: 'International student smiling with Canada pennant at airport' },
+  { src: '/images/ihomestay/banco/student-canada-smile.jpg', alt: 'Student celebrating arrival in Canada' },
+  { src: '/images/ihomestay/banco/students-pair-pennant.jpg', alt: 'Two international students arriving together in Canada' },
+  { src: '/images/ihomestay/banco/student-canada-flag.jpg', alt: 'Joyful student holding the Canadian flag upon arrival' },
+  { src: '/images/ihomestay/banco/students-duo-airport.jpg', alt: 'Friends arriving at Canadian airport with iHomestay' },
+  { src: '/images/ihomestay/banco/host-family-indoor-hug.jpg', alt: 'Warm Canadian host family welcoming their student indoors' },
+  { src: '/images/ihomestay/banco/student-terminal-welcome.jpg', alt: 'Student greeted inside the airport arrivals terminal' },
+  { src: '/images/ihomestay/banco/student-flag-arrival.jpg', alt: 'International student celebrating arrival with Canadian flag' },
+  { src: '/images/ihomestay/banco/students-curbside-duo.jpg', alt: 'Students welcomed at airport pickup lane in Canada' },
+  { src: '/images/ihomestay/banco/student-evening-home.jpg', alt: 'Student welcomed at Canadian homestay in the evening' },
+  { src: '/images/ihomestay/banco/student-pickup-portrait.jpg', alt: 'Smiling student during airport pickup transfer' },
+  { src: '/images/ihomestay/banco/student-denim-welcome.jpg', alt: 'International student arriving in Canada' },
+  { src: '/images/ihomestay/banco/student-home-flag.jpg', alt: 'Student holding Canadian flag outside host family home' },
+  { src: '/images/ihomestay/banco/students-stone-home.jpg', alt: 'Happy students outside their Canadian host home' },
+  { src: '/images/ihomestay/banco/student-porch-arrival.jpg', alt: 'Student arriving on the front porch of their Canadian home' },
+];
+
+const EXPERIENCE_HEX_ROWS = Array.from({ length: 5 }, (_, rowIdx) =>
+  Array.from({ length: 7 }, (_, colIdx) => ({
+    key: `exp-tile-${rowIdx}-${colIdx}`,
+    photo: EXPERIENCE_HEX_PHOTOS[(rowIdx * 7 + colIdx) % EXPERIENCE_HEX_PHOTOS.length],
+    delay: Number(((4 - rowIdx) * 1.05 + (6 - colIdx) * 0.55).toFixed(2)),
+    eager: true,
+  }))
+);
 
 const EXPERIENCE_STORIES = [
   {
@@ -15,8 +62,8 @@ const EXPERIENCE_STORIES = [
     author: 'Camila R.',
     role: 'Language & University Pathway · 6-Month Homestay',
     imgs: [
-      '/images/ihomestay/brand/brand-student-hoodie.jpg',
-      '/images/ihomestay/brand/brand-toronto-sign.jpg',
+      '/images/ihomestay/banco/student-outdoor-pennant.jpg',
+      '/images/ihomestay/banco/student-sunny-pennant.jpg',
     ],
   },
   {
@@ -26,8 +73,8 @@ const EXPERIENCE_STORIES = [
     author: 'The Martin Family',
     role: 'Verified Host Family · 5+ Years Hosting',
     imgs: [
-      '/images/ihomestay/brand/brand-firepit.jpg',
-      '/images/ihomestay/brand/brand-porch-family.jpg',
+      '/images/ihomestay/banco/students-house-front.jpg',
+      '/images/ihomestay/banco/student-driveway-luggage.jpg',
     ],
   },
   {
@@ -37,8 +84,8 @@ const EXPERIENCE_STORIES = [
     author: 'Academic Group Director',
     role: 'Partner High School · 120-Student Summer Cohort',
     imgs: [
-      '/images/ihomestay/brand/brand-campus-group.jpg',
-      '/images/ihomestay/brand/brand-welcome-group.jpg',
+      '/images/ihomestay/banco/student-airport-hall.jpg',
+      '/images/ihomestay/banco/student-airport-curb.jpg',
     ],
   },
   {
@@ -48,8 +95,8 @@ const EXPERIENCE_STORIES = [
     author: 'Mateo L.',
     role: 'College Student · Co-Living Residence',
     imgs: [
-      '/images/ihomestay/brand/brand-coliving-students.jpg',
-      '/images/ihomestay/brand/brand-airport-wave.jpg',
+      '/images/ihomestay/banco/student-residence-entry.jpg',
+      '/images/ihomestay/banco/student-mirror-flag.jpg',
     ],
   },
 ];
@@ -83,45 +130,59 @@ const CULTURAL_PILLARS = [
 
 const REAL_MOMENTS = [
   {
-    src: '/images/ihomestay/brand/brand-toronto-sign.jpg',
-    caption: 'Downtown Toronto city tour',
-    tag: 'Toronto, ON',
-    group: 'excursions',
+    src: '/images/ihomestay/banco/student-arrival-square.jpg',
+    caption: 'Warm welcome on arrival in Canada',
+    tag: 'Arrivals',
+    group: 'arrivals',
     span: 'ts-exp-span-hero',
   },
   {
-    src: '/images/ihomestay/brand/brand-firepit.jpg',
-    caption: 'Evening gathering with host family',
-    tag: 'Host Life',
-    group: 'host',
+    src: '/images/ihomestay/banco/airport-suv-pickup.jpg',
+    caption: 'Airport arrival reception & door-to-door transfers',
+    tag: 'Arrivals',
+    group: 'arrivals',
     span: 'ts-exp-span-wide',
   },
   {
-    src: '/images/ihomestay/brand/brand-campus-group.jpg',
-    caption: 'International student cohort on campus',
-    tag: 'School Groups',
-    group: 'arrivals',
+    src: '/images/ihomestay/banco/toronto-nathan-phillips-group.jpg',
+    caption: 'Downtown Toronto city tour at Nathan Phillips Square',
+    tag: 'Toronto, ON',
+    group: 'excursions',
     span: 'ts-exp-span-sq',
   },
   {
-    src: '/images/ihomestay/brand/brand-niagara-wheel.jpg',
-    caption: 'Weekend excursion to Niagara',
+    src: '/images/ihomestay/banco/student-pennant-portrait.jpg',
+    caption: 'Celebrating new beginnings in Canada',
     tag: 'Excursions',
     group: 'excursions',
     span: 'ts-exp-span-sq',
   },
   {
-    src: '/images/ihomestay/brand/brand-airport-wave.jpg',
-    caption: 'Arrival reception & door-to-door transfer',
-    tag: 'Arrivals',
-    group: 'arrivals',
+    src: '/images/ihomestay/banco/homestay-dining-students.jpg',
+    caption: 'Warm moments at home with Canadian host families',
+    tag: 'Homestay',
+    group: 'host',
     span: 'ts-exp-span-five',
   },
   {
-    src: '/images/ihomestay/brand/brand-host-family.jpg',
-    caption: 'Welcoming Canadian homes & shared meals',
-    tag: 'Homestay',
+    src: '/images/ihomestay/banco/residence-arrival-transfer.jpg',
+    caption: 'International student arrivals at residence',
+    tag: 'Excursions',
+    group: 'excursions',
+    span: 'ts-exp-span-seven',
+  },
+  {
+    src: '/images/ihomestay/banco/homestay-door-checkin.jpg',
+    caption: 'Warm front-door check-in with host families',
+    tag: 'Host Life',
     group: 'host',
+    span: 'ts-exp-span-five',
+  },
+  {
+    src: '/images/ihomestay/banco/students-airport-smiles.jpg',
+    caption: 'Unforgettable arrivals & new friendships in Canada',
+    tag: 'Arrivals',
+    group: 'arrivals',
     span: 'ts-exp-span-seven',
   },
 ];
@@ -134,6 +195,8 @@ const MOMENT_FILTERS = [
 ];
 
 export default function ExperiencesPage() {
+  const [heroIn, setHeroIn] = useState(false);
+  const [photoIn, setPhotoIn] = useState(false);
   const [activeStory, setActiveStory] = useState(0);
   const [momentFilter, setMomentFilter] = useState('all');
   const [lightboxIdx, setLightboxIdx] = useState(null);
@@ -141,6 +204,15 @@ export default function ExperiencesPage() {
   const [slideDir, setSlideDir] = useState('next');
   const exitTimerRef = useRef(null);
   const current = EXPERIENCE_STORIES[activeStory];
+
+  useEffect(() => {
+    const t1 = setTimeout(() => setHeroIn(true), 80);
+    const t2 = setTimeout(() => setPhotoIn(true), 380);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
+  }, []);
   const visibleMoments =
     momentFilter === 'all'
       ? REAL_MOMENTS
@@ -183,17 +255,58 @@ export default function ExperiencesPage() {
 
   return (
     <SiteShell>
-      {/* 1. Full-Bleed Architectural Hero */}
-      <ArchitecturalHero
-        line1="Real Canadian stories"
-        line2="& cultural immersion."
-        description="Beyond accommodation — discover everyday life with Canadian host families, weekend excursions, campus friendships, and unforgettable arrivals across Canada."
-        image="/images/ihomestay/brand/brand-niagara-wheel.jpg"
-        imageAlt="iHomestay Canada — Student Experiences & Cultural Immersion"
-        watermark="EXPERIENCE"
-        primaryCta={{ label: 'Start Your Journey', href: '/join-us/student' }}
-        secondaryCta={{ label: 'Explore Stories', href: '#stories' }}
-      />
+      {/* 1. Full-Bleed Multi-Shape Geometric Tapestry Hero — Exclusive to Experiences */}
+      <section className={`ts-hero ts-hero-hex ${photoIn ? 'photo-revealed' : ''}`}>
+        <div className="ts-hex-bg-stage" aria-hidden="true">
+          <div className="ts-hex-carpet">
+            {EXPERIENCE_HEX_ROWS.map((row, rowIdx) => (
+              <div
+                key={`exp-tile-row-${rowIdx}`}
+                className={`ts-hex-row ${rowIdx % 2 === 1 ? 'is-offset' : ''}`}
+              >
+                {row.map((cell) => (
+                  <div
+                    key={cell.key}
+                    className="ts-hex-cell"
+                    style={{ '--hi': cell.delay }}
+                  >
+                    <div className="ts-hex-frame">
+                      <img
+                        src={cell.photo.src}
+                        alt={cell.photo.alt}
+                        className="ts-hex-img"
+                        loading={cell.eager ? 'eager' : 'lazy'}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="ts-hero-hex-scrim" aria-hidden="true" />
+        <div className="ts-watermark" aria-hidden="true">EXPERIENCE</div>
+
+        <div className="ts-hero-inner" style={{ zIndex: 4 }}>
+          <h1>
+            <WordReveal text="Real Canadian stories" inView={heroIn} />
+            <br />
+            <WordReveal text="& cultural immersion." inView={heroIn} />
+          </h1>
+          <div className="ts-hero-meta">
+            <p>
+              Beyond accommodation — discover everyday life with Canadian host families, weekend excursions, campus friendships, and unforgettable arrivals across Canada.
+            </p>
+            <div className="ts-hero-actions">
+              <RollLink label="Start Your Journey" href="/join-us/student" />
+              <a href="#stories" className="ts-link-light">
+                Explore Stories →
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* 2. Experience Highlights Strip */}
       <section className="ts-join-role-bar" aria-label="Experience highlights">

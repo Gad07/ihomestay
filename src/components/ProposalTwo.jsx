@@ -13,53 +13,27 @@ import { Icon } from './Icons';
 import { FaqAccordionList } from './JoinUsProcessSection';
 import SiteShell, { RollLink } from './SiteShell';
 
-const HERO_HEX_PHOTOS = [
-  { src: '/images/ihomestay/brand/brand-host-family.jpg', alt: 'Canadian host family welcoming an international student' },
-  { src: '/images/ihomestay/brand/brand-toronto-sign.jpg', alt: 'International students exploring Toronto' },
-  { src: '/images/ihomestay/brand/brand-coliving-students.jpg', alt: 'Students sharing modern co-living accommodation' },
-  { src: '/images/ihomestay/brand/brand-campus-group.jpg', alt: 'Student groups and school cohorts across Canada' },
-  { src: '/images/ihomestay/brand/brand-airport-wave.jpg', alt: 'Warm arrival pickup in Canada' },
-  { src: '/images/ihomestay/brand/brand-firepit.jpg', alt: 'Evening gathering with Canadian host family' },
-  { src: '/images/ihomestay/brand/brand-niagara-wheel.jpg', alt: 'Cultural excursions and weekend trips in Canada' },
-  { src: '/images/ihomestay/brand/brand-porch-family.jpg', alt: 'Canadian host family welcoming students on the porch' },
-  { src: '/images/ihomestay/brand/brand-arrival-living.jpg', alt: 'Students settling into their Canadian homestay living room' },
-  { src: '/images/ihomestay/brand/brand-welcome-group.jpg', alt: 'International student welcome group in Canada' },
-  { src: '/images/ihomestay/brand/brand-student-hoodie.jpg', alt: 'International student enjoying life in Canada' },
-  { src: '/images/ihomestay/brand/brand-brick-home.jpg', alt: 'Verified Canadian homestay residence' },
-  { src: '/images/ihomestay/brand/brand-checkin-door.jpg', alt: 'Student arriving at their Canadian home' },
-  { src: '/images/ihomestay/brand/brand-living-room.jpg', alt: 'Comfortable family living space in Canada' },
-];
-
-const HERO_HEX_ROWS = Array.from({ length: 5 }, (_, rowIdx) =>
-  Array.from({ length: 7 }, (_, colIdx) => ({
-    key: `hex-${rowIdx}-${colIdx}`,
-    photo: HERO_HEX_PHOTOS[(rowIdx * 5 + colIdx) % HERO_HEX_PHOTOS.length],
-    delay: Number(((4 - rowIdx) * 1.15 + (6 - colIdx) * 0.65).toFixed(2)),
-    eager: true,
-  }))
-);
-
 const TESTIMONIALS = [
   {
     quote:
       '“At iHomestay Canada, we bridge the gap between students and welcoming host families, providing safe, affordable, and culturally enriching accommodations that feel like home.”',
     author: 'International Student Experience',
     role: 'Homestay · Toronto, ON',
-    imgs: ['/images/ihomestay/brand/brand-student-hoodie.jpg', '/images/ihomestay/brand/brand-toronto-sign.jpg'],
+    imgs: ['/images/ihomestay/banco/airport-curbside-welcome.jpg', '/images/ihomestay/banco/modern-home-student.jpg'],
   },
   {
     quote:
       '“From carefully selecting host families to managing logistics for groups of 10 to 500+ students, iHomestay delivers a seamless experience for schools and agencies.”',
     author: 'Strategic Partner Program',
     role: 'Agencies & Schools · iHomeHub',
-    imgs: ['/images/ihomestay/brand/brand-campus-group.jpg', '/images/ihomestay/brand/brand-welcome-group.jpg'],
+    imgs: ['/images/ihomestay/banco/group-cohort-arrival.jpg', '/images/ihomestay/banco/airport-reception-team.jpg'],
   },
   {
     quote:
       '“Hosting an international student is deeply rewarding — you help someone adjust to a new culture while building lifelong friendships right at home.”',
     author: 'Canadian Host Families',
     role: 'Toronto · Montreal · Vancouver',
-    imgs: ['/images/ihomestay/brand/brand-firepit.jpg', '/images/ihomestay/brand/brand-porch-family.jpg'],
+    imgs: ['/images/ihomestay/banco/host-family-frontyard.jpg', '/images/ihomestay/banco/host-family-indoor-hug.jpg'],
   },
 ];
 
@@ -100,37 +74,14 @@ export default function ProposalTwo() {
   return (
     <SiteShell>
       <div ref={rootRef}>
-        {/* Full-bleed Interlocking Hexagonal Carpet Hero — Progressive Fill Reveal */}
-        <section className={`ts-hero ts-hero-hex ${photoIn ? 'photo-revealed' : ''}`}>
-          <div className="ts-hex-bg-stage" aria-hidden="true">
-            <div className="ts-hex-carpet">
-              {HERO_HEX_ROWS.map((row, rowIdx) => (
-                <div
-                  key={`hex-row-${rowIdx}`}
-                  className={`ts-hex-row ${rowIdx % 2 === 1 ? 'is-offset' : ''}`}
-                >
-                  {row.map((cell) => (
-                    <div
-                      key={cell.key}
-                      className="ts-hex-cell"
-                      style={{ '--hi': cell.delay }}
-                    >
-                      <div className="ts-hex-frame">
-                        <img
-                          src={cell.photo.src}
-                          alt={cell.photo.alt}
-                          className="ts-hex-img"
-                          loading={cell.eager ? 'eager' : 'lazy'}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="ts-hero-hex-scrim" aria-hidden="true" />
+        {/* Full-bleed Single-Image Hero */}
+        <section className={`ts-hero ts-hero-home ${photoIn ? 'photo-revealed' : ''}`}>
+          <img
+            className="ts-hero-bg"
+            src="/images/ihomestay/banco/ihomestay-airport-sign.jpg"
+            alt="International students welcomed in Canada by iHomestay"
+          />
+          <div className="ts-hero-scrim" aria-hidden="true" />
           <div className="ts-watermark" aria-hidden="true">iHOMESTAY</div>
 
           <div className="ts-hero-inner" style={{ zIndex: 4 }}>
@@ -181,8 +132,8 @@ export default function ProposalTwo() {
           <div className="ts-map-inner">
             <div className="ts-solid-photo-frame">
               <img
-                src="/images/ihomestay/brand/brand-firepit.jpg"
-                alt="Canadian host family and international students sharing an evening together"
+                src="/images/ihomestay/banco/host-family-living.jpg"
+                alt="Canadian host family welcoming an international student"
                 loading="lazy"
               />
             </div>
@@ -254,7 +205,7 @@ export default function ProposalTwo() {
                 }}
               >
                 <img
-                  src="/images/ihomestay/brand/brand-host-family.jpg"
+                  src="/images/ihomestay/banco/host-couple-porch.jpg"
                   alt="iHomestay Canada Services"
                   className="ts-dual-photo-bg"
                   loading="lazy"
@@ -381,7 +332,7 @@ export default function ProposalTwo() {
                 }}
               >
                 <img
-                  src="/images/ihomestay/brand/brand-welcome-group.jpg"
+                  src="/images/ihomestay/banco/students-canada-pennant.jpg"
                   alt="Join iHomestay Canada"
                   className="ts-dual-photo-bg"
                   loading="lazy"

@@ -4,6 +4,9 @@ export const metadata = {
   title: 'iHomestay Canada — Homestay, Co-Living & Leasing in Toronto, Montreal & Vancouver',
   description:
     'Authentic and cultural accommodation experiences for international students in Canada. Homestay, Co-Living, Leasing Program, Agencies & Schools, and Host Families.',
+  icons: {
+    icon: '/images/ihomestay/logo/ihomestay-logo-icon.svg',
+  },
 };
 
 const LOCAL_BUSINESS_LD = {

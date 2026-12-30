@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { SITE_CONTACT } from '@/data/ihomestayData';
 import { JOIN_US_NAV, SERVICES_NAV, SOCIAL_LINKS } from '@/data/navigationData';
-import { BrandMark, Icon } from './Icons';
+import { BrandLogo, Icon } from './Icons';
 import WhatsAppWidget from './WhatsAppWidget';
 
 export function RollButton({ label, dark = false, onClick, type = 'button', className = '' }) {
@@ -171,11 +171,7 @@ export default function SiteShell({ children }) {
       <header className={`ts-nav ${navScrolled ? 'is-scrolled' : ''} ${mobileOpen ? 'is-menu-open' : ''}`}>
         <div className="ts-nav-inner">
           <Link href="/" className="ts-nav-brand" aria-label="iHomestay Canada Home">
-            <BrandMark />
-            <span className="ts-nav-brand-stack">
-              <span className="ts-nav-brand-title">iHomestay</span>
-              <span className="ts-nav-brand-sub">Canada</span>
-            </span>
+            <BrandLogo className="ts-nav-logo-img" />
           </Link>
 
           <nav className="ts-nav-links" aria-label="Main navigation">
@@ -424,7 +420,9 @@ export default function SiteShell({ children }) {
         <div className="ts-footer-wrap">
           <div className="ts-footer-editorial-grid">
             <div>
-              <h5>iHomestay Canada</h5>
+              <Link href="/" className="ts-footer-brand" aria-label="iHomestay Canada Home">
+                <BrandLogo className="ts-footer-logo-img" />
+              </Link>
               <p className="ts-footer-lead">
                 Authentic homestay, co-living &amp; leasing experiences across Canada.
               </p>

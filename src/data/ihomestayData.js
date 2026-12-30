@@ -42,9 +42,9 @@ export const DESTINATIONS_DATA = [
     neighborhoods: ['Midtown & Eglinton', 'North York', 'Etobicoke', 'Scarborough', 'High Park & Bloor West', 'East York'],
     nearbySchools: ['University of Toronto', 'Toronto Metropolitan University', 'George Brown College', 'Seneca Polytechnic', 'ILAC · Hansa · SGIC · English Path'],
     gallery: [
-      { src: '/images/ihomestay/real/toronto-1.jpg', caption: 'Downtown Toronto skyline & waterfront' },
-      { src: '/images/ihomestay/brand/brand-toronto-sign.jpg', caption: 'iHomestay students at Nathan Phillips Square' },
-      { src: '/images/ihomestay/brand/brand-brick-home.jpg', caption: 'Welcoming GTA residential homes' },
+      { src: '/images/ihomestay/banco/toronto-nathan-phillips-group.jpg', caption: 'iHomestay students at Nathan Phillips Square' },
+      { src: '/images/ihomestay/banco/ihomestay-airport-sign.jpg', caption: 'Warm Toronto Pearson (YYZ) arrivals' },
+      { src: '/images/ihomestay/banco/host-family-frontyard.jpg', caption: 'Welcoming GTA residential homes' },
     ],
   },
   {
@@ -64,9 +64,9 @@ export const DESTINATIONS_DATA = [
     neighborhoods: ['Plateau-Mont-Royal', 'NDG (Notre-Dame-de-Grâce)', 'Côte-des-Neiges', 'Verdun', 'Rosemont', 'Westmount Border'],
     nearbySchools: ['McGill University', 'Concordia University', 'Université de Montréal', 'Lasalle College', 'EC Montreal · ILSC · BLI'],
     gallery: [
-      { src: '/images/ihomestay/real/montreal-1.jpg', caption: 'Vibrant bilingual culture & Old Port' },
-      { src: '/images/ihomestay/real/montreal-4.jpg', caption: 'Charming residential neighborhoods' },
-      { src: '/images/ihomestay/brand/brand-coliving-students.jpg', caption: 'International student community' },
+      { src: '/images/ihomestay/banco/students-townhouse-group.jpg', caption: 'Charming residential neighborhoods' },
+      { src: '/images/ihomestay/banco/students-residence-friends.jpg', caption: 'International student community' },
+      { src: '/images/ihomestay/banco/residence-arrival-transfer.jpg', caption: 'Seamless arrival & local support' },
     ],
   },
   {
@@ -86,9 +86,9 @@ export const DESTINATIONS_DATA = [
     neighborhoods: ['Burnaby & Metrotown', 'New Westminster', 'Kitsilano & West Side', 'North Vancouver', 'Richmond', 'East Vancouver'],
     nearbySchools: ['UBC (University of British Columbia)', 'Simon Fraser University', 'Langara College', 'BCIT', 'ILAC · Tamwood · VanWest'],
     gallery: [
-      { src: '/images/ihomestay/real/vancouver-1.jpg', caption: 'Pacific coast & mountain views' },
-      { src: '/images/ihomestay/brand/brand-firepit.jpg', caption: 'Warm West Coast family hospitality' },
-      { src: '/images/ihomestay/real/vancouver-6.jpg', caption: 'Safe homes connected to SkyTrain' },
+      { src: '/images/ihomestay/banco/suburban-home-arrival.jpg', caption: 'Safe homes connected to SkyTrain' },
+      { src: '/images/ihomestay/banco/host-couple-porch.jpg', caption: 'Warm West Coast family hospitality' },
+      { src: '/images/ihomestay/banco/students-canada-pennant.jpg', caption: 'Unforgettable student arrivals in BC' },
     ],
   },
 ];
@@ -98,12 +98,12 @@ export const HOMESTAY_DATA = {
   title: 'Accommodation in Canada',
   subtitle:
     'Studying in Canada is more than attending classes; it’s about experiencing the culture, improving your English, and feeling at home. At iHomestay, we connect you with welcoming and reliable host families who will make your stay unforgettable.',
-  heroImg: '/images/ihomestay/real/toronto-5.jpg',
+  heroImg: '/images/ihomestay/banco/homestay-dining-students.jpg',
   gallery: [
-    { src: '/images/ihomestay/brand/brand-firepit.jpg', caption: 'Warm family moments at home' },
-    { src: '/images/ihomestay/brand/brand-living-room.jpg', caption: 'Welcoming Canadian host families' },
-    { src: '/images/ihomestay/brand/brand-porch-family.jpg', caption: 'Safe homes near transit & schools' },
-    { src: '/images/ihomestay/brand/brand-student-hoodie.jpg', caption: 'Your Canadian home away from home' },
+    { src: '/images/ihomestay/banco/suburban-home-arrival.jpg', caption: 'Warm family moments at home' },
+    { src: '/images/ihomestay/banco/driveway-luggage-arrival.jpg', caption: 'Welcoming Canadian host families' },
+    { src: '/images/ihomestay/banco/host-family-living.jpg', caption: 'Safe homes near transit & schools' },
+    { src: '/images/ihomestay/banco/modern-home-student.jpg', caption: 'Your Canadian home away from home' },
   ],
   benefits: [
     {
@@ -170,9 +170,9 @@ export const COLIVING_DATA = {
   subtitle:
     'Experience the perfect blend of safety, comfort, and flexibility during your stay in Canada. Whether you’re a professional on the move, a family starting fresh, or an international student embarking on a new journey, we offer solutions to make you feel right at home.',
   gallery: [
-    { src: '/images/ihomestay/brand/brand-coliving-students.jpg', caption: 'Modern furnished student spaces' },
-    { src: '/images/ihomestay/brand/brand-checkin-door.jpg', caption: 'Seamless move-in & prime locations' },
-    { src: '/images/ihomestay/brand/brand-arrival-living.jpg', caption: 'Shared lounges & study-ready living' },
+    { src: '/images/ihomestay/banco/students-residence-friends.jpg', caption: 'Modern furnished student spaces' },
+    { src: '/images/ihomestay/banco/student-residence-entry.jpg', caption: 'Seamless move-in & prime locations' },
+    { src: '/images/ihomestay/banco/modern-home-student.jpg', caption: 'Shared lounges & study-ready living' },
   ],
   benefits: [
     {
@@ -203,7 +203,7 @@ export const LEASING_DATA = {
   title: 'Leasing Program',
   subtitle:
     'High-quality housing options for executives, new residents, and students. Hassle-free leasing with clear contracts and ongoing support.',
-  heroImg: '/images/ihomestay/real/vancouver-6.jpg',
+  heroImg: '/images/ihomestay/banco/driveway-luggage-arrival.jpg',
   pillars: [
     { num: '01', title: 'Strategic Locations', desc: 'Properties selected for safety, transit access, and proximity to business and academic hubs.' },
     { num: '02', title: 'Transparent Conditions', desc: 'Clear Canadian lease agreements with zero hidden clauses and upfront pricing.' },
@@ -220,10 +220,10 @@ export const LEASING_DATA = {
     'Stress-free move-in coordination from start to finish.',
   ],
   gallery: [
-    { src: '/images/ihomestay/leasing-01.jpg', caption: 'Move-in ready interiors' },
-    { src: '/images/ihomestay/leasing-02.jpg', caption: 'Executive & student suites' },
-    { src: '/images/ihomestay/leasing-03.jpg', caption: 'Inspected & maintained properties' },
-    { src: '/images/ihomestay/leasing-04.jpg', caption: 'Clear, transparent leasing' },
+    { src: '/images/ihomestay/banco/modern-home-student.jpg', caption: 'Move-in ready interiors' },
+    { src: '/images/ihomestay/banco/residence-arrival-transfer.jpg', caption: 'Executive & student suites' },
+    { src: '/images/ihomestay/banco/suburban-home-arrival.jpg', caption: 'Inspected & maintained properties' },
+    { src: '/images/ihomestay/banco/homestay-door-checkin.jpg', caption: 'Clear, transparent leasing' },
   ],
 };
 
@@ -232,7 +232,7 @@ export const HOST_FAMILIES_DATA = {
   title: 'Become a Host Family in Canada',
   subtitle:
     'Hosting an international student is a rewarding experience. You’re not just offering a place to stay—you’re helping someone adjust to a new culture while building meaningful connections and learning about different traditions.',
-  heroImg: '/images/ihomestay/brand/brand-host-family.jpg',
+  heroImg: '/images/ihomestay/banco/host-family-living.jpg',
   reasons: [
     { num: '01', title: 'Earn Extra Income', desc: 'Get compensated monthly in CAD for opening your home to international students.' },
     { num: '02', title: 'Cultural Exchange', desc: 'Share your lifestyle and experience new cultures without leaving home.' },
@@ -246,10 +246,10 @@ export const HOST_FAMILIES_DATA = {
     { num: '04', title: 'Enjoy the Experience', desc: 'Share cultures, create memories, and make a difference.' },
   ],
   gallery: [
-    { src: '/images/ihomestay/brand/brand-firepit.jpg', caption: 'Warm family hospitality' },
-    { src: '/images/ihomestay/brand/brand-living-room.jpg', caption: 'Cultural exchange at home' },
-    { src: '/images/ihomestay/brand/brand-brick-home.jpg', caption: 'Welcoming Canadian homes' },
-    { src: '/images/ihomestay/brand/brand-porch-family.jpg', caption: 'Dedicated support from our team' },
+    { src: '/images/ihomestay/banco/homestay-dining-students.jpg', caption: 'Warm family hospitality' },
+    { src: '/images/ihomestay/banco/host-family-frontyard.jpg', caption: 'Cultural exchange at home' },
+    { src: '/images/ihomestay/banco/host-family-driveway.jpg', caption: 'Welcoming Canadian homes' },
+    { src: '/images/ihomestay/banco/student-evening-home.jpg', caption: 'Dedicated support from our team' },
   ],
 };
 
@@ -258,7 +258,7 @@ export const ABOUT_DATA = {
   title: 'Canadian Homestay: Comfort, Culture & Connection',
   subtitle:
     'A team committed to international students. With a blend of expertise and genuine passion, we ensure every student feels supported and cared for during their stay in Canada.',
-  heroImg: '/images/ihomestay/real/vancouver-2.jpg',
+  heroImg: '/images/ihomestay/banco/students-canada-pennant.jpg',
   mission:
     'At iHomestay Canada, our highest priorities are the well-being and safety of our students, employees, and accommodation providers. We are dedicated to delivering an exceptional experience for every student in our accommodations program. Our host families share this commitment and maintain the highest standards of care to ensure a safe and nurturing environment for all.',
   vision:
@@ -268,19 +268,19 @@ export const ABOUT_DATA = {
       num: '01',
       title: 'Trusted Expertise',
       desc: 'With over 25 years of experience, we’re your reliable partner in delivering personalized services for a smooth and memorable journey.',
-      img: '/images/ihomestay/brand/brand-welcome-group.jpg',
+      img: '/images/ihomestay/banco/student-arrival-square.jpg',
     },
     {
       num: '02',
       title: 'Exceptional Host Families',
       desc: 'Our handpicked host families offer not just a place to stay, but a warm, secure, and welcoming home.',
-      img: '/images/ihomestay/brand/brand-host-family.jpg',
+      img: '/images/ihomestay/banco/student-airport-jacket.jpg',
     },
     {
       num: '03',
       title: 'Student-Centered Approach',
       desc: 'Your well-being, safety, and happiness are at the heart of everything we do, ensuring a truly fulfilling experience.',
-      img: '/images/ihomestay/brand/brand-student-hoodie.jpg',
+      img: '/images/ihomestay/banco/student-canada-smile.jpg',
     },
   ],
 };
@@ -292,10 +292,10 @@ export const RESIDENCE_DATA = {
   watermark: 'RESIDENCE',
   subtitle:
     'Modern, secure student residences in Toronto, Montreal, and Vancouver with private or shared suites, study lounges, and direct transit access to major campuses.',
-  heroImg: '/images/ihomestay/real/toronto-4.jpg',
+  heroImg: '/images/ihomestay/banco/residence-arrival-transfer.jpg',
   diptychImgs: [
-    '/images/ihomestay/brand/brand-coliving-students.jpg',
-    '/images/ihomestay/real/montreal-4.jpg',
+    '/images/ihomestay/banco/students-house-front.jpg',
+    '/images/ihomestay/banco/students-townhouse-group.jpg',
   ],
   benefitsTitle: 'Independence with full campus connectivity',
   benefitsLead:
@@ -308,9 +308,9 @@ export const RESIDENCE_DATA = {
   ],
   galleryTitle: 'Explore our Canadian residence network',
   gallery: [
-    { src: '/images/ihomestay/real/toronto-4.jpg', caption: 'Downtown & midtown Toronto residences' },
-    { src: '/images/ihomestay/real/montreal-4.jpg', caption: 'Bilingual student hubs in Montreal' },
-    { src: '/images/ihomestay/real/vancouver-7.jpg', caption: 'Modern coastal suites in Vancouver' },
+    { src: '/images/ihomestay/banco/students-residence-friends.jpg', caption: 'Downtown & midtown Toronto residences' },
+    { src: '/images/ihomestay/banco/student-residence-entry.jpg', caption: 'Bilingual student hubs in Montreal' },
+    { src: '/images/ihomestay/banco/students-stone-home.jpg', caption: 'Modern coastal suites in Vancouver' },
   ],
   applyHref: '/apply?program=residence',
 };
@@ -322,10 +322,10 @@ export const GROUP_SUPPORT_DATA = {
   watermark: 'GROUPS',
   subtitle:
     'Complete accommodation, airport reception, and daily logistics for cohorts of 10 to 500+ students across Canada.',
-  heroImg: '/images/ihomestay/brand/brand-campus-group.jpg',
+  heroImg: '/images/ihomestay/banco/cohort-airport-welcome.jpg',
   diptychImgs: [
-    '/images/ihomestay/brand/brand-campus-group.jpg',
-    '/images/ihomestay/brand/brand-welcome-group.jpg',
+    '/images/ihomestay/banco/airport-suv-pickup.jpg',
+    '/images/ihomestay/banco/students-curbside-duo.jpg',
   ],
   benefitsTitle: 'Built for groups from 10 to 500+ students',
   benefitsLead:
@@ -338,9 +338,9 @@ export const GROUP_SUPPORT_DATA = {
   ],
   galleryTitle: 'Coordinated group arrivals & excursions',
   gallery: [
-    { src: '/images/ihomestay/brand/brand-campus-group.jpg', caption: 'High school & university cohorts' },
-    { src: '/images/ihomestay/brand/brand-welcome-group.jpg', caption: 'Dedicated arrival reception team' },
-    { src: '/images/ihomestay/brand/brand-toronto-sign.jpg', caption: 'Guided city & cultural tours' },
+    { src: '/images/ihomestay/banco/group-cohort-arrival.jpg', caption: 'High school & university cohorts' },
+    { src: '/images/ihomestay/banco/airport-reception-team.jpg', caption: 'Dedicated arrival reception team' },
+    { src: '/images/ihomestay/banco/students-duo-airport.jpg', caption: 'Guided city & cultural tours' },
   ],
   applyHref: '/become-a-school#partner-form',
 };
@@ -352,10 +352,10 @@ export const CAMPS_DATA = {
   watermark: 'CAMPS',
   subtitle:
     'Specially vetted host families, custodianship coordination, full-board meals, and supervised activities for youth and summer camp programs in Canada.',
-  heroImg: '/images/ihomestay/brand/brand-toronto-sign.jpg',
+  heroImg: '/images/ihomestay/banco/students-airport-smiles.jpg',
   diptychImgs: [
-    '/images/ihomestay/brand/brand-toronto-sign.jpg',
-    '/images/ihomestay/brand/brand-firepit.jpg',
+    '/images/ihomestay/banco/students-pair-pennant.jpg',
+    '/images/ihomestay/banco/student-canada-flag.jpg',
   ],
   benefitsTitle: 'Designed for youth safety & cultural immersion',
   benefitsLead:
@@ -368,9 +368,9 @@ export const CAMPS_DATA = {
   ],
   galleryTitle: 'Moments from our summer & winter camps',
   gallery: [
-    { src: '/images/ihomestay/brand/brand-toronto-sign.jpg', caption: 'Toronto city exploration days' },
-    { src: '/images/ihomestay/brand/brand-niagara-wheel.jpg', caption: 'Supervised Niagara & weekend trips' },
-    { src: '/images/ihomestay/brand/brand-firepit.jpg', caption: 'Warm evenings with host families' },
+    { src: '/images/ihomestay/banco/toronto-nathan-phillips-group.jpg', caption: 'Toronto city exploration & weekend trips' },
+    { src: '/images/ihomestay/banco/student-flag-arrival.jpg', caption: 'Exciting camp arrivals & orientation' },
+    { src: '/images/ihomestay/banco/student-sunny-pennant.jpg', caption: 'Lifelong international friendships' },
   ],
   applyHref: '/become-a-school#partner-form',
 };
@@ -382,10 +382,10 @@ export const PERSONALIZED_DATA = {
   watermark: 'TAILOR-MADE',
   subtitle:
     'Custom Canadian accommodation, dietary care, private transfers, and concierge logistics designed for students, families, and VIP or specialized cohorts.',
-  heroImg: '/images/ihomestay/brand/brand-arrival-living.jpg',
+  heroImg: '/images/ihomestay/banco/airport-curbside-welcome.jpg',
   diptychImgs: [
-    '/images/ihomestay/brand/brand-arrival-living.jpg',
-    '/images/ihomestay/brand/brand-airport-wave.jpg',
+    '/images/ihomestay/banco/student-porch-arrival.jpg',
+    '/images/ihomestay/banco/student-evening-home.jpg',
   ],
   benefitsTitle: 'Every detail adapted to your needs',
   benefitsLead:
@@ -398,9 +398,9 @@ export const PERSONALIZED_DATA = {
   ],
   galleryTitle: 'Personalized care at every step',
   gallery: [
-    { src: '/images/ihomestay/brand/brand-airport-wave.jpg', caption: 'Personalized arrival welcome' },
-    { src: '/images/ihomestay/brand/brand-arrival-living.jpg', caption: 'Tailored suites & study spaces' },
-    { src: '/images/ihomestay/brand/brand-host-family.jpg', caption: 'Carefully matched host families' },
+    { src: '/images/ihomestay/banco/student-pickup-portrait.jpg', caption: 'Personalized arrival welcome' },
+    { src: '/images/ihomestay/banco/student-terminal-welcome.jpg', caption: 'Tailored suites & study spaces' },
+    { src: '/images/ihomestay/banco/student-driveway-luggage.jpg', caption: 'Carefully matched host families' },
   ],
   applyHref: '/apply?program=personalized',
 };

@@ -11,12 +11,12 @@ const ABOUT_PILLAR_META = [
 ];
 
 const ABOUT_COLLAGE = [
-  { src: '/images/ihomestay/brand/brand-toronto-sign.jpg', alt: 'International students in downtown Toronto', span: 'ts-exp-span-hero' },
-  { src: '/images/ihomestay/brand/brand-host-family.jpg', alt: 'Welcoming Canadian host family', span: 'ts-exp-span-wide' },
-  { src: '/images/ihomestay/brand/brand-campus-group.jpg', alt: 'Student cohort on campus', span: 'ts-exp-span-sq' },
-  { src: '/images/ihomestay/brand/brand-niagara-wheel.jpg', alt: 'Canadian weekend excursion', span: 'ts-exp-span-sq' },
-  { src: '/images/ihomestay/brand/brand-firepit.jpg', alt: 'Evening gathering with host family', span: 'ts-exp-span-five' },
-  { src: '/images/ihomestay/brand/brand-welcome-group.jpg', alt: 'Students arriving in Canada', span: 'ts-exp-span-seven' },
+  { src: '/images/ihomestay/banco/ihomestay-airport-sign.jpg', alt: 'International students arriving in Canada with iHomestay', span: 'ts-exp-span-hero' },
+  { src: '/images/ihomestay/banco/homestay-dining-students.jpg', alt: 'Warm moments at home with a Canadian host family', span: 'ts-exp-span-wide' },
+  { src: '/images/ihomestay/banco/toronto-nathan-phillips-group.jpg', alt: 'iHomestay students in downtown Toronto', span: 'ts-exp-span-sq' },
+  { src: '/images/ihomestay/banco/student-arrival-square.jpg', alt: 'Smiling student arriving in Canada', span: 'ts-exp-span-sq' },
+  { src: '/images/ihomestay/banco/host-couple-porch.jpg', alt: 'Canadian host family welcoming a student on the porch', span: 'ts-exp-span-five' },
+  { src: '/images/ihomestay/banco/group-cohort-arrival.jpg', alt: 'International student cohort arriving in Canada', span: 'ts-exp-span-seven' },
 ];
 
 export const metadata = {
@@ -44,10 +44,10 @@ export default function AboutPage() {
         <div className="ts-testi-grid ts-testi-grid-flipped">
           <div className="ts-testi-diptych">
             <div className="ts-testi-frame ts-testi-frame-main">
-              <img src="/images/ihomestay/brand/brand-firepit.jpg" alt="Canadian host family and international students" className="active" />
+              <img src="/images/ihomestay/banco/host-family-living.jpg" alt="Canadian host family and international students" className="active" />
             </div>
             <div className="ts-testi-frame ts-testi-frame-sub">
-              <img src="/images/ihomestay/brand/brand-toronto-sign.jpg" alt="iHomestay students in Toronto" className="active" />
+              <img src="/images/ihomestay/banco/students-canada-pennant.jpg" alt="iHomestay students arriving in Canada" className="active" />
             </div>
           </div>
 

@@ -38,7 +38,7 @@ export default function PaymentPage() {
         line1="Secure online"
         line2="payment in CAD."
         description="Complete your Homestay, Co-Living, Leasing Program, or Transport Service payment securely via our official Stripe-powered CAD payment form."
-        image="/images/ihomestay/real/montreal-2.jpg"
+        image="/images/ihomestay/banco/homestay-door-checkin.jpg"
         imageAlt="iHomestay Canada — Online Payment"
         watermark="PAYMENT"
         primaryCta={{ label: 'Go to Payment Form', href: '#payment-form' }}

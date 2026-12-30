@@ -47,7 +47,7 @@ export default function ContactPage() {
         line1="Ready to plan a stay"
         line2="in Canada?"
         description="Tell us who you are and our Toronto team will reply within one business day with options, availability, and CAD rates."
-        image="/images/ihomestay/real/toronto-4.jpg"
+        image="/images/ihomestay/banco/host-family-frontyard.jpg"
         imageAlt="Contact iHomestay Canada — Toronto Office"
         watermark="CONTACT"
         primaryCta={{ label: 'Send a Message', href: '#contact-form' }}

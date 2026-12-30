@@ -17,8 +17,8 @@ const HOMESTAY_VIEW_DATA = {
   watermark: 'HOMESTAY',
   applyHref: '/join-us/student?program=homestay',
   diptychImgs: [
-    '/images/ihomestay/brand/brand-host-family.jpg',
-    '/images/ihomestay/brand/brand-arrival-living.jpg',
+    '/images/ihomestay/banco/host-family-driveway.jpg',
+    '/images/ihomestay/banco/student-home-flag.jpg',
   ],
   benefitsTitle: 'Discover the benefits of Homestay',
   benefitsLead:

@@ -1,32 +1,21 @@
-export function BrandMark() {
+export function BrandMark({ size = 40 }) {
   return (
-    <svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
-      <defs>
-        <linearGradient id="ihGradNext" x1="0%" y1="100%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#4D0A96" />
-          <stop offset="100%" stopColor="#6200CC" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M16 28 L16 48 Q16 54 22 54 L26 54 Q30 54 32 50 Q34 54 38 54 L42 54 Q48 54 48 48 L48 28 L38 19"
-        fill="none"
-        stroke="url(#ihGradNext)"
-        strokeWidth="5.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path d="M26 19 L16 28" fill="none" stroke="url(#ihGradNext)" strokeWidth="5.5" strokeLinecap="round" />
-      <path
-        d="M25 36 L32 29 L39 36 M32 29 L32 45"
-        fill="none"
-        stroke="#4D0A96"
-        strokeWidth="5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="32" cy="14" r="5.5" fill="#ED2193" />
-    </svg>
+    <img
+      src="/images/ihomestay/logo/ihomestay-logo-icon.svg"
+      alt="iHomestay"
+      width={size}
+      height={size}
+      style={{ display: 'block', width: size, height: 'auto' }}
+    />
   );
+}
+
+export function BrandLogo({ variant = 'color', className = '' }) {
+  const src =
+    variant === 'white'
+      ? '/images/ihomestay/logo/ihomestay-logo-horizontal-white.svg'
+      : '/images/ihomestay/logo/ihomestay-logo-horizontal.svg';
+  return <img src={src} alt="iHomestay Canada" className={className} />;
 }
 
 export function Icon({ name, size = 24 }) {

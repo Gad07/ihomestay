@@ -8,17 +8,17 @@ const SCHOOL_CONFIG = {
   heroLine2: 'for your school.',
   heroDesc:
     'Dedicated accommodation management for high schools, language schools, colleges, and summer camps across Toronto, Montreal, and Vancouver.',
-  heroImg: '/images/ihomestay/brand/brand-campus-group.jpg',
+  heroImg: '/images/ihomestay/banco/group-cohort-arrival.jpg',
   heroAlt: 'iHomestay Canada — Become a Partner School',
   watermark: 'SCHOOLS',
   primaryCta: { label: 'Register Your School', href: '#join-form' },
   secondaryCta: { label: 'iHomeHub Login', href: 'https://app.ihomehub.ca', external: true },
   diptychMain: {
-    src: '/images/ihomestay/brand/brand-welcome-group.jpg',
+    src: '/images/ihomestay/banco/student-airport-curb.jpg',
     alt: 'School cohorts and student groups across Canada',
   },
   diptychSub: {
-    src: '/images/ihomestay/brand/brand-airport-wave.jpg',
+    src: '/images/ihomestay/banco/student-glasses-pennant.jpg',
     alt: 'Airport reception for arriving school cohorts',
   },
   highlightsTitle: 'Built for schools, colleges & summer camps',
