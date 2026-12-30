@@ -5,7 +5,7 @@ export const metadata = {
   description:
     'Authentic and cultural accommodation experiences for international students in Canada. Homestay, Co-Living, Leasing Program, Agencies & Schools, and Host Families.',
   icons: {
-    icon: '/images/ihomestay/logo/ihomestay-logo-icon.svg',
+    icon: '/images/brand/ihomestay-logo-icon.svg',
   },
 };
 

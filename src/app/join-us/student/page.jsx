@@ -10,17 +10,17 @@ const STUDENT_CONFIG = {
   heroLine2: 'in Canada.',
   heroDesc:
     'Apply for Homestay, Co-Living, Residence, or Leasing across Toronto, Montreal, and Vancouver with 24/7 local support.',
-  heroImg: '/images/ihomestay/banco/modern-home-student.jpg',
+  heroImg: '/images/homestay/modern-home-student.jpg',
   heroAlt: 'International student applying to iHomestay Canada',
   watermark: 'STUDENT',
   primaryCta: { label: 'Start Application', href: '#join-form' },
   secondaryCta: { label: 'View 2026–2027 Rates', href: '/services/homestay#rates' },
   diptychMain: {
-    src: '/images/ihomestay/banco/student-terminal-gate.jpg',
+    src: '/images/students/student-terminal-gate.jpg',
     alt: 'International students arriving in Canada',
   },
   diptychSub: {
-    src: '/images/ihomestay/banco/student-arrival-happy.jpg',
+    src: '/images/students/student-arrival-happy.jpg',
     alt: 'Student settling into a Canadian homestay',
   },
   highlightsTitle: 'Why students choose iHomestay Canada',

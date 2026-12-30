@@ -12,12 +12,12 @@ const COLIVING_VIEW_DATA = {
   heroLine1: 'Co-Living residences',
   heroLine2: 'designed for flexibility.',
   subtitle: COLIVING_DATA.subtitle,
-  heroImg: '/images/ihomestay/banco/residence-arrival-transfer.jpg',
+  heroImg: '/images/homestay/homestay-door-checkin.jpg',
   watermark: 'CO-LIVING',
   applyHref: '/join-us/student?program=coliving',
   diptychImgs: [
-    '/images/ihomestay/banco/students-townhouse-group.jpg',
-    '/images/ihomestay/banco/students-stone-home.jpg',
+    '/images/homestay/students-townhouse-group.jpg',
+    '/images/homestay/students-stone-home.jpg',
   ],
   benefitsTitle: 'Why choose our Co-Living accommodation?',
   benefitsLead:

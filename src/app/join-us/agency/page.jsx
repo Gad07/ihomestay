@@ -8,17 +8,17 @@ const AGENCY_CONFIG = {
   heroLine2: 'agency partner.',
   heroDesc:
     'Net CAD partner rates, fast student placements, and real-time tracking through iHomeHub for international education and travel agencies.',
-  heroImg: '/images/ihomestay/banco/airport-reception-team.jpg',
+  heroImg: '/images/heroes/agency-partnership.jpeg',
   heroAlt: 'iHomestay Canada — Become a Partner Agency',
   watermark: 'AGENCIES',
   primaryCta: { label: 'Register Your Agency', href: '#join-form' },
   secondaryCta: { label: 'iHomeHub Login', href: 'https://app.ihomehub.ca', external: true },
   diptychMain: {
-    src: '/images/ihomestay/banco/student-luggage-terminal.jpg',
+    src: '/images/students/student-luggage-terminal.jpg',
     alt: 'Student check-in coordinated for partner agencies',
   },
   diptychSub: {
-    src: '/images/ihomestay/banco/student-mirror-flag.jpg',
+    src: '/images/students/student-mirror-flag.jpg',
     alt: 'Co-living and homestay options for agency students',
   },
   highlightsTitle: 'Built for travel & educational agencies',

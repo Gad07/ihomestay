@@ -1,20 +1,8 @@
-export function BrandMark({ size = 40 }) {
-  return (
-    <img
-      src="/images/ihomestay/logo/ihomestay-logo-icon.svg"
-      alt="iHomestay"
-      width={size}
-      height={size}
-      style={{ display: 'block', width: size, height: 'auto' }}
-    />
-  );
-}
-
 export function BrandLogo({ variant = 'color', className = '' }) {
   const src =
     variant === 'white'
-      ? '/images/ihomestay/logo/ihomestay-logo-horizontal-white.svg'
-      : '/images/ihomestay/logo/ihomestay-logo-horizontal.svg';
+      ? '/images/brand/ihomestay-logo-horizontal-white.svg'
+      : '/images/brand/ihomestay-logo-horizontal.svg';
   return <img src={src} alt="iHomestay Canada" className={className} />;
 }
 

@@ -19,21 +19,21 @@ const TESTIMONIALS = [
       '“At iHomestay Canada, we bridge the gap between students and welcoming host families, providing safe, affordable, and culturally enriching accommodations that feel like home.”',
     author: 'International Student Experience',
     role: 'Homestay · Toronto, ON',
-    imgs: ['/images/ihomestay/banco/airport-curbside-welcome.jpg', '/images/ihomestay/banco/modern-home-student.jpg'],
+    imgs: ['/images/groups/airport-curbside-welcome.jpg', '/images/homestay/modern-home-student.jpg'],
   },
   {
     quote:
       '“From carefully selecting host families to managing logistics for groups of 10 to 500+ students, iHomestay delivers a seamless experience for schools and agencies.”',
     author: 'Strategic Partner Program',
     role: 'Agencies & Schools · iHomeHub',
-    imgs: ['/images/ihomestay/banco/group-cohort-arrival.jpg', '/images/ihomestay/banco/airport-reception-team.jpg'],
+    imgs: ['/images/groups/group-cohort-arrival.jpg', '/images/groups/airport-reception-team.jpg'],
   },
   {
     quote:
       '“Hosting an international student is deeply rewarding — you help someone adjust to a new culture while building lifelong friendships right at home.”',
     author: 'Canadian Host Families',
     role: 'Toronto · Montreal · Vancouver',
-    imgs: ['/images/ihomestay/banco/host-family-frontyard.jpg', '/images/ihomestay/banco/host-family-indoor-hug.jpg'],
+    imgs: ['/images/heroes/host-family-frontyard.jpeg', '/images/homestay/host-family-indoor-hug.jpg'],
   },
 ];
 
@@ -78,7 +78,7 @@ export default function ProposalTwo() {
         <section className={`ts-hero ts-hero-home ${photoIn ? 'photo-revealed' : ''}`}>
           <img
             className="ts-hero-bg"
-            src="/images/ihomestay/banco/ihomestay-airport-sign.jpg"
+            src="/images/groups/ihomestay-airport-sign.jpg"
             alt="International students welcomed in Canada by iHomestay"
           />
           <div className="ts-hero-scrim" aria-hidden="true" />
@@ -132,8 +132,9 @@ export default function ProposalTwo() {
           <div className="ts-map-inner">
             <div className="ts-solid-photo-frame">
               <img
-                src="/images/ihomestay/banco/host-family-living.jpg"
-                alt="Canadian host family welcoming an international student"
+                src="/images/groups/toronto-nathan-phillips-group.jpg"
+                alt="International students at Toronto Nathan Phillips Square with iHomestay Canada"
+                style={{ objectPosition: 'center 72%' }}
                 loading="lazy"
               />
             </div>
@@ -205,7 +206,7 @@ export default function ProposalTwo() {
                 }}
               >
                 <img
-                  src="/images/ihomestay/banco/host-couple-porch.jpg"
+                  src="/images/homestay/host-couple-porch.jpg"
                   alt="iHomestay Canada Services"
                   className="ts-dual-photo-bg"
                   loading="lazy"
@@ -332,7 +333,7 @@ export default function ProposalTwo() {
                 }}
               >
                 <img
-                  src="/images/ihomestay/banco/students-canada-pennant.jpg"
+                  src="/images/groups/airport-reception-team.jpg"
                   alt="Join iHomestay Canada"
                   className="ts-dual-photo-bg"
                   loading="lazy"

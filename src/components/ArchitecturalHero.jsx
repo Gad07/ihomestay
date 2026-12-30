@@ -40,8 +40,11 @@ export default function ArchitecturalHero({
 
     const onScroll = () => {
       const y = window.scrollY;
-      if (bgRef.current && y < 900) {
+      if (!bgRef.current) return;
+      if (y > 2 && y < 900) {
         bgRef.current.style.transform = `translate3d(0, ${y * 0.18}px, 0)`;
+      } else {
+        bgRef.current.style.transform = '';
       }
     };
     window.addEventListener('scroll', onScroll, { passive: true });

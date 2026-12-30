@@ -16,11 +16,11 @@ const HOST_CONFIG = {
   primaryCta: { label: 'Calculate Your Income', href: '#income-simulator' },
   secondaryCta: { label: 'Register as a Host', href: '#join-form' },
   diptychMain: {
-    src: '/images/ihomestay/banco/host-couple-porch.jpg',
+    src: '/images/homestay/host-couple-porch.jpg',
     alt: 'Canadian host family welcoming an international student',
   },
   diptychSub: {
-    src: '/images/ihomestay/banco/host-family-indoor-hug.jpg',
+    src: '/images/homestay/host-family-indoor-hug.jpg',
     alt: 'International students feeling at home in Canada',
   },
   highlightsTitle: 'Why become a host family?',
