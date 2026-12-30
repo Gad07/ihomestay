@@ -2,6 +2,7 @@
 
 import HostIncomeSimulator from '@/components/HostIncomeSimulator';
 import JoinUsPageView from '@/components/JoinUsPageView';
+import ProviderOptionsSection from '@/components/ProviderOptionsSection';
 import { HOST_FAMILIES_DATA } from '@/data/ihomestayData';
 
 const HOST_CONFIG = {
@@ -71,7 +72,11 @@ const HOST_CONFIG = {
   faqs: [
     {
       q: 'How and when do host families get paid?',
-      a: 'Host families are paid monthly in Canadian Dollars (CAD) via Direct Deposit or Interac e-Transfer. Compensation depends on meal plan (Room Only, Half Board, or Full Board), season, and number of hosted students.',
+      a: 'Host families are paid every 4 weeks in Canadian Dollars (CAD) via Direct Deposit or Interac e-Transfer. Compensation depends on meal plan (Room Only, Half Board, or Full Board), season, and number of hosted students.',
+    },
+    {
+      q: 'Do you pay extra for special diets, minors (15 or under), or extra nights?',
+      a: 'Yes. Special diets (Halal, Vegan, Gluten-Free) include a weekly supplement, hosting students 15 or under includes an additional supervision payment, and extra nights are prorated daily.',
     },
     {
       q: 'What do I need to provide in the student bedroom?',
@@ -80,6 +85,18 @@ const HOST_CONFIG = {
     {
       q: 'Can I choose when to host and the student age or gender?',
       a: 'Yes. You control your calendar availability, number of rooms, meal plans, and preferences (e.g., adults 18+ or high school/camp students).',
+    },
+    {
+      q: 'Is there a referral bonus for recommending another host family?',
+      a: 'Yes. When you refer another welcoming Canadian household to iHomestay, you receive a CAD referral bonus once their first student completes their initial placement.',
+    },
+    {
+      q: 'Why should I keep my iHomeHub profile and police checks updated?',
+      a: 'Families with current bedroom photos, up-to-date availability, and valid background checks in iHomeHub receive priority placement offers year-round.',
+    },
+    {
+      q: 'Can I also list a full basement, apartment, or residence instead of homestay?',
+      a: 'Yes. Use the 7 Provider options above to register a Host Family, Residence, Full Basement Rental, Apartment Rental, Accommodation Agency, Relocation Company, or Newcomer Service.',
     },
     {
       q: 'What support do I receive if an issue arises?',
@@ -97,5 +114,15 @@ const HOST_CONFIG = {
 };
 
 export default function JoinUsHostPage() {
-  return <JoinUsPageView config={HOST_CONFIG} extraSection={<HostIncomeSimulator />} />;
+  return (
+    <JoinUsPageView
+      config={HOST_CONFIG}
+      extraSection={
+        <>
+          <ProviderOptionsSection />
+          <HostIncomeSimulator />
+        </>
+      }
+    />
+  );
 }

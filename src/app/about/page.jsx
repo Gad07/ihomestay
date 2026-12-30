@@ -10,6 +10,15 @@ const ABOUT_PILLAR_META = [
   { icon: 'heart', href: '/experiences', cta: 'Explore Experiences →' },
 ];
 
+const ABOUT_COLLAGE = [
+  { src: '/images/ihomestay/brand/brand-toronto-sign.jpg', alt: 'International students in downtown Toronto', span: 'ts-exp-span-hero' },
+  { src: '/images/ihomestay/brand/brand-host-family.jpg', alt: 'Welcoming Canadian host family', span: 'ts-exp-span-wide' },
+  { src: '/images/ihomestay/brand/brand-campus-group.jpg', alt: 'Student cohort on campus', span: 'ts-exp-span-sq' },
+  { src: '/images/ihomestay/brand/brand-niagara-wheel.jpg', alt: 'Canadian weekend excursion', span: 'ts-exp-span-sq' },
+  { src: '/images/ihomestay/brand/brand-firepit.jpg', alt: 'Evening gathering with host family', span: 'ts-exp-span-five' },
+  { src: '/images/ihomestay/brand/brand-welcome-group.jpg', alt: 'Students arriving in Canada', span: 'ts-exp-span-seven' },
+];
+
 export const metadata = {
   title: 'About — iHomestay Canada',
   description:
@@ -102,6 +111,31 @@ export default function AboutPage() {
                 </Link>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Rich Community & Canadian Cities Collage (Brief Section 9) */}
+      <section className="ts-section ts-bg-white-blur">
+        <div className="ts-vet-wrap">
+          <div className="ts-vet-head" style={{ marginBottom: 28 }}>
+            <div>
+              <h2 className="ts-logi-heading">Our Canadian community in moments</h2>
+              <p className="ts-logi-lead" style={{ marginBottom: 0 }}>
+                Over 25 years connecting international students, schools, and welcoming host families across Toronto, Montreal, and Vancouver.
+              </p>
+            </div>
+            <Link href="/experiences" className="ts-cad-cta">
+              View All Experiences →
+            </Link>
+          </div>
+
+          <div className="ts-exp-bento">
+            {ABOUT_COLLAGE.map((photo) => (
+              <div key={photo.src} className={`ts-exp-photo ${photo.span}`}>
+                <img src={photo.src} alt={photo.alt} loading="lazy" />
+              </div>
+            ))}
           </div>
         </div>
       </section>

@@ -1,6 +1,7 @@
 'use client';
 
 import JoinUsPageView from '@/components/JoinUsPageView';
+import StudentCostCalculator from '@/components/StudentCostCalculator';
 import { SITE_CONTACT } from '@/data/ihomestayData';
 
 const STUDENT_CONFIG = {
@@ -118,5 +119,5 @@ const STUDENT_CONFIG = {
 };
 
 export default function JoinUsStudentPage() {
-  return <JoinUsPageView config={STUDENT_CONFIG} />;
+  return <JoinUsPageView config={STUDENT_CONFIG} extraSection={<StudentCostCalculator />} />;
 }

@@ -35,6 +35,20 @@ const DEFAULT_SERVICE_STEPS = [
   },
 ];
 
+const DEFAULT_INCLUDES = [
+  'Inspected & verified Canadian accommodation matching your selected program',
+  'Furnished private or shared room with bed, study desk, closet & linens',
+  'High-speed Wi-Fi, utilities, heating/cooling & weekly laundry access',
+  '24/7 bilingual student support (EN / ES / FR / PT) & safety-net relocation',
+];
+
+const DEFAULT_EXCLUDES = [
+  'International flights, visa fees, and mandatory travel/medical insurance',
+  'Public transit pass (TTC / STM / TransLink) and personal daily expenses',
+  'Optional add-ons unless booked: airport transfers, special diets, or custodianship',
+  'Security deposit or placement fee where applicable (listed transparently in CAD)',
+];
+
 export default function EditorialServiceView({
   data,
   extraSection = null,
@@ -43,6 +57,8 @@ export default function EditorialServiceView({
   const pathname = usePathname();
   const applyHref = data.applyHref?.replace(/^\/apply/, '/join-us/student') || '/join-us/student';
   const steps = data.steps || DEFAULT_SERVICE_STEPS;
+  const includesList = data.includes || DEFAULT_INCLUDES;
+  const excludesList = data.excludes || DEFAULT_EXCLUDES;
 
   return (
     <SiteShell>
@@ -110,7 +126,53 @@ export default function EditorialServiceView({
         </div>
       </section>
 
-      {/* 4. Optional Service-Specific Module (Rates / Landlord-Tenant) */}
+      {/* 3B. Transparent What's Included vs What's Not Included */}
+      <section className="ts-section ts-bg-white">
+        <div className="ts-vet-wrap">
+          <div className="ts-vet-head">
+            <div>
+              <h2 className="ts-logi-heading">Transparent details — what’s included &amp; excluded</h2>
+              <p className="ts-logi-lead" style={{ marginBottom: 0 }}>
+                Clear expectations before you apply, with zero hidden fees in Canadian Dollars (CAD).
+              </p>
+            </div>
+          </div>
+
+          <div className="ts-inc-grid">
+            <div className="ts-inc-card is-included">
+              <div className="ts-inc-head">
+                <span className="ts-inc-badge is-yes" aria-hidden="true">✓</span>
+                <h3>Included in {data.title}</h3>
+              </div>
+              <ul>
+                {includesList.map((item) => (
+                  <li key={item}>
+                    <span className="ts-inc-mark is-yes" aria-hidden="true">✓</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="ts-inc-card is-excluded">
+              <div className="ts-inc-head">
+                <span className="ts-inc-badge is-no" aria-hidden="true">−</span>
+                <h3>Not Included / Optional Extras</h3>
+              </div>
+              <ul>
+                {excludesList.map((item) => (
+                  <li key={item}>
+                    <span className="ts-inc-mark is-no" aria-hidden="true">−</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Optional Service-Specific Module (Rates / Calculator / Landlord-Tenant) */}
       {extraSection}
 
       {/* 5. Solid Light Purple Step-by-Step Cards with Bottom-Right Watermark Icons */}

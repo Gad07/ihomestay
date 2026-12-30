@@ -5,6 +5,7 @@ import { useState } from 'react';
 import EditorialServiceView from '@/components/EditorialServiceView';
 import HomestayRateTable from '@/components/HomestayRateTable';
 import { RollLink } from '@/components/SiteShell';
+import StudentCostCalculator from '@/components/StudentCostCalculator';
 import { HOMESTAY_DATA } from '@/data/ihomestayData';
 
 const HOMESTAY_VIEW_DATA = {
@@ -130,8 +131,13 @@ export default function HomestayPage() {
   return (
     <EditorialServiceView
       data={HOMESTAY_VIEW_DATA}
-      secondaryCta={{ label: 'View 2026–2027 CAD Rates', href: '#rates' }}
-      extraSection={rateCardSection}
+      secondaryCta={{ label: 'Calculate Your Cost', href: '#cost-calculator' }}
+      extraSection={
+        <>
+          <StudentCostCalculator />
+          {rateCardSection}
+        </>
+      }
     />
   );
 }

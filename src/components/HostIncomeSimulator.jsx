@@ -131,7 +131,7 @@ export default function HostIncomeSimulator() {
               </div>
             </div>
 
-            <a href="#register-host" className="ts-plan-btn is-primary" style={{ marginTop: 8 }}>
+            <a href="#join-form" className="ts-plan-btn is-primary" style={{ marginTop: 8 }}>
               Apply as a Host Family →
             </a>
             <p className="ts-sim-disclaimer">
