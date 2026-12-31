@@ -1,0 +1,586 @@
+{
+  "navbar": {
+    "enabled": true,
+    "lottieUrl": "",
+    "bgColor": "#FFFFFF",
+    "bgOpacity": 0.55,
+    "textTheme": "auto",
+    "opacity": 0.45,
+    "speed": 1,
+    "blendMode": "normal",
+    "scrolled": {
+      "enabled": true,
+      "lottieUrl": "",
+      "bgColor": "#FFFFFF",
+      "bgOpacity": 0.85,
+      "textTheme": "auto",
+      "opacity": 0.35,
+      "speed": 1,
+      "blendMode": "normal"
+    }
+  },
+  "popup": {
+    "enabled": false,
+    "badge": "2027 Applications Open",
+    "title": "Reserve your Canadian Homestay early",
+    "description": "Apply now for Toronto, Montreal, or Vancouver placements and lock in your preferred family, meal plan, and airport reception.",
+    "imageUrl": "/images/heroes/students-canada-pennant.jpeg",
+    "lottieUrl": "",
+    "ctaLabel": "Register as a Student",
+    "ctaHref": "/join-us/student",
+    "secondaryLabel": "Explore Services",
+    "secondaryHref": "/services/homestay",
+    "delaySeconds": 2,
+    "frequency": "once_session",
+    "pages": "all"
+  },
+  "partners": {
+    "enabled": true,
+    "title": "Trusted Partners",
+    "speedSeconds": 32,
+    "items": [
+      {
+        "id": "partner-1",
+        "name": "Estudiantes Embajadores",
+        "src": "/images/partners/estudiantes-embajadores.png",
+        "url": "",
+        "active": true
+      },
+      {
+        "id": "partner-2",
+        "name": "Tryp Canada",
+        "src": "/images/partners/tryp-canada.png",
+        "url": "",
+        "active": true
+      },
+      {
+        "id": "partner-3",
+        "name": "Mundo 360",
+        "src": "/images/partners/mundo-360.png",
+        "url": "",
+        "active": true
+      },
+      {
+        "id": "partner-4",
+        "name": "Study Project",
+        "src": "/images/partners/study-project.png",
+        "url": "",
+        "active": true
+      },
+      {
+        "id": "partner-5",
+        "name": "Holmes Institute Canada",
+        "src": "/images/partners/holmes-institute.png",
+        "url": "",
+        "active": true
+      },
+      {
+        "id": "partner-6",
+        "name": "You Can Learn",
+        "src": "/images/partners/you-can-learn.png",
+        "url": "",
+        "active": true
+      },
+      {
+        "id": "partner-7",
+        "name": "Hansa Language Centre",
+        "src": "/images/partners/hansa.png",
+        "url": "",
+        "active": true
+      },
+      {
+        "id": "partner-8",
+        "name": "Estudia Viajando",
+        "src": "/images/partners/estudia-viajando.png",
+        "url": "",
+        "active": true
+      },
+      {
+        "id": "partner-9",
+        "name": "English Path",
+        "src": "/images/partners/english-path.png",
+        "url": "",
+        "active": true
+      },
+      {
+        "id": "partner-10",
+        "name": "SGIC",
+        "src": "/images/partners/sgic.png",
+        "url": "",
+        "active": true
+      }
+    ]
+  },
+  "forms": {
+    "student": {
+      "id": "student",
+      "label": "Student Application",
+      "cta": "Submit Student Application",
+      "nextHint": "After submitting, you can proceed directly to CAD payment or wait for your placement advisor.",
+      "showPaymentNext": true,
+      "fields": [
+        {
+          "name": "firstName",
+          "label": "First Name",
+          "type": "text",
+          "required": true,
+          "placeholder": "First name",
+          "full": false
+        },
+        {
+          "name": "lastName",
+          "label": "Last Name",
+          "type": "text",
+          "required": true,
+          "placeholder": "Last name",
+          "full": false
+        },
+        {
+          "name": "email",
+          "label": "Email Address",
+          "type": "email",
+          "required": true,
+          "placeholder": "student@email.com",
+          "full": false
+        },
+        {
+          "name": "whatsapp",
+          "label": "WhatsApp / Phone",
+          "type": "tel",
+          "required": true,
+          "placeholder": "+1 (416) 000-0000",
+          "full": false
+        },
+        {
+          "name": "city",
+          "label": "Canadian City",
+          "type": "select",
+          "required": true,
+          "placeholder": "",
+          "full": false,
+          "options": [
+            "Toronto",
+            "Montreal",
+            "Vancouver",
+            "Calgary (2027)",
+            "Ottawa (2027)"
+          ]
+        },
+        {
+          "name": "program",
+          "label": "Accommodation Program",
+          "type": "select",
+          "required": true,
+          "placeholder": "",
+          "full": false,
+          "options": [
+            "Homestay",
+            "Co-Living",
+            "Residence",
+            "Leasing Program",
+            "Camps",
+            "Personalized"
+          ]
+        },
+        {
+          "name": "mealPlan",
+          "label": "Meal Plan",
+          "type": "select",
+          "required": true,
+          "placeholder": "",
+          "full": false,
+          "options": [
+            "Half Board (2 meals/day)",
+            "Full Board (3 meals/day)",
+            "No Meals (Room Only)"
+          ]
+        },
+        {
+          "name": "arrivalDate",
+          "label": "Estimated Check-in Date",
+          "type": "date",
+          "required": true,
+          "placeholder": "",
+          "full": false
+        },
+        {
+          "name": "school",
+          "label": "School / College / University",
+          "type": "text",
+          "required": false,
+          "placeholder": "e.g. UofT, ILAC, McGill",
+          "full": false
+        },
+        {
+          "name": "airportPickup",
+          "label": "Airport Pickup Needed?",
+          "type": "select",
+          "required": false,
+          "placeholder": "",
+          "full": false,
+          "options": [
+            "Yes — One-Way Pickup",
+            "Yes — Round Trip",
+            "No Airport Transfer Needed"
+          ]
+        },
+        {
+          "name": "notes",
+          "label": "Preferences, Diet, Allergies or Notes",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Dietary restrictions, pets, smoking preferences, agency name, or special requests…",
+          "full": true
+        }
+      ]
+    },
+    "host": {
+      "id": "host",
+      "label": "Host Family / Provider",
+      "cta": "Submit Host Family Application",
+      "nextHint": "Our Toronto coordinator will contact you within 24–48h to schedule your in-home visit.",
+      "showPaymentNext": false,
+      "fields": [
+        {
+          "name": "fullName",
+          "label": "Primary Host Full Name",
+          "type": "text",
+          "required": true,
+          "placeholder": "Full name",
+          "full": false
+        },
+        {
+          "name": "email",
+          "label": "Email Address",
+          "type": "email",
+          "required": true,
+          "placeholder": "family@email.com",
+          "full": false
+        },
+        {
+          "name": "whatsapp",
+          "label": "Phone / WhatsApp",
+          "type": "tel",
+          "required": true,
+          "placeholder": "+1 (416) 000-0000",
+          "full": false
+        },
+        {
+          "name": "city",
+          "label": "City",
+          "type": "select",
+          "required": true,
+          "placeholder": "",
+          "full": false,
+          "options": [
+            "Toronto / GTA",
+            "Montreal",
+            "Vancouver / Lower Mainland",
+            "Calgary",
+            "Ottawa"
+          ]
+        },
+        {
+          "name": "address",
+          "label": "Street Address & Postal Code",
+          "type": "text",
+          "required": true,
+          "placeholder": "e.g. Eglinton Ave W, M5N 1A4",
+          "full": false
+        },
+        {
+          "name": "bedrooms",
+          "label": "Available Student Bedrooms",
+          "type": "select",
+          "required": true,
+          "placeholder": "",
+          "full": false,
+          "options": [
+            "1 Bedroom",
+            "2 Bedrooms",
+            "3+ Bedrooms"
+          ]
+        },
+        {
+          "name": "transit",
+          "label": "Nearest Subway / Transit Line",
+          "type": "text",
+          "required": true,
+          "placeholder": "e.g. 5 min walk to TTC Eglinton Station",
+          "full": false
+        },
+        {
+          "name": "mealOption",
+          "label": "Meals You Can Provide",
+          "type": "select",
+          "required": true,
+          "placeholder": "",
+          "full": false,
+          "options": [
+            "Half Board (2 meals/day)",
+            "Full Board (3 meals/day)",
+            "Room Only",
+            "Flexible"
+          ]
+        },
+        {
+          "name": "notes",
+          "label": "Tell Us About Your Household",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Household members, pets, languages spoken, student age preferences…",
+          "full": true
+        }
+      ]
+    },
+    "agency": {
+      "id": "agency",
+      "label": "Agency Partner",
+      "cta": "Register Agency Partner",
+      "nextHint": "Once reviewed, iHomeHub sends your net CAD rate card, partner agreement, and portal login.",
+      "showPaymentNext": false,
+      "fields": [
+        {
+          "name": "organization",
+          "label": "Agency Name",
+          "type": "text",
+          "required": true,
+          "placeholder": "Your educational agency",
+          "full": false
+        },
+        {
+          "name": "contactName",
+          "label": "Contact Full Name",
+          "type": "text",
+          "required": true,
+          "placeholder": "Full name & role",
+          "full": false
+        },
+        {
+          "name": "email",
+          "label": "Work Email",
+          "type": "email",
+          "required": true,
+          "placeholder": "partner@agency.com",
+          "full": false
+        },
+        {
+          "name": "whatsapp",
+          "label": "WhatsApp / Phone",
+          "type": "tel",
+          "required": true,
+          "placeholder": "+52 / +55 / +1 …",
+          "full": false
+        },
+        {
+          "name": "country",
+          "label": "Country / Market",
+          "type": "text",
+          "required": true,
+          "placeholder": "e.g. Mexico, Brazil, Colombia, Japan",
+          "full": false
+        },
+        {
+          "name": "volume",
+          "label": "Estimated Students / Year",
+          "type": "select",
+          "required": true,
+          "placeholder": "",
+          "full": false,
+          "options": [
+            "1 – 20 students/year",
+            "21 – 75 students/year",
+            "76 – 200 students/year",
+            "200+ students/year"
+          ]
+        },
+        {
+          "name": "website",
+          "label": "Agency Website",
+          "type": "text",
+          "required": false,
+          "placeholder": "https://…",
+          "full": false
+        },
+        {
+          "name": "cities",
+          "label": "Target Canadian Cities",
+          "type": "select",
+          "required": true,
+          "placeholder": "",
+          "full": false,
+          "options": [
+            "Toronto, Montreal & Vancouver",
+            "Toronto only",
+            "Montreal only",
+            "Vancouver only"
+          ]
+        },
+        {
+          "name": "notes",
+          "label": "Programs & Partnership Notes",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Homestay, Co-Living, summer camps, net CAD rates request…",
+          "full": true
+        }
+      ]
+    },
+    "school": {
+      "id": "school",
+      "label": "School / Institution",
+      "cta": "Request School Proposal",
+      "nextHint": "Our institutional partnerships director will prepare a tailored CAD proposal and cohort plan.",
+      "showPaymentNext": false,
+      "fields": [
+        {
+          "name": "organization",
+          "label": "School / College / Camp Name",
+          "type": "text",
+          "required": true,
+          "placeholder": "Institution name",
+          "full": false
+        },
+        {
+          "name": "contactName",
+          "label": "Director / Coordinator Name",
+          "type": "text",
+          "required": true,
+          "placeholder": "Full name & title",
+          "full": false
+        },
+        {
+          "name": "email",
+          "label": "Institutional Email",
+          "type": "email",
+          "required": true,
+          "placeholder": "housing@school.edu",
+          "full": false
+        },
+        {
+          "name": "whatsapp",
+          "label": "Phone / WhatsApp",
+          "type": "tel",
+          "required": true,
+          "placeholder": "+1 (416) 000-0000",
+          "full": false
+        },
+        {
+          "name": "schoolType",
+          "label": "Institution Type",
+          "type": "select",
+          "required": true,
+          "placeholder": "",
+          "full": false,
+          "options": [
+            "Language School",
+            "High School / Secondary",
+            "College / University",
+            "Summer / Youth Camp"
+          ]
+        },
+        {
+          "name": "groupSize",
+          "label": "Cohort / Annual Student Volume",
+          "type": "select",
+          "required": true,
+          "placeholder": "",
+          "full": false,
+          "options": [
+            "10 – 30 students",
+            "31 – 100 students",
+            "101 – 300 students",
+            "300 – 500+ students"
+          ]
+        },
+        {
+          "name": "campusCity",
+          "label": "Campus City & Area",
+          "type": "text",
+          "required": true,
+          "placeholder": "e.g. Downtown Toronto / Yonge & Bloor",
+          "full": false
+        },
+        {
+          "name": "intakeDate",
+          "label": "Next Intake / Camp Date",
+          "type": "date",
+          "required": false,
+          "placeholder": "",
+          "full": false
+        },
+        {
+          "name": "notes",
+          "label": "Program Scope & Logistics Needed",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Homestay matching, airport transfers, custodianship, weekend excursions…",
+          "full": true
+        }
+      ]
+    },
+    "contact": {
+      "id": "contact",
+      "label": "Contact Page Form",
+      "cta": "Send Request",
+      "nextHint": "Our team in Toronto will reply within one business day.",
+      "showPaymentNext": false,
+      "fields": [
+        {
+          "name": "fullName",
+          "label": "Full Name",
+          "type": "text",
+          "required": true,
+          "placeholder": "Your name",
+          "full": false
+        },
+        {
+          "name": "email",
+          "label": "Email",
+          "type": "email",
+          "required": true,
+          "placeholder": "you@email.com",
+          "full": false
+        },
+        {
+          "name": "role",
+          "label": "I am a…",
+          "type": "select",
+          "required": true,
+          "placeholder": "",
+          "full": false,
+          "options": [
+            "Student",
+            "Parent (Student under 18)",
+            "Educational Agency",
+            "School / College",
+            "Prospective Host Family"
+          ]
+        },
+        {
+          "name": "city",
+          "label": "City",
+          "type": "select",
+          "required": true,
+          "placeholder": "",
+          "full": false,
+          "options": [
+            "Toronto",
+            "Montreal",
+            "Vancouver",
+            "Calgary (2027)",
+            "Ottawa (2027)"
+          ]
+        },
+        {
+          "name": "message",
+          "label": "Message",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Dates, school, number of students, or questions…",
+          "full": true
+        }
+      ]
+    }
+  }
+}

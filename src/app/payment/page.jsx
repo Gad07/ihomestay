@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from 'react';
 import ArchitecturalHero from '@/components/ArchitecturalHero';
+import { useSiteConfig } from '@/components/SiteConfigProvider';
 import SiteShell from '@/components/SiteShell';
+import { DEFAULT_FORMS_CONFIG } from '@/data/defaultSiteConfig';
 import { SITE_CONTACT } from '@/data/ihomestayData';
 
-const JOTFORM_ID = '220667144424857';
-const JOTFORM_URL = `https://form.jotform.com/${JOTFORM_ID}`;
 const JOTFORM_ORIGINS = new Set([
   'https://form.jotform.com',
   'https://pci.jotform.com',
@@ -14,7 +14,11 @@ const JOTFORM_ORIGINS = new Set([
 ]);
 
 export default function PaymentPage() {
-  const [iframeHeight, setIframeHeight] = useState(520);
+  const { config } = useSiteConfig();
+  const payForm = config?.forms?.payment || DEFAULT_FORMS_CONFIG.payment;
+  const embedUrl = payForm.embedUrl || DEFAULT_FORMS_CONFIG.payment.embedUrl;
+  const baseHeight = Number(payForm.embedHeight) || 560;
+  const [dynamicHeight, setDynamicHeight] = useState(null);
 
   useEffect(() => {
     const onMessage = (e) => {
@@ -24,13 +28,15 @@ export default function PaymentPage() {
       if (args[0] === 'setHeight' && args[1]) {
         const next = Number.parseInt(args[1], 10);
         if (!Number.isNaN(next) && next > 220) {
-          setIframeHeight(next + 32);
+          setDynamicHeight(next + 32);
         }
       }
     };
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
   }, []);
+
+  const iframeHeight = dynamicHeight ?? baseHeight;
 
   return (
     <SiteShell>
@@ -57,9 +63,9 @@ export default function PaymentPage() {
           <div className="ts-pay-card">
             <div className="ts-pay-frame-wrap">
               <iframe
-                id={`JotFormIFrame-${JOTFORM_ID}`}
+                key={embedUrl}
                 title="iHomestay Canada — Online Payment Form"
-                src={JOTFORM_URL}
+                src={embedUrl}
                 width="100%"
                 allow="payment *; geolocation; microphone; camera; fullscreen"
                 className="ts-jotform-frame"
@@ -70,11 +76,11 @@ export default function PaymentPage() {
             <div className="ts-jotform-fallback">
               <span>Having trouble viewing the form?</span>
               <a
-                href={JOTFORM_URL}
+                href={embedUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Open secure form in a new tab ↗
+                {payForm.fallbackLabel || 'Open secure form in a new tab ↗'}
               </a>
             </div>
           </div>

@@ -6,23 +6,11 @@ import { useEffect, useRef, useState } from 'react';
 import { SITE_CONTACT } from '@/data/ihomestayData';
 import { JOIN_US_NAV, SERVICES_NAV, SOCIAL_LINKS } from '@/data/navigationData';
 import { BrandLogo, Icon } from './Icons';
+import ConfigurablePopup from './ConfigurablePopup';
+import LottieBackground from './LottieBackground';
+import { useSiteConfig } from './SiteConfigProvider';
+import { buildNavbarSurfaceStyle } from '@/lib/navbarStyle';
 import WhatsAppWidget from './WhatsAppWidget';
-
-export function RollButton({ label, dark = false, onClick, type = 'button', className = '' }) {
-  return (
-    <button
-      type={type}
-      className={`ts-roll-btn ${dark ? 'ts-roll-btn-dark' : ''} ${className}`}
-      onClick={onClick}
-    >
-      <span className="ts-roll-text">
-        <span>{label}</span>
-        <span>{label}</span>
-      </span>
-      <span className="ts-roll-arrow">→</span>
-    </button>
-  );
-}
 
 export function RollLink({ label, href, dark = false, className = '', external = false }) {
   const inner = (
@@ -55,20 +43,36 @@ export function RollLink({ label, href, dark = false, className = '', external =
   );
 }
 
+const LANG_OPTIONS = [
+  { code: 'EN', label: 'English' },
+  { code: 'ES', label: 'Español' },
+  { code: 'FR', label: 'Français' },
+  { code: 'PT', label: 'Português' },
+];
+
 export default function SiteShell({ children }) {
   const pathname = usePathname();
+  const { config } = useSiteConfig();
   const [navScrolled, setNavScrolled] = useState(false);
   const [openMenu, setOpenMenu] = useState({ type: null, path: pathname });
   const [loginOpen, setLoginOpen] = useState(false);
   const [lang, setLang] = useState('EN');
   const dropdownRef = useRef(null);
   const becomeDropdownRef = useRef(null);
+  const langDropdownRef = useRef(null);
   const closeTimerRef = useRef(null);
   const becomeCloseTimerRef = useRef(null);
 
   const servicesOpen = openMenu.type === 'services' && openMenu.path === pathname;
   const becomeOpen = openMenu.type === 'join' && openMenu.path === pathname;
+  const langOpen = openMenu.type === 'lang' && openMenu.path === pathname;
   const mobileOpen = openMenu.type === 'mobile' && openMenu.path === pathname;
+
+  const setLangOpen = (val) =>
+    setOpenMenu((prev) => {
+      const next = typeof val === 'function' ? val(prev.type === 'lang' && prev.path === pathname) : val;
+      return { type: next ? 'lang' : null, path: pathname };
+    });
 
   const setServicesOpen = (val) =>
     setOpenMenu((prev) => {
@@ -108,8 +112,13 @@ export default function SiteShell({ children }) {
     const onDocClick = (e) => {
       const outsideServices = !dropdownRef.current || !dropdownRef.current.contains(e.target);
       const outsideJoin = !becomeDropdownRef.current || !becomeDropdownRef.current.contains(e.target);
-      if (outsideServices && outsideJoin) {
-        setOpenMenu((prev) => (prev.type === 'services' || prev.type === 'join' ? { type: null, path: '' } : prev));
+      const outsideLang = !langDropdownRef.current || !langDropdownRef.current.contains(e.target);
+      if (outsideServices && outsideJoin && outsideLang) {
+        setOpenMenu((prev) =>
+          prev.type === 'services' || prev.type === 'join' || prev.type === 'lang'
+            ? { type: null, path: '' }
+            : prev
+        );
       }
     };
     document.addEventListener('mousedown', onDocClick);
@@ -163,15 +172,34 @@ export default function SiteShell({ children }) {
     becomeCloseTimerRef.current = setTimeout(() => setBecomeOpen(false), 140);
   };
 
+  const navRootCfg = config?.navbar || {};
+  const navCfg = navScrolled ? (navRootCfg.scrolled || {}) : navRootCfg;
+  const navHasCustomBg = Boolean(navCfg.enabled);
+  const navIsLightText = Boolean(navCfg.enabled && navCfg.textTheme === 'light');
+  const navStyle = buildNavbarSurfaceStyle(navCfg);
+
   return (
     <div className="ts-root">
       <a href="#main-content" className="ts-skip-link">
         Skip to main content
       </a>
-      <header className={`ts-nav ${navScrolled ? 'is-scrolled' : ''} ${mobileOpen ? 'is-menu-open' : ''}`}>
+      <header
+        className={`ts-nav ${navScrolled ? 'is-scrolled' : ''} ${mobileOpen ? 'is-menu-open' : ''} ${navHasCustomBg ? 'has-lottie-bg' : ''} ${navIsLightText ? 'is-lottie-light' : ''}`}
+        style={navStyle}
+      >
+        {navCfg.enabled && navCfg.lottieUrl && (
+          <LottieBackground
+            key={`${navScrolled ? 'scrolled' : 'top'}-${navCfg.lottieUrl}`}
+            src={navCfg.lottieUrl}
+            opacity={navCfg.opacity}
+            speed={navCfg.speed}
+            blendMode={navCfg.blendMode}
+            className="ts-nav-lottie-bg"
+          />
+        )}
         <div className="ts-nav-inner">
           <Link href="/" className="ts-nav-brand" aria-label="iHomestay Canada Home">
-            <BrandLogo className="ts-nav-logo-img" />
+            <BrandLogo variant={navIsLightText ? 'white' : 'color'} className="ts-nav-logo-img" />
           </Link>
 
           <nav className="ts-nav-links" aria-label="Main navigation">
@@ -188,6 +216,9 @@ export default function SiteShell({ children }) {
                 aria-haspopup="menu"
                 onClick={() => setServicesOpen((v) => !v)}
               >
+                <span className="ts-nav-item-ico" aria-hidden="true">
+                  <Icon name="home" size={16} />
+                </span>
                 <span>Services</span>
                 <svg
                   className="ts-caret-svg"
@@ -246,6 +277,9 @@ export default function SiteShell({ children }) {
                 aria-haspopup="menu"
                 onClick={() => setBecomeOpen((v) => !v)}
               >
+                <span className="ts-nav-item-ico" aria-hidden="true">
+                  <Icon name="users" size={16} />
+                </span>
                 <span>Join Us</span>
                 <svg
                   className="ts-caret-svg"
@@ -290,28 +324,63 @@ export default function SiteShell({ children }) {
               href="/experiences"
               className={pathname === '/experiences' ? 'is-active' : ''}
             >
-              Experiences
+              <span className="ts-nav-item-ico" aria-hidden="true">
+                <Icon name="sparkles" size={16} />
+              </span>
+              <span>Experiences</span>
             </Link>
             <Link
               href="/about"
               className={pathname === '/about' ? 'is-active' : ''}
             >
-              About
+              <span className="ts-nav-item-ico" aria-hidden="true">
+                <Icon name="heart" size={16} />
+              </span>
+              <span>About</span>
             </Link>
           </nav>
 
           <div className="ts-nav-right">
-            <select
-              className="ts-nav-lang"
-              aria-label="Language"
-              value={lang}
-              onChange={(e) => setLang(e.target.value)}
-            >
-              <option value="EN">EN</option>
-              <option value="ES">ES</option>
-              <option value="FR">FR</option>
-              <option value="PT">PT</option>
-            </select>
+            <div className={`ts-lang-wrap ${langOpen ? 'is-open' : ''}`} ref={langDropdownRef}>
+              <button
+                type="button"
+                className="ts-nav-lang-btn"
+                aria-label="Select language"
+                aria-expanded={langOpen}
+                aria-haspopup="menu"
+                onClick={() => setLangOpen((v) => !v)}
+              >
+                <span className="ts-lang-globe" aria-hidden="true">
+                  <Icon name="globe" size={15} />
+                </span>
+                <span className="ts-lang-code">{lang}</span>
+                <svg className="ts-lang-caret" width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                  <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+
+              {langOpen && (
+                <div className="ts-lang-menu" role="menu" aria-label="Language options">
+                  {LANG_OPTIONS.map((opt) => (
+                    <button
+                      key={opt.code}
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked={lang === opt.code}
+                      className={`ts-lang-option ${lang === opt.code ? 'is-selected' : ''}`}
+                      onClick={() => {
+                        setLang(opt.code);
+                        setLangOpen(false);
+                      }}
+                    >
+                      <span className="ts-lang-opt-code">{opt.code}</span>
+                      <span className="ts-lang-opt-label">{opt.label}</span>
+                      {lang === opt.code && <span className="ts-lang-opt-check" aria-hidden="true">✓</span>}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
             <button type="button" className="ts-nav-login-btn" onClick={openLogin}>
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <circle cx="8" cy="5.2" r="2.7" stroke="currentColor" strokeWidth="1.4" />
@@ -555,6 +624,7 @@ export default function SiteShell({ children }) {
           </div>
         </div>
       )}
+      <ConfigurablePopup />
     </div>
   );
 }

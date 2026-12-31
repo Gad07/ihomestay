@@ -2,15 +2,13 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import {
-  PARTNER_LOGOS,
-  SITE_CONTACT,
-} from '@/data/ihomestayData';
+import { SITE_CONTACT } from '@/data/ihomestayData';
 import { JOIN_US_NAV, SERVICES_NAV } from '@/data/navigationData';
 import { WordReveal } from './ArchitecturalHero';
 import DestinationsGrid from './DestinationsGrid';
 import { Icon } from './Icons';
 import { FaqAccordionList } from './JoinUsProcessSection';
+import { useSiteConfig } from './SiteConfigProvider';
 import SiteShell, { RollLink } from './SiteShell';
 
 const TESTIMONIALS = [
@@ -38,6 +36,7 @@ const TESTIMONIALS = [
 ];
 
 export default function ProposalTwo() {
+  const { config } = useSiteConfig();
   const [heroIn, setHeroIn] = useState(false);
   const [photoIn, setPhotoIn] = useState(false);
   const [activeHub, setActiveHub] = useState(null);
@@ -168,25 +167,44 @@ export default function ProposalTwo() {
           </div>
         </section>
 
-        {/* Real Trusted Partners Infinite Carousel */}
-        <section className="ts-partners-band" aria-label="Trusted Partners">
-          <div className="ts-partners-inner">
-            <span className="ts-kicker">Trusted Partners</span>
-            <div className="ts-partners-marquee">
-              <div className="ts-partners-track">
-                {[...PARTNER_LOGOS, ...PARTNER_LOGOS].map((logo, idx) => (
+        {/* Real Trusted Partners Infinite Carousel (Admin Configurable) */}
+        {config?.partners?.enabled !== false && (() => {
+          const activePartners = (config?.partners?.items || []).filter((p) => p.active !== false && p.src);
+          if (activePartners.length === 0) return null;
+          const speedSec = Number(config?.partners?.speedSeconds) || 32;
+          return (
+            <section className="ts-partners-band" aria-label={config?.partners?.title || 'Trusted Partners'}>
+              <div className="ts-partners-inner">
+                <span className="ts-kicker">{config?.partners?.title || 'Trusted Partners'}</span>
+                <div className="ts-partners-marquee">
                   <div
-                    key={`${logo.name}-${idx}`}
-                    className="ts-partner-logo-item"
-                    aria-hidden={idx >= PARTNER_LOGOS.length}
+                    className="ts-partners-track"
+                    style={{ animationDuration: `${speedSec}s` }}
                   >
-                    <img src={logo.src} alt={logo.name} loading="lazy" />
+                    {[...activePartners, ...activePartners].map((logo, idx) => {
+                      const imgEl = <img src={logo.src} alt={logo.name} loading="lazy" />;
+                      return (
+                        <div
+                          key={`${logo.id || logo.name}-${idx}`}
+                          className="ts-partner-logo-item"
+                          aria-hidden={idx >= activePartners.length}
+                        >
+                          {logo.url ? (
+                            <a href={logo.url} target="_blank" rel="noopener noreferrer" tabIndex={idx >= activePartners.length ? -1 : 0}>
+                              {imgEl}
+                            </a>
+                          ) : (
+                            imgEl
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
-                ))}
+                </div>
               </div>
-            </div>
-          </div>
-        </section>
+            </section>
+          );
+        })()}
 
         {/* Interactive Dual Pillar Cards — Services & Join Us (Image + Text -> Click to Expand List) */}
         <section id="services" className="ts-dual-hub-band" aria-label="Services and Join Us">

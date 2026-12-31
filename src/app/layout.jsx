@@ -1,4 +1,5 @@
 import './globals.css';
+import { SiteConfigProvider } from '@/components/SiteConfigProvider';
 
 export const metadata = {
   title: 'iHomestay Canada — Homestay, Co-Living & Leasing in Toronto, Montreal & Vancouver',
@@ -48,7 +49,9 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(LOCAL_BUSINESS_LD) }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <SiteConfigProvider>{children}</SiteConfigProvider>
+      </body>
     </html>
   );
 }
